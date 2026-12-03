@@ -5,6 +5,15 @@ import { restaurantRegions, type Restaurant } from "../src/data/restaurants";
 
 const catalog = JSON.parse(readFileSync(new URL("../src/data/restaurants.json", import.meta.url), "utf8")) as { restaurants: Restaurant[] };
 
+test.beforeEach(async ({ page }) => {
+  await page.route("https://www.openstreetmap.org/export/embed.html?**", (route) =>
+    route.fulfill({
+      contentType: "text/html; charset=utf-8",
+      body: "<!doctype html><html lang='ko'><title>위치 지도</title><div role='region' aria-label='지도'>지점 위치</div></html>",
+    }),
+  );
+});
+
 test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출처를 확인한다", async ({ page }, info) => {
   await page.goto("/");
   const tabs = page.getByRole("navigation", { name: "서비스 탐색" });
@@ -44,7 +53,9 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
   await page.getByRole("link", { name: /해운대암소갈비집/ }).click();
   await expect(page).toHaveURL(/\/restaurants\/haeundae-amsogalbijip\/?$/);
   await expect(page.getByRole("heading", { name: "해운대암소갈비집", level: 1 })).toBeVisible();
-  await expect(page.getByRole("region", { name: "대표 메뉴" }).getByText("생갈비", { exact: true })).toBeVisible();
+  const popular = page.getByRole("region", { name: "인기 메뉴" });
+  await expect(popular.getByText("인기 메뉴는 확인 중이에요.", { exact: false })).toBeVisible();
+  await expect(popular.getByRole("list", { name: "대표 메뉴" }).getByText("생갈비", { exact: true })).toBeVisible();
   await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByText("63,000원", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /카카오맵에서 보기/ })).toHaveAttribute(
     "href", `https://map.kakao.com/link/search/${encodeURIComponent("부산 해운대구 해운대해변로 333")}`,
@@ -58,9 +69,11 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
   await page.goBack();
   await expect(page.getByRole("heading", { name: "부산 음식점", exact: true })).toBeVisible();
   await page.getByRole("link", { name: /신창국밥 본점/ }).click();
-  const featured = page.getByRole("region", { name: "인기·대표 메뉴" });
-  await expect(featured.getByRole("listitem").filter({ hasText: "이북식 순대" })).toContainText("인기");
-  await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByText(/\d원/)).toHaveCount(0);
+  const featured = page.getByRole("list", { name: "확인된 인기 메뉴" });
+  await expect(featured.getByRole("listitem")).toHaveText(["이북식 순대"]);
+  const menu = page.getByRole("region", { name: "확인된 메뉴" });
+  await expect(menu.getByRole("listitem").filter({ hasText: "이북식 순대" })).toContainText("인기");
+  await expect(menu.getByText(/\d원/)).toHaveCount(0);
   const photo = page.getByRole("img", { name: "신창국밥 본점의 파란 간판과 입구" });
   await photo.scrollIntoViewIfNeeded();
   await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(960);
@@ -106,6 +119,31 @@ test("확대된 지역을 모두 탐색할 수 있고 대전 음식점 메뉴와
   await expect(page.getByRole("heading", { name: "성심당 본점", level: 1 })).toBeVisible();
   await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByText("튀김소보로", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /CC BY-SA 4\.0/ })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+});
+
+test("상세에서 인기 메뉴·메뉴·지도 바로가기와 지점 좌표를 확인한다", async ({ page }) => {
+  await page.goto("/restaurants/sungsimdang-main");
+  const shortcuts = page.getByRole("navigation", { name: "음식점 상세 바로가기" });
+  await shortcuts.getByRole("link", { name: "인기 메뉴", exact: true }).click();
+  await expect(page).toHaveURL(/#popular-menu$/);
+  await expect(page.getByRole("list", { name: "확인된 인기 메뉴" }).getByRole("listitem")).toHaveText(["튀김소보로", "부추빵"]);
+  await shortcuts.getByRole("link", { name: "메뉴", exact: true }).click();
+  await expect(page).toHaveURL(/#restaurant-menu$/);
+  await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByRole("listitem")).toHaveCount(2);
+  await shortcuts.getByRole("link", { name: "지도", exact: true }).click();
+  await expect(page).toHaveURL(/#restaurant-map$/);
+  const map = page.getByRole("region", { name: "지점 지도" });
+  await expect(map.getByText("대전광역시 중구 대종로480번길 15")).toBeVisible();
+  await expect(map.getByTitle("성심당 본점 위치 지도")).toHaveAttribute("src", /^https:\/\/www\.openstreetmap\.org\/export\/embed\.html\?.*&marker=36\.3276839%2C127\.4274398$/);
+  await expect(map.getByRole("link", { name: /위치 출처/ })).toHaveAttribute("href", /^https:\/\/english\.visitkorea\.or\.kr\//);
+  await expect(map.frameLocator("iframe").getByRole("region", { name: "지도" })).toBeVisible();
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  await page.goto("/restaurants/bongpiyang-bangi");
+  await expect(map.locator("iframe")).toHaveCount(0);
+  await expect(map.getByRole("link", { name: /카카오맵에서 보기/ })).toHaveAttribute(
+    "href", `https://map.kakao.com/link/search/${encodeURIComponent("서울 송파구 양재대로71길 1-4")}`,
+  );
 });
 
 test("등록된 음식점 각각의 정적 상세에 지점과 주소가 있다", async ({ request }) => {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { publicationDate } from "../src/data/content.ts";
-import { parseRestaurants, restaurantListings, restaurantMapUrl, restaurantPhotoPath, restaurantRegions, type RestaurantRanking } from "../src/data/restaurants.ts";
+import { parseRestaurants, restaurantListings, restaurantMapEmbedUrl, restaurantMapUrl, restaurantPhotoPath, restaurantRegions, type RestaurantRanking } from "../src/data/restaurants.ts";
 
 const snapshot: unknown = JSON.parse(readFileSync(new URL("../src/data/restaurants.json", import.meta.url), "utf8"));
 const today = publicationDate(new Date());
@@ -78,6 +78,32 @@ test("지도 링크는 확인한 지점 주소를 한 번 인코딩한다", () =
   const url = new URL(restaurantMapUrl(address));
   assert.equal(url.origin, "https://map.kakao.com");
   assert.equal(decodeURIComponent(url.pathname), `/link/search/${address}`);
+});
+
+test("상세 지도는 출처가 확인된 좌표에 핀을 놓고 잘못된 위경도와 출처를 차단한다", () => {
+  const catalog = parseRestaurants(snapshot, today);
+  const restaurant = catalog.restaurants.find(({ slug }) => slug === "sungsimdang-main")!;
+  const { location } = restaurant;
+  assert.ok(location);
+  const { latitude, longitude, source } = location;
+  const url = new URL(restaurantMapEmbedUrl(location));
+  assert.equal(url.origin, "https://www.openstreetmap.org");
+  assert.equal(url.pathname, "/export/embed.html");
+  assert.equal(url.searchParams.get("marker"), `${latitude},${longitude}`);
+  const [west, south, east, north] = url.searchParams.get("bbox")!.split(",").map(Number);
+  assert.ok(west < longitude && longitude < east && south < latitude && latitude < north);
+
+  for (const invalid of [
+    { ...location, latitude: NaN },
+    { ...location, longitude: 0 },
+    { ...location, latitude: longitude, longitude: latitude },
+    { ...location, source: undefined },
+    { ...location, source: { ...source, url: "http://example.com/location" } },
+  ]) {
+    assert.throws(() => parseRestaurants({ restaurants: [{ ...restaurant, location: invalid }], rankings: [] }, today), /국내 지점 좌표와 지도 출처/);
+  }
+  const withoutLocation = parseRestaurants({ restaurants: [{ ...restaurant, location: undefined }], rankings: [] }, today);
+  assert.equal(withoutLocation.restaurants[0].location, undefined);
 });
 
 test("음식점 사진은 로컬 JPEG와 설명·출처·이용 조건을 함께 등록한다", () => {

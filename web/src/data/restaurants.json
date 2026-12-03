@@ -8,6 +8,11 @@
       "category": "한식",
       "address": "서울 강남구 압구정로50길 7 1층",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.5277471,
+        "longitude": 127.0386095,
+        "source": {"title": "서울시 관광 안내", "url": "https://korean.visitseoul.net/restaurants/%EA%B0%9C%ED%99%94%EC%98%A5/KOP003003"}
+      },
       "menus": [
         { "name": "소불고기", "highlight": "대표" },
         { "name": "보쌈", "highlight": "대표" },
@@ -26,6 +31,11 @@
       "category": "돼지고기구이",
       "address": "서울 중구 다산로 149",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.557082,
+        "longitude": 127.011674,
+        "source": {"title": "한국관광공사 지점·메뉴 안내", "url": "https://french.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=215392"}
+      },
       "menus": [
         { "name": "눈꽃목살", "highlight": "대표" },
         { "name": "본삼겹" },
@@ -99,6 +109,11 @@
       "category": "삼계탕",
       "address": "서울 종로구 자하문로5길 5",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.577603,
+        "longitude": 126.9716322,
+        "source": {"title": "서울시 관광 안내", "url": "https://korean.visitseoul.net/restaurants/TosokchonSamgyetang/KOPywjsmm"}
+      },
       "menus": [
         { "name": "삼계탕", "highlight": "대표" }
       ],
@@ -114,6 +129,11 @@
       "category": "분식",
       "address": "부산 수영구 남천바다로10번길 70 101호",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.146637,
+        "longitude": 129.11076,
+        "source": {"title": "비짓부산 지점·메뉴 안내", "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=942"}
+      },
       "menus": [
         { "name": "떡볶이", "highlight": "대표" },
         { "name": "오징어튀김" },
@@ -131,6 +151,11 @@
       "category": "파전",
       "address": "부산 동래구 명륜로94번길 43-10",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.204605,
+        "longitude": 129.08386,
+        "source": {"title": "비짓부산 지점·메뉴 안내", "url": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=1607"}
+      },
       "photo": {
         "alt": "동래할매파전의 외관과 입구",
         "width": 960,
@@ -157,6 +182,11 @@
       "category": "만두",
       "address": "부산 동구 대영로243번길 62",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.11482,
+        "longitude": 129.03871,
+        "source": {"title": "비짓부산 지점·메뉴 안내", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002004001&uc_seq=2448"}
+      },
       "menus": [
         { "name": "고기만두", "highlight": "대표" },
         { "name": "군만두", "highlight": "대표" },
@@ -175,6 +205,11 @@
       "category": "피자",
       "address": "부산 중구 광복중앙로 31",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.102104,
+        "longitude": 129.0306,
+        "source": {"title": "비짓부산 본점·메뉴 안내", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000202002001000&uc_seq=124"}
+      },
       "menus": [
         { "name": "치즈크러스트 피자", "highlight": "대표" },
         { "name": "오븐 스파게티" }
@@ -216,6 +251,11 @@
       "category": "활어회",
       "address": "부산 영도구 태종로113번길 35",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.092476,
+        "longitude": 129.0438,
+        "source": {"title": "비짓부산 지점·메뉴 안내", "url": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=1437"}
+      },
       "menus": [
         { "name": "모둠회", "highlight": "대표" },
         { "name": "제철 활어", "highlight": "대표" }
@@ -232,6 +272,11 @@
       "category": "칼국수·만두",
       "address": "서울 중구 명동10길 29",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.5625546,
+        "longitude": 126.9856324,
+        "source": {"title": "서울미래유산 본점·메뉴 안내", "url": "https://futureheritage.seoul.go.kr/futureHeritageMeet/futureHeritage/view.do?htNo=3605"}
+      },
       "photo": {
         "alt": "명동교자의 칼국수",
         "width": 960,
@@ -259,6 +304,11 @@
       "category": "곰탕",
       "address": "서울 중구 명동9길 12",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.5644339,
+        "longitude": 126.9850322,
+        "source": {"title": "서울시 관광 안내", "url": "https://korean.visitseoul.net/restaurants/%ED%95%98%EB%8F%99%EA%B4%80/KOP005614"}
+      },
       "menus": [
         { "name": "곰탕", "highlight": "대표" },
         { "name": "수육", "highlight": "대표" }
@@ -276,6 +326,11 @@
       "category": "돼지국밥",
       "address": "부산 서구 보수대로 53",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.10093,
+        "longitude": 129.02254,
+        "source": {"title": "비짓부산 본점·메뉴 안내", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=198"}
+      },
       "photo": {
         "alt": "신창국밥 본점의 파란 간판과 입구",
         "width": 960,
@@ -299,6 +354,11 @@
       "category": "한우구이",
       "address": "부산 해운대구 해운대해변로 333",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.1632142,
+        "longitude": 129.1662807,
+        "source": {"title": "한국관광공사 해운대암소갈비집 지도", "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=73814"}
+      },
       "menus": [
         { "name": "생갈비", "highlight": "대표", "portion": "180g", "price": 63000 },
         { "name": "양념갈비", "highlight": "대표", "portion": "180g", "price": 59000 },
@@ -336,6 +396,11 @@
       "category": "닭강정",
       "address": "인천광역시 제물포구 우현로49번길 3",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.471659,
+        "longitude": 126.628239,
+        "source": {"title": "인천투어 신포닭강정 안내", "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21120710052497838"}
+      },
       "menus": [
         { "name": "닭강정", "highlight": "대표" }
       ],
@@ -351,9 +416,15 @@
       "category": "중식",
       "address": "인천광역시 제물포구 차이나타운로44번길 31-3",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.4755016,
+        "longitude": 126.6177481,
+        "source": {"title": "한국관광공사 신승반점 주소", "url": "https://japanese.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=217231"}
+      },
       "menus": [
         { "name": "유니자장면", "highlight": "대표" },
-        { "name": "찹쌀탕수육" }
+        { "name": "찹쌀탕수육", "highlight": "인기" },
+        { "name": "삼선 해물누룽지탕", "highlight": "인기" }
       ],
       "sources": [
         { "title": "한국관광공사 신승반점 메뉴", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=60ea6696-3008-47ea-8160-59b69d0835cc" },
@@ -417,6 +488,11 @@
       "category": "제과점",
       "address": "대전광역시 중구 대종로480번길 15",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 36.3276839,
+        "longitude": 127.4274398,
+        "source": {"title": "한국관광공사 성심당 본점 지도", "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=140069"}
+      },
       "photo": {
         "alt": "2019년에 촬영한 대전 성심당 본점 입구와 간판",
         "width": 960,
@@ -426,8 +502,8 @@
         "changes": "가로 960px로 크기를 줄이고 JPEG로 다시 저장했습니다."
       },
       "menus": [
-        { "name": "튀김소보로", "highlight": "대표" },
-        { "name": "부추빵" }
+        { "name": "튀김소보로", "highlight": "인기" },
+        { "name": "부추빵", "highlight": "인기" }
       ],
       "sources": [
         { "title": "성심당 본점 공식 안내", "url": "https://sungsimdang.co.kr/31/15" },
@@ -460,6 +536,11 @@
       "category": "순두부",
       "address": "강원특별자치도 강릉시 초당순두부길77번길 15",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.7911701,
+        "longitude": 128.9146685,
+        "source": {"title": "한국관광공사 동화가든 본점 지도", "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=49998"}
+      },
       "menus": [
         { "name": "원조짬순(짬뽕순두부)", "highlight": "대표" },
         { "name": "안송자 청국장" }
@@ -476,6 +557,11 @@
       "category": "닭갈비",
       "address": "강원특별자치도 춘천시 신북읍 신샘밭로 763",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.9330756,
+        "longitude": 127.7932312,
+        "source": {"title": "한국관광공사 춘천통나무집닭갈비 지도", "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=188463"}
+      },
       "menus": [
         { "name": "닭갈비", "highlight": "대표" },
         { "name": "막국수" }
@@ -492,6 +578,11 @@
       "category": "막국수",
       "address": "강원특별자치도 평창군 봉평면 동이장터길 5",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.6153727,
+        "longitude": 128.3778535,
+        "source": {"title": "평창문화관광 남촌막국수 안내", "url": "https://tour.pc.go.kr/Home/H40000/H40100/placeDetail?place_no=36&place_type=39"}
+      },
       "menus": [
         { "name": "메밀막국수", "highlight": "대표" },
         { "name": "메밀황태비빔막국수" },
@@ -524,6 +615,11 @@
       "category": "칼국수",
       "address": "전북특별자치도 전주시 완산구 경기전길 135",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.8134364,
+        "longitude": 127.1515552,
+        "source": {"title": "한국관광공사 베테랑칼국수 지도", "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=199603"}
+      },
       "menus": [
         { "name": "칼국수", "highlight": "대표" }
       ],
@@ -539,6 +635,11 @@
       "category": "비빔밥",
       "address": "전북특별자치도 전주시 완산구 어진길 119",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.8164807,
+        "longitude": 127.1482198,
+        "source": {"title": "한국관광공사 한국집 지도", "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=85234"}
+      },
       "menus": [
         { "name": "전주비빔밥", "highlight": "대표" },
         { "name": "육회비빔밥" }
@@ -555,6 +656,11 @@
       "category": "무국·비빔밥",
       "address": "전북특별자치도 군산시 구영3길 63",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.9874081,
+        "longitude": 126.7082351,
+        "source": {"title": "한국관광공사 한일옥 지도", "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=191379"}
+      },
       "menus": [
         { "name": "한우무우국", "highlight": "대표" },
         { "name": "한우 육회 비빔밥" }
@@ -588,6 +694,11 @@
       "category": "게장",
       "address": "전남광주통합특별시 여수시 봉산2로 36",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 34.7330311,
+        "longitude": 127.7262055,
+        "source": {"title": "여수시 꽃돌게장1번가 안내", "url": "https://www.yeosu.go.kr/tour/lodge_food/food/group_food/food_all?idx=4193&mode=foodView"}
+      },
       "menus": [
         { "name": "꽃게정식", "highlight": "대표" },
         { "name": "어린이 수제 돈가스" }
@@ -604,6 +715,11 @@
       "category": "국밥",
       "address": "전남광주통합특별시 순천시 장평로 65",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 34.9456582,
+        "longitude": 127.4939713,
+        "source": {"title": "순천시 건봉국밥 지도", "url": "https://www.suncheon.go.kr/stay/0006/0002/0001/?stayFoodIdx=B0055"}
+      },
       "menus": [
         { "name": "돼지국밥", "highlight": "대표" }
       ],
@@ -620,7 +736,7 @@
       "address": "전남광주통합특별시 담양군 봉산면 한수동로 155",
       "checkedAt": "2026-12-03",
       "menus": [
-        { "name": "달빛정식", "highlight": "대표" },
+        { "name": "달빛정식", "highlight": "인기" },
         { "name": "한우떡갈비" },
         { "name": "황칠삼계탕" }
       ],
@@ -636,6 +752,11 @@
       "category": "낙지 요리",
       "address": "전남광주통합특별시 목포시 미항로 197",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 34.800192,
+        "longitude": 126.43786,
+        "source": {"title": "목포시 독천골 주소와 메뉴", "url": "https://www.mokpo.go.kr/tour/attraction/area?idx=83027&mode=view"}
+      },
       "menus": [
         { "name": "육회낙지탕탕이", "highlight": "대표" },
         { "name": "낙지호롱구이" },
@@ -654,6 +775,11 @@
       "category": "김밥",
       "address": "경상북도 경주시 탑리3길 2",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.8216932,
+        "longitude": 129.2107897,
+        "source": {"title": "경주시 교리김밥 본점 지도", "url": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=1717&mnu_uid=4830"}
+      },
       "menus": [
         { "name": "달걀지단 김밥", "highlight": "대표" }
       ],
@@ -718,6 +844,11 @@
       "category": "해장국",
       "address": "제주특별자치도 제주시 서사로 11",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 33.5114884,
+        "longitude": 126.5200864,
+        "source": {"title": "제주관광공사 우진해장국 안내", "url": "https://m.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018375&menuId=DOM_000001719000000000"}
+      },
       "menus": [
         { "name": "고사리육개장", "highlight": "대표" },
         { "name": "몸국" },
@@ -735,6 +866,11 @@
       "category": "제주식 국수",
       "address": "제주특별자치도 제주시 항골남길 46",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 33.5168201,
+        "longitude": 126.5169905,
+        "source": {"title": "제주관광공사 자매국수 안내", "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000012575&menuId=DOM_000001703010008000"}
+      },
       "menus": [
         { "name": "고기국수", "highlight": "대표" },
         { "name": "비빔국수" },
@@ -752,6 +888,11 @@
       "category": "보말칼국수",
       "address": "제주특별자치도 서귀포시 대정읍 신영로36번길 62",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 33.2199418,
+        "longitude": 126.2490877,
+        "source": {"title": "제주관광공사 옥돔식당 안내", "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000001111&menuId=DOM_000001719001000000"}
+      },
       "menus": [
         { "name": "보말전복손칼국수", "highlight": "대표" }
       ],
@@ -767,6 +908,11 @@
       "category": "물회",
       "address": "제주특별자치도 서귀포시 남원읍 공천포로 89",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 33.2664055,
+        "longitude": 126.6426731,
+        "source": {"title": "제주관광공사 공천포식당 안내", "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000009013&menuId=DOM_000001719000000000"}
+      },
       "menus": [
         { "name": "한치물회", "highlight": "대표" },
         { "name": "전복물회" },
