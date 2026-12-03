@@ -1,3 +1,4 @@
+import { ArrowUpRight, ChartNoAxesColumnIncreasing } from "lucide-react";
 import Link from "next/link";
 import { restaurantListings, restaurantRegionPath, restaurantRegions, type RestaurantRegion } from "@/data/restaurants";
 import { restaurantCatalog } from "@/lib/restaurants";
@@ -26,17 +27,22 @@ export function RestaurantDirectory({ region }: { region?: RestaurantRegion }) {
             ))}
           </nav>
           <div>
-            <RestaurantResults key={region ?? "all"} {...listing} />
             {!listing.rankings.some(({ kind }) => kind === "popular") && (
               <a
                 href="https://korean.visitkorea.or.kr/main/area_chart.do"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-3 inline-flex min-h-11 items-center px-3 text-sm font-semibold text-key underline underline-offset-4 sm:px-4"
+                className="group mb-6 flex min-h-11 items-center gap-3 rounded-lg border bg-muted px-3 py-3 hover:border-line-strong sm:px-4"
               >
-                한국관광공사 월간 음식점 순위 보기<span className="sr-only"> (새 창)</span>
+                <ChartNoAxesColumnIncreasing className="size-5 shrink-0 text-key" aria-hidden />
+                <span className="min-w-0 flex-1">
+                  <span className="block font-bold text-key group-hover:underline">월간 음식점 검색량 순위<span className="sr-only"> (새 창)</span></span>
+                  <span className="block text-xs text-muted-foreground sm:text-sm">한국관광공사 · 내비게이션 목적지 검색 기준</span>
+                </span>
+                <ArrowUpRight className="size-4 shrink-0 text-key" aria-hidden />
               </a>
             )}
+            <RestaurantResults key={region ?? "all"} {...listing} />
           </div>
         </div>
       </div>

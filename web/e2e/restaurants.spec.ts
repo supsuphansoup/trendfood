@@ -18,7 +18,11 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
   await expect(regions.getByRole("link", { name: "부산", exact: true })).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("heading", { name: "확인된 음식점" })).toBeVisible();
   await expect(page.getByRole("button", { name: "급상승순" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /한국관광공사 월간 음식점 순위 보기/ })).toHaveAttribute("href", "https://korean.visitkorea.or.kr/main/area_chart.do");
+  await expect(page.getByRole("link", { name: /월간 음식점 검색량 순위/ })).toHaveAttribute("href", "https://korean.visitkorea.or.kr/main/area_chart.do");
+  await expect(page.getByRole("button", { name: "검색량순" })).toHaveCount(0);
+  const thumbnail = page.getByRole("link", { name: /신창국밥 본점/ }).locator("img");
+  await expect.poll(() => thumbnail.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(960);
+  await expect(page.getByRole("link", { name: /해운대암소갈비집/ }).locator("img")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "명동교자 본점" })).toHaveCount(0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({ path: `test-results/restaurants-list-${info.project.name}.png`, fullPage: true });
@@ -43,6 +47,14 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
   const featured = page.getByRole("region", { name: "인기·대표 메뉴" });
   await expect(featured.getByRole("listitem").filter({ hasText: "이북식 순대" })).toContainText("인기");
   await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByText(/\d원/)).toHaveCount(0);
+  const photo = page.getByRole("img", { name: "신창국밥 본점의 파란 간판과 입구" });
+  await photo.scrollIntoViewIfNeeded();
+  await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(960);
+  await expect(page.getByRole("link", { name: /부산광역시 서구청.*사진 출처/ })).toHaveAttribute("href", /^https:\/\/www\.bsseogu\.go\.kr\//);
+  await expect(page.getByRole("link", { name: /공공누리 제3유형/ })).toHaveAttribute("href", "https://www.kogl.or.kr/info/licenseType3.do");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/restaurants-photo-detail-${info.project.name}.png`, fullPage: true });
   await page.getByRole("link", { name: "부산 음식점", exact: true }).click();
   await expect(page).toHaveURL(/\/restaurants\/region\/busan\/?$/);
 });

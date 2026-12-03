@@ -8,6 +8,14 @@
       "category": "칼국수·만두",
       "address": "서울 중구 명동10길 29",
       "checkedAt": "2026-12-03",
+      "photo": {
+        "alt": "명동교자의 칼국수",
+        "width": 960,
+        "height": 702,
+        "source": { "title": "Mobius6 · 위키미디어 공용", "url": "https://commons.wikimedia.org/wiki/File:Kalguksu_20230430_002.jpg" },
+        "license": { "title": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/" },
+        "changes": "위키미디어에서 크기를 줄인 사진"
+      },
       "menus": [
         { "name": "칼국수", "highlight": "대표" },
         { "name": "만두", "highlight": "대표" },
@@ -44,6 +52,13 @@
       "category": "돼지국밥",
       "address": "부산 서구 보수대로 53",
       "checkedAt": "2026-12-03",
+      "photo": {
+        "alt": "신창국밥 본점의 파란 간판과 입구",
+        "width": 960,
+        "height": 540,
+        "source": { "title": "부산광역시 서구청", "url": "https://www.bsseogu.go.kr/tour/board/view.do?boardId=BBS_0000058&dataSid=165658&menuCd=DOM_000000305001000000&paging=ok&startPage=2" },
+        "license": { "title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do" }
+      },
       "menus": [
         { "name": "돼지국밥", "highlight": "대표" },
         { "name": "이북식 순대", "highlight": "인기" }

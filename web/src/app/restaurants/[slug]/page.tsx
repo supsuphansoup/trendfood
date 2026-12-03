@@ -1,8 +1,9 @@
 import { ChevronLeft, MapPin } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { restaurantMapUrl, restaurantPath, restaurantRegionPath, restaurantRegions } from "@/data/restaurants";
+import { restaurantMapUrl, restaurantPath, restaurantPhotoPath, restaurantRegionPath, restaurantRegions } from "@/data/restaurants";
 import { SITE_NAME } from "@/data/site";
 import { restaurantCatalog } from "@/lib/restaurants";
 
@@ -33,6 +34,7 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
   const region = restaurantRegions.find(({ id }) => id === restaurant.region);
   const featured = restaurant.menus.filter(({ highlight }) => highlight);
   const hasPopularMenu = featured.some(({ highlight }) => highlight === "인기");
+  const { photo } = restaurant;
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-[1100px] px-5 pt-4 pb-12 sm:px-8 md:pt-6 md:pb-16">
@@ -87,6 +89,20 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
                 </li>
               ))}
             </ul>
+            {photo && (
+              <figure className="mt-4">
+                <Image src={restaurantPhotoPath(restaurant.slug)} alt={photo.alt} width={photo.width} height={photo.height} className="h-auto w-full" />
+                <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                  <a href={photo.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-key underline underline-offset-4">
+                    {photo.source.title}<span className="sr-only"> (사진 출처, 새 창)</span>
+                  </a>
+                  <a href={photo.license.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-key underline underline-offset-4">
+                    {photo.license.title}<span className="sr-only"> (사진 이용 조건, 새 창)</span>
+                  </a>
+                  {photo.changes && <span>{photo.changes}</span>}
+                </figcaption>
+              </figure>
+            )}
           </section>
         </div>
       </div>

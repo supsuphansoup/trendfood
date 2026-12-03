@@ -1,27 +1,32 @@
 "use client";
 
 import { ChevronRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
-import { restaurantPath, restaurantRegions, type Restaurant, type restaurantListings } from "@/data/restaurants";
+import { restaurantPath, restaurantPhotoPath, restaurantRegions, type Restaurant, type restaurantListings } from "@/data/restaurants";
 
-const rankingLabels = { popular: "인기순", rising: "급상승순" } as const;
+const rankingLabels = { popular: "검색량순", rising: "급상승순" } as const;
 
 function RestaurantRow({ restaurant, rank }: { restaurant: Restaurant; rank?: number }) {
   const region = restaurantRegions.find(({ id }) => id === restaurant.region)?.name;
   const featured = restaurant.menus.filter(({ highlight }) => highlight);
   const menus = (featured.length ? featured : restaurant.menus).slice(0, 2).map(({ name }) => name).join(" · ");
+  const { photo } = restaurant;
   return (
     <Link
       href={restaurantPath(restaurant.slug)}
-      className="group flex min-h-24 items-center gap-4 px-3 py-4 hover:bg-muted focus-visible:bg-muted sm:px-4"
+      className="group flex min-h-24 items-center gap-3 px-3 py-4 hover:bg-muted focus-visible:bg-muted sm:gap-4 sm:px-4"
     >
       {rank !== undefined && <span className="shrink-0 text-xl font-black tabular-nums text-key">{rank}<span className="text-xs">위</span></span>}
       <div className="min-w-0 flex-1">
         <p className="text-xs font-semibold text-muted-foreground sm:text-sm">{region} {restaurant.district}<span aria-hidden> · </span>{restaurant.category}</p>
         <h3 className="mt-1 text-lg font-bold wrap-anywhere tracking-tight group-hover:text-key sm:text-xl">{restaurant.name}</h3>
-        <p className="mt-1 text-sm text-body">{menus}</p>
+        <p className="mt-1 text-sm wrap-anywhere text-body">{menus}</p>
       </div>
+      {photo && (
+        <Image src={restaurantPhotoPath(restaurant.slug)} alt="" width={photo.width} height={photo.height} className="h-auto w-24 shrink-0 sm:w-36" />
+      )}
       <ChevronRight className="size-5 shrink-0 text-muted-foreground" aria-hidden />
     </Link>
   );
@@ -37,7 +42,7 @@ export function RestaurantResults({ restaurants, rankings }: ReturnType<typeof r
     <section aria-labelledby="restaurant-results-title">
       <div className="mb-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 sm:px-4">
         <h2 id="restaurant-results-title" className="text-xl font-black tracking-tight">
-          {ranking ? `${rankingLabels[ranking.kind]} 음식점` : "확인된 음식점"}
+          {ranking ? (ranking.kind === "popular" ? "음식점 검색량 순위" : "급상승 음식점") : "확인된 음식점"}
         </h2>
         {rankings.length > 0 && (
           <div role="group" aria-label="음식점 정렬" className="flex flex-wrap gap-1">

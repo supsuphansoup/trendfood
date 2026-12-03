@@ -6,6 +6,14 @@ export const restaurantRegions = [
 export type RestaurantRegion = (typeof restaurantRegions)[number]["id"];
 export type RestaurantSource = { title: string; url: string };
 export type RestaurantMenu = { name: string; highlight?: "대표" | "인기"; portion?: string; price?: number };
+type RestaurantPhoto = {
+  alt: string;
+  width: number;
+  height: number;
+  source: RestaurantSource;
+  license: RestaurantSource;
+  changes?: string;
+};
 export type Restaurant = {
   slug: string;
   name: string;
@@ -14,6 +22,7 @@ export type Restaurant = {
   category: string;
   address: string;
   checkedAt: string;
+  photo?: RestaurantPhoto;
   menus: RestaurantMenu[];
   sources: RestaurantSource[];
 };
@@ -57,7 +66,7 @@ export function parseRestaurants(raw: unknown, today: string): RestaurantCatalog
   for (const restaurant of raw.restaurants) {
     if (!object(restaurant) || !text(restaurant.slug) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(restaurant.slug) ||
       restaurant.slug === "region" || regionsBySlug.has(restaurant.slug)) return fail("고유한 지점 주소 키가 필요해요");
-    const { slug, region, address, checkedAt, menus, sources } = restaurant;
+    const { slug, region, address, checkedAt, menus, sources, photo } = restaurant;
     const regionName = restaurantRegions.find(({ id }) => id === region)?.name;
     if (!regionName || !text(restaurant.name) || !text(restaurant.district) || !text(restaurant.category) ||
       !text(address) || !address.startsWith(`${regionName} ${restaurant.district} `) ||
@@ -66,6 +75,10 @@ export function parseRestaurants(raw: unknown, today: string): RestaurantCatalog
     addresses.add(address);
 
     if (!Array.isArray(sources) || sources.length === 0 || !sources.every(isSource)) return fail(`${slug}: 확인 가능한 HTTPS 출처가 필요해요`);
+    if (photo !== undefined && (!object(photo) || !text(photo.alt) || !positiveInteger(photo.width) || !positiveInteger(photo.height) ||
+      !isSource(photo.source) || !isSource(photo.license) || (photo.changes !== undefined && !text(photo.changes)))) {
+      return fail(`${slug}: 사진 설명·크기·출처·이용 조건을 확인해 주세요`);
+    }
     if (!Array.isArray(menus) || menus.length === 0) return fail(`${slug}: 확인된 메뉴가 필요해요`);
     const menuNames = new Set<string>();
     for (const menu of menus) {
@@ -119,6 +132,7 @@ export function restaurantListings(catalog: RestaurantCatalog, region?: Restaura
 }
 
 export const restaurantPath = (slug: string) => `/restaurants/${slug}`;
+export const restaurantPhotoPath = (slug: string) => `/restaurant-photos/${slug}.jpg`;
 export const restaurantRegionPath = (region?: RestaurantRegion) =>
   region ? `/restaurants/region/${region}` : "/restaurants";
 export const restaurantMapUrl = (address: string) =>
