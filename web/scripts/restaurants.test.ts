@@ -1,0 +1,66 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import test from "node:test";
+import { publicationDate } from "../src/data/content.ts";
+import { parseRestaurants, restaurantListings, restaurantMapUrl, type RestaurantRanking } from "../src/data/restaurants.ts";
+
+const snapshot: unknown = JSON.parse(readFileSync(new URL("../src/data/restaurants.json", import.meta.url), "utf8"));
+const today = publicationDate(new Date());
+
+const ranking: RestaurantRanking = {
+  region: "seoul",
+  kind: "popular",
+  from: "2026-11-01",
+  through: "2026-11-30",
+  metric: "테스트 목적지 검색 건수",
+  source: { title: "단위 테스트 출처", url: "https://example.com/ranking" },
+  entries: [
+    { slug: "myeongdong-kyoja", rank: 4 },
+    { slug: "hadongkwan-myeongdong", rank: 2 },
+  ],
+};
+
+test("공개 음식점 목록은 지역을 나누고 집계가 없을 때 순위를 만들지 않는다", () => {
+  const catalog = parseRestaurants(snapshot, today);
+  assert.ok(catalog.restaurants.length >= 4);
+  const seoul = restaurantListings({ ...catalog, rankings: [] }, "seoul");
+  assert.ok(seoul.restaurants.some(({ slug }) => slug === "myeongdong-kyoja"));
+  assert.ok(seoul.restaurants.every(({ region }) => region === "seoul"));
+  assert.deepEqual(seoul.rankings, []);
+  const busan = restaurantListings(catalog, "busan");
+  assert.ok(busan.restaurants.some(({ menus }) => menus.some(({ highlight }) => highlight === "인기")));
+});
+
+test("지역 순위는 원본 등수·기간을 보존하고 전체나 다른 지역으로 섞이지 않는다", () => {
+  const base = parseRestaurants(snapshot, today);
+  const rising: RestaurantRanking = { ...ranking, kind: "rising", entries: [{ slug: "myeongdong-kyoja", rank: 1 }] };
+  const catalog = parseRestaurants({ ...base, rankings: [ranking, rising] }, today);
+  const [popular, recent] = restaurantListings(catalog, "seoul").rankings;
+  assert.deepEqual(popular.rows.map(({ restaurant, rank }) => [restaurant.slug, rank]), [
+    ["hadongkwan-myeongdong", 2], ["myeongdong-kyoja", 4],
+  ]);
+  assert.deepEqual([popular.from, popular.through, popular.source], [ranking.from, ranking.through, ranking.source]);
+  assert.deepEqual(recent.rows.map(({ rank }) => rank), [1]);
+  assert.deepEqual(restaurantListings(catalog).rankings, []);
+  assert.deepEqual(restaurantListings(catalog, "busan").rankings, []);
+});
+
+test("다른 지역·없는 지점·중복 등수와 집계 기간·출처 오류를 차단한다", () => {
+  const base = parseRestaurants(snapshot, today);
+  for (const entries of [
+    [{ slug: "shinchang-gukbap", rank: 1 }],
+    [{ slug: "missing-restaurant", rank: 1 }],
+    ranking.entries.map((entry) => ({ ...entry, rank: 1 })),
+  ]) {
+    assert.throws(() => parseRestaurants({ ...base, rankings: [{ ...ranking, entries }] }, today), /같은 지역의 지점과 원본 등수/);
+  }
+  assert.throws(() => parseRestaurants({ ...base, rankings: [{ ...ranking, from: "2026-12-01" }] }, today), /집계 기간/);
+  assert.throws(() => parseRestaurants({ ...base, rankings: [{ ...ranking, source: { ...ranking.source, url: "file:///ranking" } }] }, today), /출처/);
+});
+
+test("지도 링크는 확인한 지점 주소를 한 번 인코딩한다", () => {
+  const address = "부산 서구 보수대로 53";
+  const url = new URL(restaurantMapUrl(address));
+  assert.equal(url.origin, "https://map.kakao.com");
+  assert.equal(decodeURIComponent(url.pathname), `/link/search/${address}`);
+});

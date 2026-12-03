@@ -1,0 +1,77 @@
+{
+  "restaurants": [
+    {
+      "slug": "myeongdong-kyoja",
+      "name": "명동교자 본점",
+      "region": "seoul",
+      "district": "중구",
+      "category": "칼국수·만두",
+      "address": "서울 중구 명동10길 29",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "칼국수", "highlight": "대표" },
+        { "name": "만두", "highlight": "대표" },
+        { "name": "비빔국수" },
+        { "name": "콩국수" }
+      ],
+      "sources": [
+        { "title": "서울시 관광 안내", "url": "https://korean.visitseoul.net/citycenter/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90_/8570" },
+        { "title": "서울미래유산 본점·메뉴 안내", "url": "https://futureheritage.seoul.go.kr/futureHeritageMeet/futureHeritage/view.do?htNo=3605" }
+      ]
+    },
+    {
+      "slug": "hadongkwan-myeongdong",
+      "name": "하동관 명동 본점",
+      "region": "seoul",
+      "district": "중구",
+      "category": "곰탕",
+      "address": "서울 중구 명동9길 12",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "곰탕", "highlight": "대표" },
+        { "name": "수육", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "서울시 관광 안내", "url": "https://korean.visitseoul.net/restaurants/%ED%95%98%EB%8F%99%EA%B4%80/KOP005614" },
+        { "title": "하동관 공식 홈페이지", "url": "https://www.hadongkwan.com/" }
+      ]
+    },
+    {
+      "slug": "shinchang-gukbap",
+      "name": "신창국밥 본점",
+      "region": "busan",
+      "district": "서구",
+      "category": "돼지국밥",
+      "address": "부산 서구 보수대로 53",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "돼지국밥", "highlight": "대표" },
+        { "name": "이북식 순대", "highlight": "인기" }
+      ],
+      "sources": [
+        { "title": "비짓부산 본점·메뉴 안내", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=198" }
+      ]
+    },
+    {
+      "slug": "haeundae-amsogalbijip",
+      "name": "해운대암소갈비집",
+      "region": "busan",
+      "district": "해운대구",
+      "category": "한우구이",
+      "address": "부산 해운대구 해운대해변로 333",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "생갈비", "highlight": "대표", "portion": "180g", "price": 63000 },
+        { "name": "양념갈비", "highlight": "대표", "portion": "180g", "price": 59000 },
+        { "name": "불고기", "portion": "200g", "price": 55000 },
+        { "name": "뚝배기된장", "price": 7000 },
+        { "name": "감자사리", "price": 3000 },
+        { "name": "공기밥 + 된장찌개", "price": 3000 }
+      ],
+      "sources": [
+        { "title": "해운대암소갈비집 공식 메뉴", "url": "https://www.haeundaegalbi.com/galbi" }
+      ]
+    }
+  ],
+  "rankings": []
+}

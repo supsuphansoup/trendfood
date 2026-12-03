@@ -1,0 +1,53 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출처를 확인한다", async ({ page }, info) => {
+  await page.goto("/");
+  const tabs = page.getByRole("navigation", { name: "서비스 탐색" });
+  await expect(tabs.getByRole("link", { name: "음식", exact: true })).toHaveAttribute("aria-current", "true");
+  await tabs.getByRole("link", { name: "음식점", exact: true }).click();
+  await expect(page).toHaveURL(/\/restaurants\/?$/);
+  await expect(tabs.getByRole("link", { name: "음식점", exact: true })).toHaveAttribute("aria-current", "true");
+  const regions = page.getByRole("navigation", { name: "음식점 지역" });
+  await regions.getByRole("link", { name: "서울", exact: true }).click();
+  await expect(page.getByRole("heading", { name: "서울 음식점", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "명동교자 본점" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "해운대암소갈비집" })).toHaveCount(0);
+  await regions.getByRole("link", { name: "부산", exact: true }).click();
+  await expect(page).toHaveURL(/\/restaurants\/region\/busan\/?$/);
+  await expect(regions.getByRole("link", { name: "부산", exact: true })).toHaveAttribute("aria-current", "page");
+  await expect(page.getByRole("heading", { name: "확인된 음식점" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "급상승순" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /한국관광공사 월간 음식점 순위 보기/ })).toHaveAttribute("href", "https://korean.visitkorea.or.kr/main/area_chart.do");
+  await expect(page.getByRole("heading", { name: "명동교자 본점" })).toHaveCount(0);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.screenshot({ path: `test-results/restaurants-list-${info.project.name}.png`, fullPage: true });
+
+  await page.getByRole("link", { name: /해운대암소갈비집/ }).click();
+  await expect(page).toHaveURL(/\/restaurants\/haeundae-amsogalbijip\/?$/);
+  await expect(page.getByRole("heading", { name: "해운대암소갈비집", level: 1 })).toBeVisible();
+  await expect(page.getByRole("region", { name: "대표 메뉴" }).getByText("생갈비", { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByText("63,000원", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /카카오맵에서 보기/ })).toHaveAttribute(
+    "href", `https://map.kakao.com/link/search/${encodeURIComponent("부산 해운대구 해운대해변로 333")}`,
+  );
+  await expect(page.getByRole("link", { name: /해운대암소갈비집 공식 메뉴/ })).toHaveAttribute("href", "https://www.haeundaegalbi.com/galbi");
+  await expect(page.getByRole("region", { name: "확인 날짜와 출처" }).locator("time")).toHaveAttribute("datetime", /^\d{4}-\d{2}-\d{2}$/);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/restaurants-detail-${info.project.name}.png`, fullPage: true });
+
+  await page.goBack();
+  await expect(page.getByRole("heading", { name: "부산 음식점", exact: true })).toBeVisible();
+  await page.getByRole("link", { name: /신창국밥 본점/ }).click();
+  const featured = page.getByRole("region", { name: "인기·대표 메뉴" });
+  await expect(featured.getByRole("listitem").filter({ hasText: "이북식 순대" })).toContainText("인기");
+  await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByText(/\d원/)).toHaveCount(0);
+  await page.getByRole("link", { name: "부산 음식점", exact: true }).click();
+  await expect(page).toHaveURL(/\/restaurants\/region\/busan\/?$/);
+});
+
+test("없는 지역·음식점은 정적 상세를 만들지 않는다", async ({ request }) => {
+  expect((await request.get("/restaurants/region/unknown")).status()).toBe(404);
+  expect((await request.get("/restaurants/unknown-restaurant")).status()).toBe(404);
+});

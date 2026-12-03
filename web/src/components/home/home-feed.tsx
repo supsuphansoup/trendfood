@@ -11,6 +11,7 @@ import {
   X,
 } from "lucide-react";
 import { SiteLogo } from "@/components/site-logo";
+import { ExploreNav } from "@/components/explore-nav";
 import Link from "next/link";
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AdSlot } from "@/components/ad-slot";
@@ -409,7 +410,7 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
 
   return (
     <>
-      <header className="home-site-header border-b bg-card">
+      <header className="explore-site-header border-b bg-card">
           <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-[var(--hero-gutter)] py-2.5 max-[361px]:flex max-[361px]:flex-wrap max-[361px]:py-2 md:gap-x-3">
             <Link href="/" onClick={reset} className="flex min-h-11 items-center min-[361px]:max-md:[&>img]:w-32">
               <SiteLogo />
@@ -437,6 +438,7 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
               </button>
             </nav>
           </div>
+          <ExploreNav active="food" />
       </header>
 
       <main>
