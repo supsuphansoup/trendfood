@@ -6,16 +6,14 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --explore-tab-height: 2.75rem;
+  --explore-header-height: 67px;
 }
 
 .home-hero, .explore-site-header {
   --hero-gutter: clamp(20px, 5vw, 88px);
 }
 .home-hero {
-  --hero-header-controls-height: 67px;
-  --hero-header-height: calc(var(--hero-header-controls-height) + var(--explore-tab-height) + 1px);
-  --hero-photo-height: calc(100svh - var(--hero-header-height) - var(--hero-progress-height, 0px));
+  --hero-photo-height: calc(100svh - var(--explore-header-height) - var(--hero-progress-height, 0px));
   position: relative;
   isolation: isolate;
   color: var(--hero-ink);
@@ -189,9 +187,6 @@
 @media (pointer: fine) {
   .home-hero-viewport, .home-hero-photo a { cursor: grab; }
   .home-hero-viewport[data-dragging], .home-hero-viewport[data-dragging] .home-hero-photo a { cursor: grabbing; }
-}
-@media (width < 361px) {
-  .home-hero { --hero-header-controls-height: 115px; }
 }
 @media (width < 768px) {
   .home-hero-photo { overflow: hidden; }

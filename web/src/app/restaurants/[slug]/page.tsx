@@ -1,9 +1,9 @@
 import { ArrowUpRight, ChevronLeft, MapPin } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
+import { ExploreListLink } from "@/components/explore-header";
 import { notFound } from "next/navigation";
-import { restaurantMapEmbedUrl, restaurantMapUrl, restaurantPath, restaurantPhotoPath, restaurantRegionPath, restaurantRegions } from "@/data/restaurants";
+import { restaurantMapEmbedUrl, restaurantMapUrl, restaurantPath, restaurantPhotoPath, restaurantRegionPath } from "@/data/restaurants";
 import { SITE_NAME } from "@/data/site";
 import { restaurantCatalog } from "@/lib/restaurants";
 
@@ -36,16 +36,15 @@ const detailSections = [
 export default async function RestaurantPage({ params }: PageProps<"/restaurants/[slug]">) {
   const restaurant = await getRestaurant(params);
   if (!restaurant) notFound();
-  const region = restaurantRegions.find(({ id }) => id === restaurant.region);
   const popular = restaurant.menus.filter(({ highlight }) => highlight === "인기");
   const featured = restaurant.menus.filter(({ highlight }) => highlight === "대표");
   const { location, photo } = restaurant;
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-[1100px] px-5 pt-4 pb-12 sm:px-8 md:pt-6 md:pb-16">
-        <Link href={restaurantRegionPath(restaurant.region)} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-key">
-          <ChevronLeft className="size-4" aria-hidden /> {region?.name} 음식점
-        </Link>
+        <ExploreListLink section="restaurants" href={restaurantRegionPath(restaurant.region)} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-key">
+          <ChevronLeft className="size-4" aria-hidden /> 음식점 목록
+        </ExploreListLink>
         <div className="mt-3 md:mt-5">
           <p className="mb-2 text-sm font-semibold text-muted-foreground">{restaurant.category}</p>
           <h1 className="text-4xl font-black tracking-tight md:text-5xl">{restaurant.name}</h1>

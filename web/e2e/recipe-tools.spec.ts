@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { openFoodSearch } from "./food-search";
 
 test.beforeEach(async ({ page }) => {
   await page.route(/youtube(?:-nocookie)?\.com\//, (route) => route.fulfill({ body: "" }));
@@ -78,6 +79,7 @@ test("방문 통계는 허용 전 호출하지 않고 검색어·필터를 보�
   expect(loads).toBe(0);
   await page.getByRole("button", { name: "통계 허용", exact: true }).click();
   await expect.poll(() => loads).toBe(1);
+  await openFoodSearch(page);
   await page.getByRole("searchbox", { name: "음식 이름이나 재료로 검색" }).fill("비밀검색어");
   await page.getByRole("button", { name: "검색", exact: true }).click();
   const events = () => page.evaluate(() => (window.dataLayer ?? []) as unknown[][]);
@@ -88,6 +90,7 @@ test("방문 통계는 허용 전 호출하지 않고 검색어·필터를 보�
   await page.locator("summary").filter({ hasText: "방문 통계 설정" }).click();
   await page.getByRole("button", { name: "허용하지 않기", exact: true }).click();
   const count = (await events()).length;
+  await openFoodSearch(page);
   await page.getByRole("searchbox", { name: "음식 이름이나 재료로 검색" }).fill("다른검색");
   await page.getByRole("button", { name: "검색", exact: true }).click();
   expect((await events()).length).toBe(count);

@@ -10,9 +10,9 @@ import {
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import { SiteLogo } from "@/components/site-logo";
-import { ExploreNav } from "@/components/explore-nav";
+import { ExploreHeader, useExploreListPosition } from "@/components/explore-header";
 import Link from "next/link";
+import { flushSync } from "react-dom";
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { AdSlot } from "@/components/ad-slot";
 import { FoodCard } from "@/components/home/food-card";
@@ -32,6 +32,7 @@ type Sort = (typeof sortOptions)[number];
 type Tab = "전체" | (typeof categoryOptions)[number] | "찜";
 type Collection = "all" | "recent" | "trends" | "everyday";
 const trendTabLabel = "유행 음식";
+const headerHeight = () => document.querySelector(".explore-site-header")?.getBoundingClientRect().height ?? 0;
 
 function scrollBehavior(): ScrollBehavior {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
@@ -154,6 +155,7 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
   const [applied, setApplied] = useState("");
   const [showTop, setShowTop] = useState(false);
   const [searchDocked, setSearchDocked] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [columns, setColumns] = useState<2 | 3>(2);
@@ -168,12 +170,14 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
   const filterControlsRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  useExploreListPosition("food", ready);
 
   useEffect(() => {
     const controls = filterControlsRef.current;
     const list = listRef.current;
     if (!controls || !list) return;
-    const updateScrollMargin = () => { list.style.scrollMarginTop = `${controls.offsetHeight}px`; };
+    const updateScrollMargin = () => { list.style.scrollMarginTop = `${headerHeight() + controls.offsetHeight}px`; };
     updateScrollMargin();
     const observer = new ResizeObserver(updateScrollMargin);
     observer.observe(controls);
@@ -261,7 +265,7 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
     if (!feed) return;
     const onScroll = () => {
       setShowTop(window.scrollY > 900);
-      setSearchDocked(feed.getBoundingClientRect().top <= 0);
+      setSearchDocked(feed.getBoundingClientRect().top <= headerHeight());
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -338,12 +342,12 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
     const feed = feedRef.current;
     if (!feed) return;
     // 검색 줄과 필터 높이가 바뀌어도 고정 영역이 시작하는 위치는 같다.
-    window.scrollTo({ top: Math.ceil(window.scrollY + feed.getBoundingClientRect().top), behavior: scrollBehavior() });
+    window.scrollTo({ top: Math.ceil(window.scrollY + feed.getBoundingClientRect().top - headerHeight()), behavior: scrollBehavior() });
   };
   /** 목록 시작이 화면 위나 고정 필터 아래에 있으면 다시 드러낸다. */
   const toList = () => {
     const el = listRef.current;
-    if (el && el.getBoundingClientRect().top < (filterControlsRef.current?.offsetHeight ?? 0)) {
+    if (el && el.getBoundingClientRect().top < headerHeight() + (filterControlsRef.current?.offsetHeight ?? 0)) {
       scrollToList();
     }
   };
@@ -396,6 +400,7 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
   };
   const submitSearch = () => {
     if (!curated) setYear(null);
+    setMobileSearchOpen(false);
     setApplied(query);
     track("search", { search_term: "redacted", query_length: query.trim().length });
     scrollToList();
@@ -410,15 +415,41 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
 
   return (
     <>
-      <header className="explore-site-header border-b bg-card">
-          <div className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-[var(--hero-gutter)] py-2.5 max-[361px]:flex max-[361px]:flex-wrap max-[361px]:py-2 md:gap-x-3">
-            <Link href="/" onClick={reset} className="flex min-h-11 items-center min-[361px]:max-md:[&>img]:w-32">
-              <SiteLogo />
-            </Link>
-            <div className="h-[46px] w-full min-w-0 max-[361px]:order-last max-[361px]:basis-full md:max-w-[17rem] md:justify-self-end">
-              {!searchDocked && <FoodSearch id="q" className="w-full" query={query} onQueryChange={updateQuery} onSearch={submitSearch} />}
-            </div>
-            <nav aria-label="바로가기" className="ml-auto flex items-center gap-1 text-sm md:gap-2">
+      <ExploreHeader
+        active="food"
+        onHome={reset}
+        search={
+          <>
+            <button
+              ref={searchButtonRef}
+              type="button"
+              aria-label="음식 검색 열기"
+              aria-expanded={searchDocked ? undefined : mobileSearchOpen}
+              className="grid size-11 shrink-0 place-items-center rounded-md hover:bg-muted md:hidden"
+              onClick={() => {
+                if (!searchDocked) flushSync(() => setMobileSearchOpen(true));
+                document.getElementById(searchDocked ? "list-q" : "q")?.focus();
+              }}
+            >
+              <Search className="size-5" aria-hidden />
+            </button>
+            {!searchDocked && (
+              <div
+                className={cn("w-full min-w-0 max-md:absolute max-md:inset-x-0 max-md:top-full max-md:border-b max-md:bg-card max-md:px-[var(--hero-gutter)] max-md:py-2 md:max-w-[17rem]", !mobileSearchOpen && "max-md:hidden")}
+                onKeyDown={(event) => {
+                  if (event.key === "Escape" && mobileSearchOpen) {
+                    setMobileSearchOpen(false);
+                    searchButtonRef.current?.focus();
+                  }
+                }}
+              >
+                <FoodSearch id="q" className="w-full" query={query} onQueryChange={updateQuery} onSearch={submitSearch} />
+              </div>
+            )}
+          </>
+        }
+        actions={
+            <nav aria-label="바로가기" className="flex items-center gap-1 text-sm md:gap-2">
               <Link href="/about#partners" className="hidden min-h-11 items-center px-2.5 text-muted-foreground hover:text-foreground xl:inline-flex">
                 제휴 안내
               </Link>
@@ -437,9 +468,8 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
                 <LikeCount />
               </button>
             </nav>
-          </div>
-          <ExploreNav active="food" />
-      </header>
+        }
+      />
 
       <main>
       {leadFood && <HomeFeature foods={trendFoods.slice(0, 3)} curated={curated} onBrowse={browse} />}
@@ -447,7 +477,7 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
       <div className="w-full border-t bg-feed-surface">
       {/* 모바일 검색 줄이 생길 때 브라우저가 목록 위치를 보정해 고정 필터 뒤로 올리지 않게 한다. */}
       <div ref={feedRef} className="mx-auto w-full max-w-[1400px] px-5 [overflow-anchor:none]">
-        <section ref={filterControlsRef} aria-label="필터 설정" className="sticky top-0 z-20 bg-feed-surface">
+        <section ref={filterControlsRef} aria-label="필터 설정" className="sticky top-[var(--explore-header-height)] z-20 bg-feed-surface">
           <div className={cn("flex min-h-16 items-center gap-x-3 border-b", searchDocked && "max-md:grid max-md:grid-cols-[minmax(0,1fr)_auto] max-md:gap-y-2 max-md:pb-2")}>
             <nav aria-label="카테고리" className={cn("flex min-w-0 flex-1 gap-4 overflow-x-auto md:gap-8 [scrollbar-width:thin]", searchDocked && "max-md:col-span-2")}>
               {categoryTabs.map((t) => {

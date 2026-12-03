@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
+import { openFoodSearch } from "../e2e/food-search";
 import { readFileSync } from "node:fs";
 import type { ContentSnapshot } from "../src/data/content";
 import type { GeneratedImage } from "../src/data/generated-images";
@@ -328,6 +329,7 @@ test("음식 탐색: 유행 배경을 먼저 보여주고 모음·검색·공유
   await page.getByRole("button", { name: "전체 보기", exact: true }).click();
   await expect(page.locator("#list li h3")).toHaveText(trendFoods.map((food) => food.name));
   await page.screenshot({ path: `test-results/content/discovery-feed-${info.project.name}.png` });
+  await openFoodSearch(page);
   await page.getByRole("searchbox").fill("편의점까지");
   await page.getByRole("button", { name: "검색", exact: true }).click();
   await expect(page.locator("#list li h3")).toHaveText(snapshot.foods.filter((food) => food.name.includes("편의점까지") || food.why.includes("편의점까지") || food.history?.note.includes("편의점까지") || food.ingredients.some((ingredient) => ingredient.name.includes("편의점까지"))).sort((a, b) => period(b).localeCompare(period(a))).map((food) => food.name));
@@ -381,6 +383,7 @@ test("일상 레시피 카테고리: 비유행 레시피만 모으고 연도·�
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({ path: `test-results/content/everyday-category-${info.project.name}.png` });
+  await openFoodSearch(page);
   await page.getByRole("searchbox").fill("계란 파 라면");
   await page.getByRole("button", { name: "검색", exact: true }).click();
   await expect(cardTitles).toHaveText(["계란 파 라면"]);
@@ -721,6 +724,7 @@ test("수집 콘텐츠: 유행 음식만 최근에 확인된 유행 시기순으
   await expect(cards.first().getByTestId("food-description")).toBeVisible();
   expect((await cards.nth(2).boundingBox())!.y).toBeGreaterThan((await cards.nth(0).boundingBox())!.y);
 
+  await openFoodSearch(page);
   await page.getByRole("searchbox").fill("타피오카");
   await page.getByRole("button", { name: "검색", exact: true }).click();
   await expect(page.locator("#list li h3")).toHaveText(snapshot.foods.filter((food) => food.ingredients.some((ingredient) => ingredient.name.includes("타피오카")) || food.name.includes("타피오카") || food.why.includes("타피오카")).map((food) => food.name));
@@ -819,6 +823,7 @@ test("간식 탭 없이 기존 간식 주소는 유행 음식으로 열리고 �
   await page.getByRole("link", { name: "유행 음식", exact: true }).click();
   await page.screenshot({ path: `test-results/content/no-snack-tab-${info.project.name}.png` });
   const snack = snapshot.foods.find((food) => food.category === "간식")!;
+  await openFoodSearch(page);
   await page.getByRole("searchbox").fill(snack.name);
   await page.getByRole("button", { name: "검색", exact: true }).click();
   await expect(page.locator("#list").getByRole("heading", { name: snack.name, exact: true })).toBeVisible();
@@ -833,6 +838,7 @@ test("검색창은 스크롤에 따라 필터 옆과 헤더를 오가며 검색�
   const controls = page.getByRole("region", { name: "필터 설정" });
   const stickySearch = controls.getByRole("search");
   const input = stickySearch.getByRole("searchbox");
+  await openFoodSearch(page);
   await expect(headerSearch).toHaveValue("머랭");
   await expect(headerSearch).toBeInViewport();
   await expect(stickySearch).toHaveCount(0);
@@ -857,6 +863,8 @@ test("검색창은 스크롤에 따라 필터 옆과 헤더를 오가며 검색�
   await expect(page).not.toHaveURL(/\bq=/);
   await input.fill(name);
   await page.evaluate(() => window.scrollTo(0, 0));
+  await expect(stickySearch).toHaveCount(0);
+  await openFoodSearch(page);
   await expect(headerSearch).toBeInViewport();
   await expect(headerSearch).toHaveValue(name);
   await expect(stickySearch).toHaveCount(0);
@@ -871,7 +879,8 @@ test("펼친 필터는 목록을 스크롤해도 검색과 카테고리 아래�
   const panel = page.getByRole("complementary", { name: "음식 필터" });
   await toggle.click();
   await page.locator("#list").evaluate((list) => window.scrollBy(0, list.getBoundingClientRect().top + 160));
-  await expect.poll(async () => (await controls.boundingBox())!.y).toBeCloseTo(0, 0);
+  const banner = (await page.getByRole("banner").boundingBox())!;
+  await expect.poll(async () => (await controls.boundingBox())!.y).toBeCloseTo(banner.y + banner.height, 0);
   const controlsRowBottom = await toggle.evaluate((element) => element.parentElement!.getBoundingClientRect().bottom);
   const panelBox = (await panel.boundingBox())!;
   expect(Math.abs(panelBox.y - controlsRowBottom)).toBeLessThanOrEqual(1);

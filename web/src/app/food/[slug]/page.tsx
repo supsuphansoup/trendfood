@@ -1,4 +1,4 @@
-import { ArrowDown, ChevronDown, ChevronLeft, Play } from "lucide-react";
+import { ArrowDown, ChevronDown, Play } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -8,7 +8,7 @@ import { ShareButton } from "@/components/detail/share-button";
 import { TrendChart } from "@/components/detail/trend-chart";
 import { LikeButton } from "@/components/like-button";
 import { SiteFooter } from "@/components/site-footer";
-import { SiteLogo } from "@/components/site-logo";
+import { ExploreHeader } from "@/components/explore-header";
 import { SITE_NAME } from "@/data/site";
 import { getPublishedFood, getPublishedFoods } from "@/lib/catalog";
 import { foodUrl, recipeJson, safeJson } from "@/data/seo";
@@ -70,21 +70,15 @@ export default async function FoodPage({ params }: PageProps<"/food/[slug]">) {
   return (
     <>
       {structured && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(structured) }} />}
-      <header className="border-b bg-background">
-          <div className="mx-auto flex max-w-[1200px] flex-wrap items-center gap-2 px-5 py-4">
-            <Link
-              href="/"
-              className="flex min-h-11 items-center gap-1.5 text-foreground hover:text-accent"
-            >
-              <ChevronLeft className="size-5" aria-hidden />
-              <SiteLogo />
-            </Link>
-            <div className="ml-auto flex gap-1 rounded-full border px-1">
+      <ExploreHeader
+        active="food"
+        actions={
+            <div className="flex shrink-0 gap-1 rounded-full border px-1">
               <LikeButton slug={food.slug} name={food.name} className="size-[46px] bg-background" />
               <ShareButton title={food.name} url={foodUrl(food.slug)} />
             </div>
-          </div>
-      </header>
+        }
+      />
       <section aria-label="음식 소개" className={`mx-auto grid max-w-[1200px] gap-6 px-5 pt-6 pb-8 md:gap-10 md:pt-9 md:pb-11${food.imageAvailable ? " md:grid-cols-2 md:items-center" : ""}`}>
           {food.imageAvailable && <div className="motion-feature relative aspect-[4/3] overflow-hidden rounded-feature bg-secondary md:aspect-square">
             <FoodImage food={food} hero preload sizes="(max-width: 767px) 100vw, 580px" />

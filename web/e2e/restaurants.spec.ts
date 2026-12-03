@@ -1,9 +1,22 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 import { restaurantRegions, type Restaurant } from "../src/data/restaurants";
 
 const catalog = JSON.parse(readFileSync(new URL("../src/data/restaurants.json", import.meta.url), "utf8")) as { restaurants: Restaurant[] };
+
+async function chooseRegion(page: Page, name: string) {
+  await expect(page.getByRole("searchbox", { name: "음식점 이름이나 메뉴로 검색" })).toBeVisible();
+  const select = page.getByRole("combobox", { name: "음식점 지역" });
+  if (await select.isVisible()) {
+    await select.selectOption({ label: name });
+    await expect(select.locator("option:checked")).toHaveText(name);
+  } else {
+    const link = page.getByRole("navigation", { name: "음식점 지역" }).getByRole("link", { name, exact: true });
+    await link.click();
+    await expect(link).toHaveAttribute("aria-current", "page");
+  }
+}
 
 test.beforeEach(async ({ page }) => {
   await page.route("https://www.openstreetmap.org/export/embed.html?**", (route) =>
@@ -21,8 +34,7 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
   await tabs.getByRole("link", { name: "음식점", exact: true }).click();
   await expect(page).toHaveURL(/\/restaurants\/?$/);
   await expect(tabs.getByRole("link", { name: "음식점", exact: true })).toHaveAttribute("aria-current", "true");
-  const regions = page.getByRole("navigation", { name: "음식점 지역" });
-  await regions.getByRole("link", { name: "서울", exact: true }).click();
+  await chooseRegion(page, "서울");
   await expect(page.getByRole("heading", { name: "서울 음식점", exact: true })).toBeVisible();
   await expect(page.getByRole("heading", { name: "명동교자 본점" })).toBeVisible();
   await expect(page.getByRole("heading", { name: "해운대암소갈비집" })).toHaveCount(0);
@@ -31,9 +43,8 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
   );
   await expect(page.getByRole("link", { name: /봉피양 방이본관/ })).toContainText("평양냉면");
   await page.screenshot({ path: `test-results/restaurants-seoul-list-${info.project.name}.png`, fullPage: true });
-  await regions.getByRole("link", { name: "부산", exact: true }).click();
+  await chooseRegion(page, "부산");
   await expect(page).toHaveURL(/\/restaurants\/region\/busan\/?$/);
-  await expect(regions.getByRole("link", { name: "부산", exact: true })).toHaveAttribute("aria-current", "page");
   await expect(page.getByRole("heading", { name: "확인된 음식점" })).toBeVisible();
   await expect(page.getByRole("region", { name: "확인된 음식점" }).getByRole("listitem")).toHaveCount(
     catalog.restaurants.filter(({ region }) => region === "busan").length,
@@ -82,7 +93,7 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: `test-results/restaurants-photo-detail-${info.project.name}.png`, fullPage: true });
-  await page.getByRole("link", { name: "부산 음식점", exact: true }).click();
+  await page.getByRole("link", { name: "음식점 목록", exact: true }).click();
   await expect(page).toHaveURL(/\/restaurants\/region\/busan\/?$/);
 });
 
@@ -93,20 +104,16 @@ test("없는 지역·음식점은 정적 상세를 만들지 않는다", async (
 
 test("확대된 지역을 모두 탐색할 수 있고 대전 음식점 메뉴와 사진 출처가 보인다", async ({ page }, info) => {
   await page.goto("/restaurants");
-  const navigation = page.getByRole("navigation", { name: "음식점 지역" });
   const rows = page.getByRole("region", { name: "확인된 음식점" }).getByRole("listitem");
   await expect(rows).toHaveCount(catalog.restaurants.length);
-  await expect(navigation.getByRole("link")).toHaveCount(restaurantRegions.length + 1);
 
   for (const { id, name } of restaurantRegions) {
-    const region = navigation.getByRole("link", { name, exact: true });
-    await region.click();
+    await chooseRegion(page, name);
     await expect(page.getByRole("heading", { name: `${name} 음식점`, level: 1 })).toBeVisible();
-    await expect(region).toHaveAttribute("aria-current", "page");
     await expect(rows).toHaveCount(catalog.restaurants.filter(({ region }) => region === id).length);
   }
 
-  await navigation.getByRole("link", { name: "대전", exact: true }).click();
+  await chooseRegion(page, "대전");
   await expect(page.getByRole("link", { name: /월간 음식점 검색량 순위/ })).toBeVisible();
   const restaurant = rows.getByRole("link", { name: /성심당 본점/ });
   const thumbnail = restaurant.locator("img");
@@ -119,6 +126,71 @@ test("확대된 지역을 모두 탐색할 수 있고 대전 음식점 메뉴와
   await expect(page.getByRole("heading", { name: "성심당 본점", level: 1 })).toBeVisible();
   await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByText("튀김소보로", { exact: true })).toBeVisible();
   await expect(page.getByRole("link", { name: /CC BY-SA 4\.0/ })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
+});
+
+test("두 탭과 상세 사이에서 검색·지역·스크롤을 복원한다", async ({ page }, info) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const tabs = page.getByRole("navigation", { name: "서비스 탐색" });
+  const foodTab = tabs.getByRole("link", { name: "음식", exact: true });
+  const restaurantsTab = tabs.getByRole("link", { name: "음식점", exact: true });
+  const openSearch = page.getByRole("button", { name: "음식 검색 열기" });
+  const foodSearch = page.getByRole("searchbox", { name: "음식 이름이나 재료로 검색" });
+  if (await openSearch.isVisible()) await openSearch.click();
+  await foodSearch.fill("새우");
+  await foodSearch.press("Enter");
+  await expect(page).toHaveURL(/q=%EC%83%88%EC%9A%B0/i);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
+  // 검색 후 부드러운 이동이 끝난 위치를 기준으로 삼는다.
+  const filters = page.getByRole("region", { name: "필터 설정" });
+  await expect.poll(() => filters.evaluate((el) => Math.round(el.getBoundingClientRect().top))).toBe(67);
+  const foodY = await page.evaluate(() => scrollY);
+  await restaurantsTab.click();
+  await chooseRegion(page, "부산");
+  await page.screenshot({ path: `test-results/restaurants-explore-${info.project.name}.png` });
+  if (info.project.name === "mobile") {
+    const viewport = page.viewportSize()!;
+    await page.setViewportSize({ width: 320, height: 568 });
+    const first = page.getByRole("link", { name: /다리집/ });
+    expect((await first.boundingBox())!.y).toBeLessThan(285);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await page.screenshot({ path: "test-results/restaurants-explore-320.png" });
+    await page.setViewportSize(viewport);
+  }
+  const restaurantSearch = page.getByRole("searchbox", { name: "음식점 이름이나 메뉴로 검색" });
+  await restaurantSearch.fill("부산 생갈비");
+  const galbi = page.getByRole("link", { name: /해운대암소갈비집/ });
+  await expect(galbi).toBeVisible();
+  await expect(page.getByRole("status")).toHaveText("1곳");
+  await galbi.click();
+  await expect(page).toHaveURL(/\/restaurants\/haeundae-amsogalbijip\/?$/);
+  await page.goBack();
+  await expect(restaurantSearch).toHaveValue("부산 생갈비");
+  await galbi.click();
+  await page.getByRole("link", { name: "음식점 목록", exact: true }).click();
+  await expect(restaurantSearch).toHaveValue("부산 생갈비");
+  await expect(page.getByRole("heading", { name: "부산 음식점", exact: true })).toBeVisible();
+  await foodTab.click();
+  await expect(foodSearch).toHaveValue("새우");
+  await expect.poll(() => page.evaluate((y) => Math.abs(scrollY - y), foodY)).toBeLessThanOrEqual(2);
+  await restaurantsTab.click();
+  await expect(restaurantSearch).toHaveValue("부산 생갈비");
+  await restaurantSearch.fill("없는 메뉴 이름");
+  await expect(page.getByRole("status")).toHaveText("0곳");
+  await page.getByRole("button", { name: "검색 지우기" }).click();
+  await expect(restaurantSearch).toHaveValue("");
+  await page.evaluate(() => scrollTo(0, 360));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(360);
+  await foodTab.click();
+  await restaurantsTab.click();
+  await expect(restaurantSearch).toHaveValue("");
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(360);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await galbi.scrollIntoViewIfNeeded();
+  const restaurantY = await page.evaluate(() => scrollY);
+  await galbi.click();
+  await page.getByRole("link", { name: "음식점 목록", exact: true }).click();
+  await expect.poll(() => page.evaluate((y) => Math.abs(scrollY - y), restaurantY)).toBeLessThanOrEqual(2);
 });
 
 test("상세에서 인기 메뉴·메뉴·지도 바로가기와 지점 좌표를 확인한다", async ({ page }) => {

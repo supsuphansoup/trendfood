@@ -1,5 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page, test } from "@playwright/test";
+import { openFoodSearch } from "./food-search";
 
 test.beforeEach(async ({ page }) => {
   // 기존 상세 이동 테스트도 실제 YouTube 네트워크에 의존하지 않는다.
@@ -356,6 +357,12 @@ test("음식 소개는 조리법·재료 구매 없이 탐색하고 출처와 �
 test("개편 화면: 검색 버튼·탐색 이동·반응형 목록·상세 바로가기", async ({ page }, info) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  const openSearch = page.getByRole("button", { name: "음식 검색 열기" });
+  if (info.project.name === "mobile") {
+    await expect(page.getByRole("searchbox")).toBeHidden();
+    await openSearch.click();
+    await expect(page.getByRole("searchbox")).toBeFocused();
+  }
   // 플랫폼별 입력칸의 기본 너비 차이가 검색창을 화면 밖으로 밀지 않게 한다.
   await page.getByRole("searchbox").evaluate((el: HTMLInputElement) => { el.size = 40; });
   const searchForm = page.getByRole("search");
@@ -364,22 +371,22 @@ test("개편 화면: 검색 버튼·탐색 이동·반응형 목록·상세 바�
   const logo = (await homeLink.boundingBox())!;
   const shortcuts = (await page.getByRole("navigation", { name: "바로가기" }).boundingBox())!;
   expect(form.x + form.width).toBeLessThanOrEqual(page.viewportSize()!.width);
-  expect(form.x).toBeGreaterThan(logo.x + logo.width);
-  expect(form.y + form.height / 2).toBeCloseTo(logo.y + logo.height / 2, 0);
-  expect(shortcuts.x - (form.x + form.width)).toBeGreaterThanOrEqual(8);
-  expect(shortcuts.x - (form.x + form.width)).toBeLessThanOrEqual(12);
   if (info.project.name === "desktop") {
+    expect(form.x).toBeGreaterThan(logo.x + logo.width);
+    expect(form.y + form.height / 2).toBeCloseTo(logo.y + logo.height / 2, 0);
+    expect(shortcuts.x - (form.x + form.width)).toBeCloseTo(12, 0);
     expect(form.width).toBeCloseTo(272, 0);
   } else {
-    expect(form.width).toBeGreaterThan(150);
-    expect(form.width).toBeLessThan(200);
     const viewport = page.viewportSize()!;
-    await page.setViewportSize({ width: 360, height: 640 });
+    await page.setViewportSize({ width: 320, height: 640 });
     const compactForm = (await searchForm.boundingBox())!;
     const compactLogo = (await homeLink.boundingBox())!;
     expect(compactForm.y).toBeGreaterThan(compactLogo.y + compactLogo.height);
     expect(compactForm.x).toBeCloseTo(compactLogo.x, 0);
-    expect(compactForm.x * 2 + compactForm.width).toBeCloseTo(360, 0);
+    expect(compactForm.x * 2 + compactForm.width).toBeCloseTo(320, 0);
+    const banner = page.getByRole("banner");
+    expect((await banner.boundingBox())!.height).toBe(67);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.setViewportSize(viewport);
   }
   const search = page.getByRole("button", { name: "검색", exact: true });
@@ -395,11 +402,12 @@ test("개편 화면: 검색 버튼·탐색 이동·반응형 목록·상세 바�
   await expect(page).toHaveURL(/#list$/);
   await expect(page.locator("#list h2")).toBeInViewport();
   const cards = page.locator(".food-grid > li").filter({ has: page.getByRole("heading", { level: 3 }) });
-  const first = (await cards.nth(0).boundingBox())!;
-  const second = (await cards.nth(1).boundingBox())!;
+  const [first, second, third] = await cards.evaluateAll((items) => items.slice(0, 3).map((item) => {
+    const { x, y, width, height } = item.getBoundingClientRect();
+    return { x, y, width, height };
+  }));
   expect(Math.abs(first.y - second.y)).toBeLessThan(2);
   expect(second.x).toBeGreaterThan(first.x + first.width);
-  const third = (await cards.nth(2).boundingBox())!;
   expect(third.y).toBeGreaterThanOrEqual(first.y + first.height);
   expect(third.width).toBeCloseTo(first.width, 0);
   const layout = await page.evaluate(() => ({
@@ -730,6 +738,7 @@ test("메인: 정렬·태그·검색·찜 필터가 동작한다", async ({ page
   expect(await cardTitles(page)).toEqual(expect.arrayContaining(["두바이 초콜릿", "버터 가래떡구이"]));
   await page.getByRole("button", { name: "전체 보기" }).click();
 
+  await openFoodSearch(page);
   await page.getByRole("searchbox").fill("새우");
   await page.getByRole("button", { name: "검색", exact: true }).click();
   await expect.poll(async () => (await cardTitles(page)).sort()).toEqual(["새우 로제 떡볶이", "새우 크림 리조또"]);
@@ -773,6 +782,7 @@ test("메인: 카테고리 탭, 주소에 필터 기억, 뒤로가기", async ({
   await expect(nav.getByRole("button", { name: /^면/ })).toHaveAttribute("aria-current", "true");
 
   // 검색어 지우기 버튼
+  await openFoodSearch(page);
   await page.getByRole("searchbox").fill("떡");
   await page.getByRole("button", { name: "검색어 지우기" }).click();
   await expect(page.getByRole("searchbox")).toHaveValue("");
@@ -811,6 +821,7 @@ test("일상 레시피 탭: 상단 추천을 유지하고 주소·검색·유행
   await expect(everyday).toHaveAttribute("aria-current", "true");
   await expect(page.getByRole("region", { name: "오늘의 1위", exact: true })).toBeVisible();
   await page.getByRole("button", { name: "다음 추천 음식", exact: true }).click();
+  if (info.project.name === "mobile") await page.getByRole("button", { name: "음식 검색 열기" }).click();
   await page.getByRole("searchbox").fill("치킨마요");
   await page.getByRole("button", { name: "검색", exact: true }).click();
   await expect(page.locator("#list li").getByRole("heading")).toHaveText(["치킨마요 덮밥"]);
