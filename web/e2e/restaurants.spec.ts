@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
-import type { Restaurant } from "../src/data/restaurants";
+import { restaurantRegions, type Restaurant } from "../src/data/restaurants";
 
 const catalog = JSON.parse(readFileSync(new URL("../src/data/restaurants.json", import.meta.url), "utf8")) as { restaurants: Restaurant[] };
 
@@ -76,6 +76,36 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
 test("없는 지역·음식점은 정적 상세를 만들지 않는다", async ({ request }) => {
   expect((await request.get("/restaurants/region/unknown")).status()).toBe(404);
   expect((await request.get("/restaurants/unknown-restaurant")).status()).toBe(404);
+});
+
+test("확대된 지역을 모두 탐색할 수 있고 대전 음식점 메뉴와 사진 출처가 보인다", async ({ page }, info) => {
+  await page.goto("/restaurants");
+  const navigation = page.getByRole("navigation", { name: "음식점 지역" });
+  const rows = page.getByRole("region", { name: "확인된 음식점" }).getByRole("listitem");
+  await expect(rows).toHaveCount(catalog.restaurants.length);
+  await expect(navigation.getByRole("link")).toHaveCount(restaurantRegions.length + 1);
+
+  for (const { id, name } of restaurantRegions) {
+    const region = navigation.getByRole("link", { name, exact: true });
+    await region.click();
+    await expect(page.getByRole("heading", { name: `${name} 음식점`, level: 1 })).toBeVisible();
+    await expect(region).toHaveAttribute("aria-current", "page");
+    await expect(rows).toHaveCount(catalog.restaurants.filter(({ region }) => region === id).length);
+  }
+
+  await navigation.getByRole("link", { name: "대전", exact: true }).click();
+  await expect(page.getByRole("link", { name: /월간 음식점 검색량 순위/ })).toBeVisible();
+  const restaurant = rows.getByRole("link", { name: /성심당 본점/ });
+  const thumbnail = restaurant.locator("img");
+  await thumbnail.scrollIntoViewIfNeeded();
+  await expect.poll(() => thumbnail.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(960);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  await page.screenshot({ path: `test-results/restaurants-expanded-regions-${info.project.name}.png`, fullPage: true });
+  await restaurant.click();
+  await expect(page.getByRole("heading", { name: "성심당 본점", level: 1 })).toBeVisible();
+  await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByText("튀김소보로", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /CC BY-SA 4\.0/ })).toHaveAttribute("href", "https://creativecommons.org/licenses/by-sa/4.0/");
 });
 
 test("등록된 음식점 각각의 정적 상세에 지점과 주소가 있다", async ({ request }) => {

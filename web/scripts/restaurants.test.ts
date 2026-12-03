@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { publicationDate } from "../src/data/content.ts";
-import { parseRestaurants, restaurantListings, restaurantMapUrl, restaurantPhotoPath, type RestaurantRanking } from "../src/data/restaurants.ts";
+import { parseRestaurants, restaurantListings, restaurantMapUrl, restaurantPhotoPath, restaurantRegions, type RestaurantRanking } from "../src/data/restaurants.ts";
 
 const snapshot: unknown = JSON.parse(readFileSync(new URL("../src/data/restaurants.json", import.meta.url), "utf8"));
 const today = publicationDate(new Date());
@@ -44,6 +44,20 @@ test("지역 순위는 원본 등수·기간을 보존하고 전체나 다른 �
   assert.deepEqual(recent.rows.map(({ rank }) => rank), [1]);
   assert.deepEqual(restaurantListings(catalog).rankings, []);
   assert.deepEqual(restaurantListings(catalog, "busan").rankings, []);
+});
+
+test("새 지역마다 음식점을 4곳 이상 제공하고 공식 시·도명과 시·군·구를 검사한다", () => {
+  const catalog = parseRestaurants(snapshot, today);
+  for (const { id } of restaurantRegions) {
+    const { restaurants } = restaurantListings(catalog, id);
+    assert.ok(restaurants.length >= 4, id);
+    assert.ok(restaurants.every(({ region }) => region === id), id);
+  }
+
+  const restaurant = catalog.restaurants.find(({ slug }) => slug === "kkotdol-gejang")!;
+  for (const address of ["전라남도 여수시 봉산2로 36", "전남광주통합특별시 순천시 봉산2로 36"]) {
+    assert.throws(() => parseRestaurants({ restaurants: [{ ...restaurant, address }], rankings: [] }, today), /지역·주소/);
+  }
 });
 
 test("다른 지역·없는 지점·중복 등수와 집계 기간·출처 오류를 차단한다", () => {

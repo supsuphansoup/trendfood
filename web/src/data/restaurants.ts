@@ -1,6 +1,13 @@
 export const restaurantRegions = [
-  { id: "seoul", name: "서울" },
-  { id: "busan", name: "부산" },
+  { id: "seoul", name: "서울", addressPrefix: "서울" },
+  { id: "busan", name: "부산", addressPrefix: "부산" },
+  { id: "incheon", name: "인천", addressPrefix: "인천광역시" },
+  { id: "daejeon", name: "대전", addressPrefix: "대전광역시" },
+  { id: "gangwon", name: "강원", addressPrefix: "강원특별자치도" },
+  { id: "jeonbuk", name: "전북", addressPrefix: "전북특별자치도" },
+  { id: "jeonnam", name: "전남", addressPrefix: "전남광주통합특별시" },
+  { id: "gyeongbuk", name: "경북", addressPrefix: "경상북도" },
+  { id: "jeju", name: "제주", addressPrefix: "제주특별자치도" },
 ] as const;
 
 export type RestaurantRegion = (typeof restaurantRegions)[number]["id"];
@@ -67,9 +74,9 @@ export function parseRestaurants(raw: unknown, today: string): RestaurantCatalog
     if (!object(restaurant) || !text(restaurant.slug) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(restaurant.slug) ||
       restaurant.slug === "region" || regionsBySlug.has(restaurant.slug)) return fail("고유한 지점 주소 키가 필요해요");
     const { slug, region, address, checkedAt, menus, sources, photo } = restaurant;
-    const regionName = restaurantRegions.find(({ id }) => id === region)?.name;
-    if (!regionName || !text(restaurant.name) || !text(restaurant.district) || !text(restaurant.category) ||
-      !text(address) || !address.startsWith(`${regionName} ${restaurant.district} `) ||
+    const addressPrefix = restaurantRegions.find(({ id }) => id === region)?.addressPrefix;
+    if (!addressPrefix || !text(restaurant.name) || !text(restaurant.district) || !text(restaurant.category) ||
+      !text(address) || !address.startsWith(`${addressPrefix} ${restaurant.district} `) ||
       addresses.has(address) || !date(checkedAt) || checkedAt > today) return fail(`${slug}: 지역·주소·확인 날짜를 확인해 주세요`);
     regionsBySlug.set(slug, region);
     addresses.add(address);

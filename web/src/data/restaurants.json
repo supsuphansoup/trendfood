@@ -310,6 +310,471 @@
       "sources": [
         { "title": "해운대암소갈비집 공식 메뉴", "url": "https://www.haeundaegalbi.com/galbi" }
       ]
+    },
+    {
+      "slug": "bokhwaru",
+      "name": "복화루",
+      "region": "incheon",
+      "district": "부평구",
+      "category": "중식",
+      "address": "인천광역시 부평구 부평대로32번길 16",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "짜장면", "highlight": "대표" },
+        { "name": "탕수육" },
+        { "name": "짬뽕" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 복화루 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=6f1616fd-1b06-4d7f-b564-16440db52a93" }
+      ]
+    },
+    {
+      "slug": "sinpo-dakgangjeong",
+      "name": "신포닭강정 본점",
+      "region": "incheon",
+      "district": "제물포구",
+      "category": "닭강정",
+      "address": "인천광역시 제물포구 우현로49번길 3",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "닭강정", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "인천투어 신포닭강정 안내", "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21120710052497838" }
+      ]
+    },
+    {
+      "slug": "sinseung-banjeom",
+      "name": "신승반점",
+      "region": "incheon",
+      "district": "제물포구",
+      "category": "중식",
+      "address": "인천광역시 제물포구 차이나타운로44번길 31-3",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "유니자장면", "highlight": "대표" },
+        { "name": "찹쌀탕수육" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 신승반점 메뉴", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=60ea6696-3008-47ea-8160-59b69d0835cc" },
+        { "title": "한국관광공사 신승반점 주소", "url": "https://japanese.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=217231" }
+      ]
+    },
+    {
+      "slug": "sammi-naengmyeon",
+      "name": "삼미소문난냉면",
+      "region": "incheon",
+      "district": "제물포구",
+      "category": "냉면",
+      "address": "인천광역시 제물포구 화평로 10",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "냉면", "highlight": "대표" },
+        { "name": "만두" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 삼미소문난냉면 안내", "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=8b31563e-e593-4fac-b096-b2b4e7738862" }
+      ]
+    },
+    {
+      "slug": "gwangcheon-sikdang",
+      "name": "광천식당",
+      "region": "daejeon",
+      "district": "중구",
+      "category": "두부두루치기",
+      "address": "대전광역시 중구 대종로505번길 29",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "두부두루치기", "highlight": "대표" },
+        { "name": "칼국수" },
+        { "name": "오징어두루치기" }
+      ],
+      "sources": [
+        { "title": "대전광역시 광천식당 안내", "url": "https://www.daejeon.go.kr/its/ItsdjNormalboardView.do?boardGubun=itsdj01&boardSeq=2866" }
+      ]
+    },
+    {
+      "slug": "ossi-kalguksu",
+      "name": "오씨칼국수",
+      "region": "daejeon",
+      "district": "동구",
+      "category": "칼국수",
+      "address": "대전광역시 동구 옛신탄진로 13",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "손칼국수", "highlight": "대표" },
+        { "name": "물총(동죽 조개탕)" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 오씨칼국수 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=0c10f533-7dea-4094-bab9-773874c352f5" }
+      ]
+    },
+    {
+      "slug": "sungsimdang-main",
+      "name": "성심당 본점",
+      "region": "daejeon",
+      "district": "중구",
+      "category": "제과점",
+      "address": "대전광역시 중구 대종로480번길 15",
+      "checkedAt": "2026-12-03",
+      "photo": {
+        "alt": "2019년에 촬영한 대전 성심당 본점 입구와 간판",
+        "width": 960,
+        "height": 640,
+        "source": { "title": "Trainholic, Wikimedia Commons", "url": "https://commons.wikimedia.org/wiki/File:Sungsimdang_2019.jpg" },
+        "license": { "title": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/" },
+        "changes": "가로 960px로 크기를 줄이고 JPEG로 다시 저장했습니다."
+      },
+      "menus": [
+        { "name": "튀김소보로", "highlight": "대표" },
+        { "name": "부추빵" }
+      ],
+      "sources": [
+        { "title": "성심당 본점 공식 안내", "url": "https://sungsimdang.co.kr/31/15" },
+        { "title": "한국관광공사 성심당 대표 메뉴", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=589ce543-342b-45f8-90c3-87364515ffca" }
+      ]
+    },
+    {
+      "slug": "taepyeong-sogukbap-yuseong",
+      "name": "태평소국밥 유성점",
+      "region": "daejeon",
+      "district": "유성구",
+      "category": "소국밥",
+      "address": "대전광역시 유성구 온천동로65번길 50",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "소국밥", "highlight": "대표" },
+        { "name": "내장탕" },
+        { "name": "육회" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 태평소국밥 유성점 메뉴", "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=085a6d81-6e3c-4f5d-87eb-977284028afe" },
+        { "title": "한국관광공사 태평소국밥 주소", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=ef65fa59-4c80-49e0-bf5e-63963d802837" }
+      ]
+    },
+    {
+      "slug": "donghwagarden-gangneung",
+      "name": "강릉짬뽕순두부 동화가든 본점",
+      "region": "gangwon",
+      "district": "강릉시",
+      "category": "순두부",
+      "address": "강원특별자치도 강릉시 초당순두부길77번길 15",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "원조짬순(짬뽕순두부)", "highlight": "대표" },
+        { "name": "안송자 청국장" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 동화가든 본점 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=f1a5b5da-f2b8-4f90-b612-316d3b2e49d8" }
+      ]
+    },
+    {
+      "slug": "chuncheon-tongnamujip",
+      "name": "춘천통나무집닭갈비 본점",
+      "region": "gangwon",
+      "district": "춘천시",
+      "category": "닭갈비",
+      "address": "강원특별자치도 춘천시 신북읍 신샘밭로 763",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "닭갈비", "highlight": "대표" },
+        { "name": "막국수" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 춘천통나무집닭갈비 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=6f1616fd-1b06-4d7f-b564-16440db52a93" }
+      ]
+    },
+    {
+      "slug": "namchon-makguksu",
+      "name": "남촌막국수",
+      "region": "gangwon",
+      "district": "평창군",
+      "category": "막국수",
+      "address": "강원특별자치도 평창군 봉평면 동이장터길 5",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "메밀막국수", "highlight": "대표" },
+        { "name": "메밀황태비빔막국수" },
+        { "name": "들기름막국수" }
+      ],
+      "sources": [
+        { "title": "평창문화관광 남촌막국수 안내", "url": "https://tour.pc.go.kr/Home/H40000/H40100/placeDetail?place_no=36&place_type=39" }
+      ]
+    },
+    {
+      "slug": "manseok-dakgangjeong-market",
+      "name": "만석닭강정 중앙시장점",
+      "region": "gangwon",
+      "district": "속초시",
+      "category": "닭강정",
+      "address": "강원특별자치도 속초시 중앙로147번길 16",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "닭강정", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 만석닭강정 중앙시장 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=cb78d0d4-32d7-4347-8eea-bd9c168e29de" }
+      ]
+    },
+    {
+      "slug": "veteran-kalguksu-jeonju",
+      "name": "베테랑칼국수 본점",
+      "region": "jeonbuk",
+      "district": "전주시 완산구",
+      "category": "칼국수",
+      "address": "전북특별자치도 전주시 완산구 경기전길 135",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "칼국수", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 베테랑칼국수 본점 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=a748195a-5e5c-407d-abd5-190da2049a9d" }
+      ]
+    },
+    {
+      "slug": "hangukjip-jeonju",
+      "name": "한국집",
+      "region": "jeonbuk",
+      "district": "전주시 완산구",
+      "category": "비빔밥",
+      "address": "전북특별자치도 전주시 완산구 어진길 119",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "전주비빔밥", "highlight": "대표" },
+        { "name": "육회비빔밥" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 한국집 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=6f1616fd-1b06-4d7f-b564-16440db52a93" }
+      ]
+    },
+    {
+      "slug": "hanilok-gunsan",
+      "name": "한일옥",
+      "region": "jeonbuk",
+      "district": "군산시",
+      "category": "무국·비빔밥",
+      "address": "전북특별자치도 군산시 구영3길 63",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "한우무우국", "highlight": "대표" },
+        { "name": "한우 육회 비빔밥" }
+      ],
+      "sources": [
+        { "title": "한일옥 공식 메뉴와 매장 안내", "url": "https://hanilok.co.kr/" }
+      ]
+    },
+    {
+      "slug": "saejip-chueotang",
+      "name": "새집추어탕",
+      "region": "jeonbuk",
+      "district": "남원시",
+      "category": "추어탕",
+      "address": "전북특별자치도 남원시 요천로 1397",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "추어탕", "highlight": "대표" },
+        { "name": "미꾸라지 깻잎말이 튀김" },
+        { "name": "도토리묵" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 새집추어탕 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=0d57d62e-1ce8-4e71-9a0d-9b833a961849" }
+      ]
+    },
+    {
+      "slug": "kkotdol-gejang",
+      "name": "꽃돌게장1번가",
+      "region": "jeonnam",
+      "district": "여수시",
+      "category": "게장",
+      "address": "전남광주통합특별시 여수시 봉산2로 36",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "꽃게정식", "highlight": "대표" },
+        { "name": "어린이 수제 돈가스" }
+      ],
+      "sources": [
+        { "title": "여수시 꽃돌게장1번가 안내", "url": "https://www.yeosu.go.kr/tour/lodge_food/food/group_food/food_all?idx=4193&mode=foodView" }
+      ]
+    },
+    {
+      "slug": "geonbong-gukbap",
+      "name": "건봉국밥",
+      "region": "jeonnam",
+      "district": "순천시",
+      "category": "국밥",
+      "address": "전남광주통합특별시 순천시 장평로 65",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "돼지국밥", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "순천시 미식 안내서 건봉국밥", "url": "https://www.suncheon.go.kr/tour/common/file/sc-food.pdf#page=10" }
+      ]
+    },
+    {
+      "slug": "dalbit-tteurak",
+      "name": "달빛뜨락",
+      "region": "jeonnam",
+      "district": "담양군",
+      "category": "한정식·떡갈비",
+      "address": "전남광주통합특별시 담양군 봉산면 한수동로 155",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "달빛정식", "highlight": "대표" },
+        { "name": "한우떡갈비" },
+        { "name": "황칠삼계탕" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 달빛뜨락 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=6f1616fd-1b06-4d7f-b564-16440db52a93" }
+      ]
+    },
+    {
+      "slug": "dokcheongol-mokpo",
+      "name": "독천골",
+      "region": "jeonnam",
+      "district": "목포시",
+      "category": "낙지 요리",
+      "address": "전남광주통합특별시 목포시 미항로 197",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "육회낙지탕탕이", "highlight": "대표" },
+        { "name": "낙지호롱구이" },
+        { "name": "연포탕" }
+      ],
+      "sources": [
+        { "title": "목포시 독천골 주소와 메뉴", "url": "https://www.mokpo.go.kr/tour/attraction/area?idx=83027&mode=view" },
+        { "title": "한국관광공사 독천골 메뉴", "url": "https://korean.visitkorea.or.kr/detail/ms_detail.do?cotid=e337c96a-b5f9-4be6-8cf8-c9a00293d3b7" }
+      ]
+    },
+    {
+      "slug": "gyori-gimbap-main",
+      "name": "교리김밥 본점",
+      "region": "gyeongbuk",
+      "district": "경주시",
+      "category": "김밥",
+      "address": "경상북도 경주시 탑리3길 2",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "달걀지단 김밥", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 교리김밥 본점 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=b10cb117-667d-4ab9-937f-670eb4d48741" }
+      ]
+    },
+    {
+      "slug": "hyanghwajeong-gyeongju",
+      "name": "향화정",
+      "region": "gyeongbuk",
+      "district": "경주시",
+      "category": "한식",
+      "address": "경상북도 경주시 사정로57번길 17",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "꼬막비빔밥", "highlight": "대표" },
+        { "name": "한우 육회 물회" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 향화정 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=b10cb117-667d-4ab9-937f-670eb4d48741" }
+      ]
+    },
+    {
+      "slug": "yeongga-jjimdak",
+      "name": "영가찜닭",
+      "region": "gyeongbuk",
+      "district": "안동시",
+      "category": "찜닭",
+      "address": "경상북도 안동시 번영길 19",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "찜닭", "highlight": "대표" },
+        { "name": "쪼림닭" },
+        { "name": "양념통닭" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 영가찜닭 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=e92c41ce-b51c-4dc5-b89f-27971d9d1d5d" }
+      ]
+    },
+    {
+      "slug": "ieodo-hoesikdang",
+      "name": "이어도 회식당",
+      "region": "gyeongbuk",
+      "district": "포항시 북구",
+      "category": "물회·횟집",
+      "address": "경상북도 포항시 북구 해안로 2",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "물회", "highlight": "대표" },
+        { "name": "전복죽" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 이어도 회식당 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=b0c0aaaf-1e36-4d0e-bed6-25d8f18f0baf" }
+      ]
+    },
+    {
+      "slug": "ujin-haejangguk",
+      "name": "우진해장국",
+      "region": "jeju",
+      "district": "제주시",
+      "category": "해장국",
+      "address": "제주특별자치도 제주시 서사로 11",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "고사리육개장", "highlight": "대표" },
+        { "name": "몸국" },
+        { "name": "녹두빈대떡" }
+      ],
+      "sources": [
+        { "title": "제주관광공사 우진해장국 안내", "url": "https://m.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000018375&menuId=DOM_000001719000000000" }
+      ]
+    },
+    {
+      "slug": "jamae-guksu-main",
+      "name": "자매국수 본점",
+      "region": "jeju",
+      "district": "제주시",
+      "category": "제주식 국수",
+      "address": "제주특별자치도 제주시 항골남길 46",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "고기국수", "highlight": "대표" },
+        { "name": "비빔국수" },
+        { "name": "돔베고기" }
+      ],
+      "sources": [
+        { "title": "제주관광공사 자매국수 안내", "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000012575&menuId=DOM_000001703010008000" }
+      ]
+    },
+    {
+      "slug": "okdom-sikdang",
+      "name": "옥돔식당",
+      "region": "jeju",
+      "district": "서귀포시",
+      "category": "보말칼국수",
+      "address": "제주특별자치도 서귀포시 대정읍 신영로36번길 62",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "보말전복손칼국수", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "제주관광공사 옥돔식당 안내", "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_000000000001111&menuId=DOM_000001719001000000" }
+      ]
+    },
+    {
+      "slug": "gongcheonpo-sikdang",
+      "name": "공천포식당",
+      "region": "jeju",
+      "district": "서귀포시",
+      "category": "물회",
+      "address": "제주특별자치도 서귀포시 남원읍 공천포로 89",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "한치물회", "highlight": "대표" },
+        { "name": "전복물회" },
+        { "name": "자리물회" }
+      ],
+      "sources": [
+        { "title": "제주관광공사 공천포식당 안내", "url": "https://www.visitjeju.net/kr/detail/view?contentsid=CNTS_200000000009013&menuId=DOM_000001719000000000" }
+      ]
     }
   ],
   "rankings": []
