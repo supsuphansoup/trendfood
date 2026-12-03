@@ -14,6 +14,7 @@ export type RestaurantRegion = (typeof restaurantRegions)[number]["id"];
 export type RestaurantSource = { title: string; url: string };
 export type RestaurantMenu = { name: string; highlight?: "대표" | "인기"; portion?: string; price?: number };
 type RestaurantLocation = { latitude: number; longitude: number; source: RestaurantSource };
+type VisitBusanViews = { count: number; checkedAt: string; source: RestaurantSource };
 type RestaurantPhoto = {
   alt: string;
   width: number;
@@ -32,6 +33,7 @@ export type Restaurant = {
   checkedAt: string;
   location?: RestaurantLocation;
   photo?: RestaurantPhoto;
+  visitBusanViews?: VisitBusanViews;
   menus: RestaurantMenu[];
   sources: RestaurantSource[];
 };
@@ -75,7 +77,7 @@ export function parseRestaurants(raw: unknown, today: string): RestaurantCatalog
   for (const restaurant of raw.restaurants) {
     if (!object(restaurant) || !text(restaurant.slug) || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(restaurant.slug) ||
       restaurant.slug === "region" || regionsBySlug.has(restaurant.slug)) return fail("고유한 지점 주소 키가 필요해요");
-    const { slug, region, address, checkedAt, menus, sources, photo, location } = restaurant;
+    const { slug, region, address, checkedAt, menus, sources, photo, location, visitBusanViews } = restaurant;
     const addressPrefix = restaurantRegions.find(({ id }) => id === region)?.addressPrefix;
     if (!addressPrefix || !text(restaurant.name) || !text(restaurant.district) || !text(restaurant.category) ||
       !text(address) || !address.startsWith(`${addressPrefix} ${restaurant.district} `) ||
@@ -92,6 +94,12 @@ export function parseRestaurants(raw: unknown, today: string): RestaurantCatalog
     if (photo !== undefined && (!object(photo) || !text(photo.alt) || !positiveInteger(photo.width) || !positiveInteger(photo.height) ||
       !isSource(photo.source) || !isSource(photo.license) || (photo.changes !== undefined && !text(photo.changes)))) {
       return fail(`${slug}: 사진 설명·크기·출처·이용 조건을 확인해 주세요`);
+    }
+    if (visitBusanViews !== undefined && (!object(visitBusanViews) || region !== "busan" ||
+      (visitBusanViews.count !== 0 && !positiveInteger(visitBusanViews.count)) ||
+      !date(visitBusanViews.checkedAt) || visitBusanViews.checkedAt > today || !isSource(visitBusanViews.source) ||
+      !["visitbusan.net", "www.visitbusan.net"].includes(new URL(visitBusanViews.source.url).hostname))) {
+      return fail(`${slug}: 비짓부산 조회수·확인 날짜·출처를 확인해 주세요`);
     }
     if (!Array.isArray(menus) || menus.length === 0) return fail(`${slug}: 확인된 메뉴가 필요해요`);
     const menuNames = new Set<string>();
@@ -132,7 +140,7 @@ export function parseRestaurants(raw: unknown, today: string): RestaurantCatalog
 export function restaurantListings(catalog: RestaurantCatalog, region?: RestaurantRegion) {
   const restaurants = catalog.restaurants
     .filter((restaurant) => !region || restaurant.region === region)
-    .sort((a, b) => a.name.localeCompare(b.name, "ko"));
+    .sort((a, b) => (b.visitBusanViews?.count ?? -1) - (a.visitBusanViews?.count ?? -1));
   const bySlug = new Map(restaurants.map((restaurant) => [restaurant.slug, restaurant]));
   const rankings = catalog.rankings.filter((ranking) => ranking.region === region).map((ranking) => ({
     ...ranking,

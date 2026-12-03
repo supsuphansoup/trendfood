@@ -129,6 +129,11 @@
       "category": "분식",
       "address": "부산 수영구 남천바다로10번길 70 101호",
       "checkedAt": "2026-12-03",
+      "visitBusanViews": {
+        "count": 10909,
+        "checkedAt": "2026-12-03",
+        "source": { "title": "비짓부산 음식점 소개", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=942" }
+      },
       "location": {
         "latitude": 35.146637,
         "longitude": 129.11076,
@@ -151,6 +156,11 @@
       "category": "파전",
       "address": "부산 동래구 명륜로94번길 43-10",
       "checkedAt": "2026-12-03",
+      "visitBusanViews": {
+        "count": 3901,
+        "checkedAt": "2026-12-03",
+        "source": { "title": "비짓부산 음식점 소개", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=1607" }
+      },
       "location": {
         "latitude": 35.204605,
         "longitude": 129.08386,
@@ -182,6 +192,11 @@
       "category": "만두",
       "address": "부산 동구 대영로243번길 62",
       "checkedAt": "2026-12-03",
+      "visitBusanViews": {
+        "count": 1667,
+        "checkedAt": "2026-12-03",
+        "source": { "title": "비짓부산 음식점 소개", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002004001&uc_seq=2448" }
+      },
       "location": {
         "latitude": 35.11482,
         "longitude": 129.03871,
@@ -205,6 +220,11 @@
       "category": "피자",
       "address": "부산 중구 광복중앙로 31",
       "checkedAt": "2026-12-03",
+      "visitBusanViews": {
+        "count": 3920,
+        "checkedAt": "2026-12-03",
+        "source": { "title": "비짓부산 음식점 소개", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=1570" }
+      },
       "location": {
         "latitude": 35.102104,
         "longitude": 129.0306,
@@ -251,6 +271,11 @@
       "category": "활어회",
       "address": "부산 영도구 태종로113번길 35",
       "checkedAt": "2026-12-03",
+      "visitBusanViews": {
+        "count": 7269,
+        "checkedAt": "2026-12-03",
+        "source": { "title": "비짓부산 음식점 소개", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=1437" }
+      },
       "location": {
         "latitude": 35.092476,
         "longitude": 129.0438,
@@ -326,6 +351,11 @@
       "category": "돼지국밥",
       "address": "부산 서구 보수대로 53",
       "checkedAt": "2026-12-03",
+      "visitBusanViews": {
+        "count": 10284,
+        "checkedAt": "2026-12-03",
+        "source": { "title": "비짓부산 음식점 소개", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002001000&uc_seq=198" }
+      },
       "location": {
         "latitude": 35.10093,
         "longitude": 129.02254,
@@ -354,6 +384,11 @@
       "category": "한우구이",
       "address": "부산 해운대구 해운대해변로 333",
       "checkedAt": "2026-12-03",
+      "visitBusanViews": {
+        "count": 36556,
+        "checkedAt": "2026-12-03",
+        "source": { "title": "비짓부산 음식점 소개", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=2370" }
+      },
       "location": {
         "latitude": 35.1632142,
         "longitude": 129.1662807,

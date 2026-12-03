@@ -38,7 +38,7 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
   if (!restaurant) notFound();
   const popular = restaurant.menus.filter(({ highlight }) => highlight === "인기");
   const featured = restaurant.menus.filter(({ highlight }) => highlight === "대표");
-  const { location, photo } = restaurant;
+  const { location, photo, visitBusanViews } = restaurant;
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-[1100px] px-5 pt-4 pb-12 sm:px-8 md:pt-6 md:pb-16">
@@ -122,6 +122,14 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
                   </li>
                 ))}
               </ul>
+              {visitBusanViews && (
+                <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
+                  <a href={visitBusanViews.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-key underline underline-offset-4">
+                    비짓부산 조회수 출처<span className="sr-only"> (새 창)</span>
+                  </a>
+                  <span><time dateTime={visitBusanViews.checkedAt}>{visitBusanViews.checkedAt}</time> 확인</span>
+                </p>
+              )}
               {photo && (
                 <figure className="mt-4">
                   <Image src={restaurantPhotoPath(restaurant.slug)} alt={photo.alt} width={photo.width} height={photo.height} className="h-auto w-full" />

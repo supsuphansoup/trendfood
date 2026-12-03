@@ -46,6 +46,32 @@ test("지역 순위는 원본 등수·기간을 보존하고 전체나 다른 �
   assert.deepEqual(restaurantListings(catalog, "busan").rankings, []);
 });
 
+test("비짓부산 조회수가 확인된 음식점을 내림차순으로 먼저 보여 준다", () => {
+  const catalog = parseRestaurants(snapshot, today);
+  const busan = catalog.restaurants.filter(({ region }) => region === "busan");
+  const sample = busan.find(({ visitBusanViews }) => visitBusanViews)!.visitBusanViews!;
+  const counts = [undefined, 0, undefined, 100, 1000, 100];
+  const restaurants = busan.slice(0, counts.length).map((restaurant, index) => ({
+    ...restaurant,
+    visitBusanViews: counts[index] === undefined ? undefined : { ...sample, count: counts[index] },
+  }));
+  const fixture = parseRestaurants({ restaurants, rankings: [] }, today);
+  for (const region of [undefined, "busan"] as const) {
+    const listings = restaurantListings(fixture, region);
+    assert.deepEqual(listings.restaurants.map(({ slug }) => slug), [4, 3, 5, 1, 0, 2].map((index) => restaurants[index].slug));
+    assert.deepEqual(listings.rankings, []);
+  }
+
+  for (const visitBusanViews of [
+    { ...sample, count: -1 },
+    { ...sample, count: 1.5 },
+    { ...sample, checkedAt: "2099-01-01" },
+    { ...sample, source: { ...sample.source, url: "https://example.com/views" } },
+  ]) {
+    assert.throws(() => parseRestaurants({ restaurants: [{ ...busan[0], visitBusanViews }], rankings: [] }, today), /비짓부산 조회수/);
+  }
+});
+
 test("새 지역마다 음식점을 4곳 이상 제공하고 공식 시·도명과 시·군·구를 검사한다", () => {
   const catalog = parseRestaurants(snapshot, today);
   for (const { id } of restaurantRegions) {
