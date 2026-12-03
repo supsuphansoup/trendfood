@@ -22,12 +22,13 @@ const ranking: RestaurantRanking = {
 
 test("공개 음식점 목록은 지역을 나누고 집계가 없을 때 순위를 만들지 않는다", () => {
   const catalog = parseRestaurants(snapshot, today);
-  assert.ok(catalog.restaurants.length >= 4);
   const seoul = restaurantListings({ ...catalog, rankings: [] }, "seoul");
+  assert.ok(seoul.restaurants.length >= 8);
   assert.ok(seoul.restaurants.some(({ slug }) => slug === "myeongdong-kyoja"));
   assert.ok(seoul.restaurants.every(({ region }) => region === "seoul"));
   assert.deepEqual(seoul.rankings, []);
   const busan = restaurantListings(catalog, "busan");
+  assert.ok(busan.restaurants.length >= 8);
   assert.ok(busan.restaurants.some(({ menus }) => menus.some(({ highlight }) => highlight === "인기")));
 });
 

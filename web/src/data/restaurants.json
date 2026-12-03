@@ -1,6 +1,230 @@
 {
   "restaurants": [
     {
+      "slug": "gaehwaok",
+      "name": "개화옥",
+      "region": "seoul",
+      "district": "강남구",
+      "category": "한식",
+      "address": "서울 강남구 압구정로50길 7 1층",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "소불고기", "highlight": "대표" },
+        { "name": "보쌈", "highlight": "대표" },
+        { "name": "된장국수" },
+        { "name": "김치말이국수" }
+      ],
+      "sources": [
+        { "title": "서울시 관광 안내", "url": "https://korean.visitseoul.net/restaurants/%EA%B0%9C%ED%99%94%EC%98%A5/KOP003003" }
+      ]
+    },
+    {
+      "slug": "geumdwaeji-sikdang",
+      "name": "금돼지식당",
+      "region": "seoul",
+      "district": "중구",
+      "category": "돼지고기구이",
+      "address": "서울 중구 다산로 149",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "눈꽃목살", "highlight": "대표" },
+        { "name": "본삼겹" },
+        { "name": "통돼지 김치찌개" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 지점·메뉴 안내", "url": "https://french.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=215392" }
+      ]
+    },
+    {
+      "slug": "bongpiyang-bangi",
+      "name": "봉피양 방이본관",
+      "region": "seoul",
+      "district": "송파구",
+      "category": "평양냉면·돼지갈비",
+      "address": "서울 송파구 양재대로71길 1-4",
+      "checkedAt": "2026-12-03",
+      "photo": {
+        "alt": "봉피양의 순면",
+        "width": 960,
+        "height": 540,
+        "source": { "title": "CYAN · 위키미디어 공용", "url": "https://commons.wikimedia.org/wiki/File:Naengmyeon_a0.jpg" },
+        "license": { "title": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/" },
+        "changes": "위키미디어에서 크기를 줄인 사진"
+      },
+      "menus": [
+        { "name": "평양냉면", "highlight": "대표" },
+        { "name": "돼지본갈비", "highlight": "대표" },
+        { "name": "한우떡갈비" }
+      ],
+      "sources": [
+        { "title": "벽제갈비 공식 지점·메뉴 안내", "url": "https://www.bjgalbi.com/brand/brand2?mt=02&pt=location&seq=26" }
+      ]
+    },
+    {
+      "slug": "somunnan-seongsu-gamjatang",
+      "name": "소문난성수감자탕",
+      "region": "seoul",
+      "district": "성동구",
+      "category": "감자탕",
+      "address": "서울 성동구 연무장길 45",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "감자탕", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 성수 맛집 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=7e418890-158c-4a98-9cc7-d48168fe5247" }
+      ]
+    },
+    {
+      "slug": "okdongsik-hapjeong",
+      "name": "옥동식",
+      "region": "seoul",
+      "district": "마포구",
+      "category": "돼지곰탕",
+      "address": "서울 마포구 양화로7길 44-10",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "돼지곰탕", "highlight": "대표" },
+        { "name": "김치만두" }
+      ],
+      "sources": [
+        { "title": "미쉐린 가이드 지점·메뉴 안내", "url": "https://guide.michelin.com/kr/ko/seoul-capital-area/kr-seoul/restaurant/okdongsik" }
+      ]
+    },
+    {
+      "slug": "tosokchon-samgyetang",
+      "name": "토속촌삼계탕",
+      "region": "seoul",
+      "district": "종로구",
+      "category": "삼계탕",
+      "address": "서울 종로구 자하문로5길 5",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "삼계탕", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "서울시 관광 안내", "url": "https://korean.visitseoul.net/restaurants/TosokchonSamgyetang/KOPywjsmm" }
+      ]
+    },
+    {
+      "slug": "darijip-namcheon",
+      "name": "다리집",
+      "region": "busan",
+      "district": "수영구",
+      "category": "분식",
+      "address": "부산 수영구 남천바다로10번길 70 101호",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "떡볶이", "highlight": "대표" },
+        { "name": "오징어튀김" },
+        { "name": "A세트" }
+      ],
+      "sources": [
+        { "title": "비짓부산 지점·메뉴 안내", "url": "https://www.visitbusan.net/index.do?menuCd=DOM_000000201001001000&uc_seq=942" }
+      ]
+    },
+    {
+      "slug": "dongnae-halmae-pajeon",
+      "name": "동래할매파전",
+      "region": "busan",
+      "district": "동래구",
+      "category": "파전",
+      "address": "부산 동래구 명륜로94번길 43-10",
+      "checkedAt": "2026-12-03",
+      "photo": {
+        "alt": "동래할매파전의 외관과 입구",
+        "width": 960,
+        "height": 640,
+        "source": { "title": "하이픈그룹 · 부산관광공사", "url": "https://visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA012578" },
+        "license": { "title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do" },
+        "changes": "크기 조정 및 JPEG 변환"
+      },
+      "menus": [
+        { "name": "동래파전", "highlight": "대표" },
+        { "name": "동래고동찜" },
+        { "name": "골뱅이무침" },
+        { "name": "삼색더덕구이" }
+      ],
+      "sources": [
+        { "title": "비짓부산 지점·메뉴 안내", "url": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201002002001&uc_seq=1607" }
+      ]
+    },
+    {
+      "slug": "shinbalwon",
+      "name": "신발원",
+      "region": "busan",
+      "district": "동구",
+      "category": "만두",
+      "address": "부산 동구 대영로243번길 62",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "고기만두", "highlight": "대표" },
+        { "name": "군만두", "highlight": "대표" },
+        { "name": "콩국과 과자", "highlight": "인기" },
+        { "name": "새우교자" }
+      ],
+      "sources": [
+        { "title": "비짓부산 지점·메뉴 안내", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002004001&uc_seq=2448" }
+      ]
+    },
+    {
+      "slug": "lee-jaemo-pizza",
+      "name": "이재모피자 본점",
+      "region": "busan",
+      "district": "중구",
+      "category": "피자",
+      "address": "부산 중구 광복중앙로 31",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "치즈크러스트 피자", "highlight": "대표" },
+        { "name": "오븐 스파게티" }
+      ],
+      "sources": [
+        { "title": "비짓부산 본점·메뉴 안내", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000202002001000&uc_seq=124" }
+      ]
+    },
+    {
+      "slug": "chunhachudong-milmyeon",
+      "name": "춘하추동밀면",
+      "region": "busan",
+      "district": "부산진구",
+      "category": "밀면",
+      "address": "부산 부산진구 서면문화로 48-1",
+      "checkedAt": "2026-12-03",
+      "photo": {
+        "alt": "춘하추동밀면의 간판과 입구",
+        "width": 960,
+        "height": 640,
+        "source": { "title": "하이픈그룹 · 부산관광공사", "url": "https://www.visitbusan.net/archive/dataSearch/view.nm?dataSid=METADATA012366&menuCd=36" },
+        "license": { "title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do" },
+        "changes": "크기 조정 및 JPEG 변환"
+      },
+      "menus": [
+        { "name": "물밀면", "highlight": "대표" },
+        { "name": "비빔밀면", "highlight": "대표" },
+        { "name": "만두" }
+      ],
+      "sources": [
+        { "title": "한국관광공사 밀면집 안내", "url": "https://korean.visitkorea.or.kr/detail/rem_detail.do?cotid=58680c46-8aad-4dea-b535-fa37dc79207f" }
+      ]
+    },
+    {
+      "slug": "cheonghaesusan",
+      "name": "청해수산",
+      "region": "busan",
+      "district": "영도구",
+      "category": "활어회",
+      "address": "부산 영도구 태종로113번길 35",
+      "checkedAt": "2026-12-03",
+      "menus": [
+        { "name": "모둠회", "highlight": "대표" },
+        { "name": "제철 활어", "highlight": "대표" }
+      ],
+      "sources": [
+        { "title": "비짓부산 지점·메뉴 안내", "url": "https://www.visitbusan.net/kr/index.do?lang_cd=ko&menuCd=DOM_000000201001001000&uc_seq=1437" }
+      ]
+    },
+    {
       "slug": "myeongdong-kyoja",
       "name": "명동교자 본점",
       "region": "seoul",
