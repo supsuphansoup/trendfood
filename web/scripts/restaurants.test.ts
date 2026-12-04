@@ -46,39 +46,49 @@ test("지역 순위는 원본 등수·기간을 보존하고 전체나 다른 �
   assert.deepEqual(restaurantListings(catalog, "busan").rankings, []);
 });
 
-test("비짓부산 조회수가 확인된 음식점을 내림차순으로 먼저 보여 준다", () => {
+test("포털 조회수는 지역마다 내림차순이며 같은 수는 공동 등수로 보여 준다", () => {
   const catalog = parseRestaurants(snapshot, today);
   const busan = catalog.restaurants.filter(({ region }) => region === "busan");
-  const sample = busan.find(({ visitBusanViews }) => visitBusanViews)!.visitBusanViews!;
+  const sample = busan.find(({ portalViews }) => portalViews)!.portalViews!;
   const counts = [undefined, 0, undefined, 100, 1000, 100];
   const restaurants = busan.slice(0, counts.length).map((restaurant, index) => ({
     ...restaurant,
-    visitBusanViews: counts[index] === undefined ? undefined : { ...sample, count: counts[index] },
+    portalViews: counts[index] === undefined ? undefined : { ...sample, count: counts[index] },
   }));
   const fixture = parseRestaurants({ restaurants, rankings: [] }, today);
   for (const region of [undefined, "busan"] as const) {
     const listings = restaurantListings(fixture, region);
     assert.deepEqual(listings.restaurants.map(({ slug }) => slug), [4, 3, 5, 1, 0, 2].map((index) => restaurants[index].slug));
     assert.deepEqual(listings.rankings, []);
+    assert.deepEqual(Object.values(listings.viewRanks), region ? [1, 2, 2, 4] : []);
   }
 
-  for (const visitBusanViews of [
+  const incheon = catalog.restaurants.find(({ region, portalViews }) => region === "incheon" && portalViews)!;
+  const mixed = parseRestaurants({ restaurants: [incheon, ...restaurants], rankings: [] }, today);
+  const national = restaurantListings(mixed);
+  assert.equal(national.restaurants[0].region, "busan");
+  assert.deepEqual(national.viewRanks, {});
+  assert.equal(restaurantListings(mixed, "incheon").viewRanks[incheon.slug], 1);
+  assert.throws(() => parseRestaurants({ restaurants: [{ ...incheon, portalViews: sample }], rankings: [] }, today), /소개 페이지 조회수/);
+
+  for (const portalViews of [
     { ...sample, count: -1 },
     { ...sample, count: 1.5 },
     { ...sample, checkedAt: "2099-01-01" },
     { ...sample, source: { ...sample.source, url: "https://example.com/views" } },
   ]) {
-    assert.throws(() => parseRestaurants({ restaurants: [{ ...busan[0], visitBusanViews }], rankings: [] }, today), /비짓부산 조회수/);
+    assert.throws(() => parseRestaurants({ restaurants: [{ ...busan[0], portalViews }], rankings: [] }, today), /소개 페이지 조회수/);
   }
 });
 
-test("새 지역마다 음식점을 4곳 이상 제공하고 공식 시·도명과 시·군·구를 검사한다", () => {
+test("모든 지역마다 음식점을 6곳 이상 제공하고 공식 시·도명과 시·군·구를 검사한다", () => {
   const catalog = parseRestaurants(snapshot, today);
   for (const { id } of restaurantRegions) {
     const { restaurants } = restaurantListings(catalog, id);
-    assert.ok(restaurants.length >= 4, id);
+    assert.ok(restaurants.length >= 6, id);
     assert.ok(restaurants.every(({ region }) => region === id), id);
   }
+  assert.ok(catalog.restaurants.length >= 72);
 
   const restaurant = catalog.restaurants.find(({ slug }) => slug === "kkotdol-gejang")!;
   for (const address of ["전라남도 여수시 봉산2로 36", "전남광주통합특별시 순천시 봉산2로 36"]) {

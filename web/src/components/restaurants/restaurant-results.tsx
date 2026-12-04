@@ -6,7 +6,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useExploreListPosition } from "@/components/explore-header";
-import { restaurantPath, restaurantPhotoPath, restaurantRegionPath, restaurantRegions, type Restaurant, type RestaurantRegion, type restaurantListings } from "@/data/restaurants";
+import { restaurantPath, restaurantPhotoPath, restaurantRegionPath, restaurantRegions, restaurantViewSources, type Restaurant, type RestaurantRegion, type restaurantListings } from "@/data/restaurants";
 
 const rankingLabels = { popular: "검색량순", rising: "급상승순" } as const;
 const regions = [{ id: undefined, name: "전체" }, ...restaurantRegions];
@@ -25,7 +25,7 @@ function RestaurantRow({ restaurant, rank }: { restaurant: Restaurant; rank?: nu
   const region = restaurantRegions.find(({ id }) => id === restaurant.region)?.name;
   const featured = restaurant.menus.filter(({ highlight }) => highlight);
   const menus = (featured.length ? featured : restaurant.menus).slice(0, 2).map(({ name }) => name).join(" · ");
-  const { photo, visitBusanViews } = restaurant;
+  const { photo, portalViews } = restaurant;
   return (
     <Link
       href={restaurantPath(restaurant.slug)}
@@ -36,8 +36,8 @@ function RestaurantRow({ restaurant, rank }: { restaurant: Restaurant; rank?: nu
         <p className="text-xs font-semibold text-muted-foreground sm:text-sm">{region} {restaurant.district}<span aria-hidden> · </span>{restaurant.category}</p>
         <h3 className="mt-1 text-lg font-bold wrap-anywhere tracking-tight group-hover:text-key sm:text-xl">{restaurant.name}</h3>
         <p className="mt-1 text-sm wrap-anywhere text-body">{menus}</p>
-        {visitBusanViews && (
-          <p className="mt-1 text-xs font-semibold tabular-nums text-muted-foreground">비짓부산 조회 {formatViews.format(visitBusanViews.count)}회</p>
+        {portalViews && (
+          <p className="mt-1 text-xs font-semibold tabular-nums text-muted-foreground">{restaurantViewSources[restaurant.region]?.name} 조회 {formatViews.format(portalViews.count)}회</p>
         )}
       </div>
       {photo && (
@@ -48,10 +48,12 @@ function RestaurantRow({ restaurant, rank }: { restaurant: Restaurant; rank?: nu
   );
 }
 
-export function RestaurantResults({ region, restaurants, rankings }: ReturnType<typeof restaurantListings> & { region?: RestaurantRegion }) {
+export function RestaurantResults({ region, restaurants, rankings, viewRanks }: ReturnType<typeof restaurantListings> & { region?: RestaurantRegion }) {
   const router = useRouter();
   const regionName = regions.find(({ id }) => id === region)?.name;
-  const hasViews = Boolean(region && restaurants.some(({ visitBusanViews }) => visitBusanViews));
+  const viewSource = region && restaurantViewSources[region];
+  const viewCount = Object.keys(viewRanks).length;
+  const hasViews = viewCount > 0;
   const defaultMode: Mode = rankings.find(({ kind }) => kind === "popular")?.kind ??
     (hasViews ? "views" : rankings[0]?.kind ?? (region ? "all" : "regions"));
   const [mode, setMode] = useState<Mode>(defaultMode);
@@ -83,9 +85,10 @@ export function RestaurantResults({ region, restaurants, rankings }: ReturnType<
   };
   const ranking = rankings.find(({ kind }) => kind === mode);
   const terms = query.trim().split(/\s+/).map(normalizeSearch).filter(Boolean);
+  // 검색으로 일부 지점을 걸러도 지역 목록의 원래 등수를 유지한다.
   const sourceRows = ranking ? ranking.rows : restaurants
-    .filter(({ visitBusanViews }) => mode !== "views" || visitBusanViews)
-    .map((restaurant) => ({ restaurant, rank: undefined }));
+    .map((restaurant) => ({ restaurant, rank: Object.hasOwn(viewRanks, restaurant.slug) ? viewRanks[restaurant.slug] : undefined }))
+    .filter(({ rank }) => mode !== "views" || rank !== undefined);
   const rows = terms.length ? sourceRows.filter(({ restaurant }) => {
     const fields = [restaurant.name, restaurant.category, restaurant.district, restaurant.address,
       restaurantRegions.find(({ id }) => id === restaurant.region)?.name ?? "",
@@ -93,7 +96,7 @@ export function RestaurantResults({ region, restaurants, rankings }: ReturnType<
     return terms.every((term) => fields.some((field) => field.includes(term)));
   }) : sourceRows;
   const title = ranking ? (ranking.kind === "popular" ? "음식점 검색량 순위" : "급상승 음식점") :
-    mode === "views" ? "비짓부산 조회순" : "확인된 음식점";
+    mode === "views" ? `${viewSource?.name} 조회수 순위` : "확인된 음식점";
 
   return (
     <main className="flex-1">
@@ -143,7 +146,7 @@ export function RestaurantResults({ region, restaurants, rankings }: ReturnType<
               <nav aria-label="음식점 지역" className="mb-4 grid grid-cols-3 gap-2 sm:grid-cols-5 md:mb-6">
                 {restaurantRegions.map(({ id, name }) => (
                   <Link key={id} href={directoryHref(id, query)} className="flex min-h-11 items-center justify-between gap-1 rounded-md border bg-card px-3 text-sm font-semibold hover:border-key hover:text-key sm:px-4">
-                    {name}<ChevronRight className="size-4 shrink-0 text-muted-foreground" aria-hidden />
+                    {name}<span className="text-xs font-medium tabular-nums text-muted-foreground">{restaurants.filter((restaurant) => restaurant.region === id).length}곳</span>
                   </Link>
                 ))}
               </nav>
@@ -169,24 +172,26 @@ export function RestaurantResults({ region, restaurants, rankings }: ReturnType<
                         rel="noopener noreferrer"
                         className="inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-key hover:underline sm:text-sm"
                       >
-                        월간 음식점 검색량 순위<span className="sr-only"> (한국관광공사, 내비게이션 목적지 검색 기준, 새 창)</span>
+                        월간 검색량 순위<span className="sr-only"> (한국관광공사, 내비게이션 목적지 검색 기준, 새 창)</span>
                         <ArrowUpRight className="size-3.5 shrink-0" aria-hidden />
                       </a>
                     )}
                     {(rankings.length > 0 || hasViews) && (
                       <div role="group" aria-label="음식점 정렬" className="flex w-full flex-wrap gap-1">
-                        <button type="button" aria-pressed={mode === "all"} onClick={() => update(query, "all")} className="min-h-11 rounded-md px-3 text-sm font-bold text-muted-foreground aria-pressed:bg-key-bg aria-pressed:text-key">전체 목록</button>
                         {hasViews && <button type="button" aria-pressed={mode === "views"} onClick={() => update(query, "views")} className="min-h-11 rounded-md px-3 text-sm font-bold text-muted-foreground aria-pressed:bg-key-bg aria-pressed:text-key">조회수순</button>}
                         {rankings.map(({ kind }) => (
                           <button key={kind} type="button" aria-pressed={mode === kind} onClick={() => update(query, kind)} className="min-h-11 rounded-md px-3 text-sm font-bold text-muted-foreground aria-pressed:bg-key-bg aria-pressed:text-key">
                             {rankingLabels[kind]}
                           </button>
                         ))}
+                        <button type="button" aria-pressed={mode === "all"} onClick={() => update(query, "all")} className="min-h-11 rounded-md px-3 text-sm font-bold text-muted-foreground aria-pressed:bg-key-bg aria-pressed:text-key">
+                          전체 목록{hasViews && <span className="ml-1 tabular-nums"> {restaurants.length}곳</span>}
+                        </button>
                       </div>
                     )}
                   </div>
                   {mode === "views" && (
-                    <p className="mb-2 text-sm text-muted-foreground">비짓부산 소개 페이지 누적 조회수 기준</p>
+                    <p className="mb-2 text-sm text-muted-foreground">등록 {restaurants.length}곳 중 {viewCount}곳 · 소개 페이지 누적 조회</p>
                   )}
                   {ranking && (
                     <p className="px-3 text-sm text-muted-foreground sm:px-4">
@@ -205,7 +210,14 @@ export function RestaurantResults({ region, restaurants, rankings }: ReturnType<
                     </div>
                   ) : (
                     <ul className="m-0 list-none divide-y border-y p-0">
-                      {rows.map(({ restaurant, rank }) => <li key={restaurant.slug}><RestaurantRow restaurant={restaurant} rank={rank} /></li>)}
+                      {rows.map(({ restaurant, rank }, index) => (
+                        <li key={restaurant.slug}>
+                          {hasViews && mode === "all" && rank === undefined && index > 0 && rows[index - 1].rank !== undefined && (
+                            <p className="bg-muted px-3 py-2 text-sm font-semibold text-muted-foreground sm:px-4">조회수 미확인</p>
+                          )}
+                          <RestaurantRow restaurant={restaurant} rank={rank} />
+                        </li>
+                      ))}
                     </ul>
                   )}
                 </section>

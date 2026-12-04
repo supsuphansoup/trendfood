@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { ExploreListLink } from "@/components/explore-header";
 import { notFound } from "next/navigation";
-import { restaurantMapEmbedUrl, restaurantMapUrl, restaurantPath, restaurantPhotoPath, restaurantRegionPath } from "@/data/restaurants";
+import { restaurantMapEmbedUrl, restaurantMapUrl, restaurantPath, restaurantPhotoPath, restaurantRegionPath, restaurantViewSources } from "@/data/restaurants";
 import { SITE_NAME } from "@/data/site";
 import { restaurantCatalog } from "@/lib/restaurants";
 
@@ -38,7 +38,7 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
   if (!restaurant) notFound();
   const popular = restaurant.menus.filter(({ highlight }) => highlight === "인기");
   const featured = restaurant.menus.filter(({ highlight }) => highlight === "대표");
-  const { location, photo, visitBusanViews } = restaurant;
+  const { location, photo, portalViews } = restaurant;
   return (
     <main className="flex-1">
       <div className="mx-auto max-w-[1100px] px-5 pt-4 pb-12 sm:px-8 md:pt-6 md:pb-16">
@@ -122,12 +122,12 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
                   </li>
                 ))}
               </ul>
-              {visitBusanViews && (
+              {portalViews && (
                 <p className="flex flex-wrap items-center gap-x-2 text-sm text-muted-foreground">
-                  <a href={visitBusanViews.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-key underline underline-offset-4">
-                    비짓부산 조회수 출처<span className="sr-only"> (새 창)</span>
+                  <a href={portalViews.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-key underline underline-offset-4">
+                    {restaurantViewSources[restaurant.region]?.name} 조회수 출처<span className="sr-only"> (새 창)</span>
                   </a>
-                  <span><time dateTime={visitBusanViews.checkedAt}>{visitBusanViews.checkedAt}</time> 확인</span>
+                  <span><time dateTime={portalViews.checkedAt}>{portalViews.checkedAt}</time> 확인</span>
                 </p>
               )}
               {photo && (

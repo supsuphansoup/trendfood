@@ -12,7 +12,7 @@ async function chooseRegion(page: Page, name: string) {
     await select.selectOption({ label: name });
     await expect(select.locator("option:checked")).toHaveText(name);
   } else {
-    const link = page.getByRole("navigation", { name: "음식점 지역" }).getByRole("link", { name, exact: true });
+    const link = page.getByRole("navigation", { name: "음식점 지역" }).getByRole("link", { name: new RegExp(`^${name}(?: \\d+곳)?$`) });
     await link.click();
     await expect(page.getByRole("heading", { name: `${name} 음식점`, level: 1 })).toBeVisible();
   }
@@ -45,9 +45,9 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
   await page.screenshot({ path: `test-results/restaurants-seoul-list-${info.project.name}.png`, fullPage: true });
   await chooseRegion(page, "부산");
   await expect(page).toHaveURL(/\/restaurants\/region\/busan\/?$/);
-  await expect(page.getByRole("heading", { name: "비짓부산 조회순" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "비짓부산 조회수 순위" })).toBeVisible();
   await expect(page.getByRole("button", { name: "급상승순" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: /월간 음식점 검색량 순위/ })).toHaveAttribute("href", "https://korean.visitkorea.or.kr/main/area_chart.do");
+  await expect(page.getByRole("link", { name: /^월간 검색량 순위/ })).toHaveAttribute("href", "https://korean.visitkorea.or.kr/main/area_chart.do");
   await expect(page.getByRole("button", { name: "검색량순" })).toHaveCount(0);
   const thumbnail = page.getByRole("link", { name: /신창국밥 본점/ }).locator("img");
   await thumbnail.scrollIntoViewIfNeeded();
@@ -103,7 +103,11 @@ test("없는 지역·음식점은 정적 상세를 만들지 않는다", async (
 test("지역부터 고르고 부산은 확인된 조회수 내림차순으로 탐색한다", async ({ page }, info) => {
   await page.goto("/restaurants");
   const regionNav = page.getByRole("navigation", { name: "음식점 지역" });
-  await expect(regionNav.getByRole("link")).toHaveText(restaurantRegions.map(({ name }) => name));
+  await expect(regionNav.getByRole("link")).toHaveCount(restaurantRegions.length);
+  for (const { id, name } of restaurantRegions) {
+    const count = catalog.restaurants.filter(({ region }) => region === id).length;
+    await expect(regionNav.getByRole("link", { name: `${name} ${count}곳`, exact: true })).toBeVisible();
+  }
   await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({ path: `test-results/restaurants-region-picker-${info.project.name}.png` });
@@ -116,22 +120,35 @@ test("지역부터 고르고 부산은 확인된 조회수 내림차순으로 �
   await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
 
   await chooseRegion(page, "부산");
-  const views = page.getByRole("region", { name: "비짓부산 조회순" });
-  const expected = catalog.restaurants.filter(({ region, visitBusanViews }) => region === "busan" && visitBusanViews)
-    .sort((a, b) => b.visitBusanViews!.count - a.visitBusanViews!.count);
-  expect(expected.length).toBeGreaterThan(1);
+  const views = page.getByRole("region", { name: "비짓부산 조회수 순위" });
+  const expected = catalog.restaurants.filter(({ region, portalViews }) => region === "busan" && portalViews)
+    .sort((a, b) => b.portalViews!.count - a.portalViews!.count);
+  expect(expected.length).toBeGreaterThanOrEqual(16);
   await expect(views.getByRole("heading", { level: 3 })).toHaveText(expected.map(({ name }) => name));
-  await expect(views.getByRole("listitem").first()).toContainText(`비짓부산 조회 ${expected[0].visitBusanViews!.count.toLocaleString("ko-KR")}회`);
-  await expect(views.getByText("비짓부산 소개 페이지 누적 조회수 기준")).toBeVisible();
+  await expect(views.getByRole("listitem").first().getByText("1위", { exact: true })).toBeVisible();
+  await expect(views.getByRole("listitem").nth(1).getByText("2위", { exact: true })).toBeVisible();
+  await expect(views.getByRole("listitem").first()).toContainText(`비짓부산 조회 ${expected[0].portalViews!.count.toLocaleString("ko-KR")}회`);
+  await expect(views.getByText(/소개 페이지 누적 조회/)).toBeVisible();
   await page.screenshot({ path: `test-results/restaurants-busan-popularity-${info.project.name}.png` });
 
-  await page.getByRole("button", { name: "전체 목록", exact: true }).click();
+  await page.getByRole("button", { name: "전체 목록 17곳", exact: true }).click();
   await expect(page.getByRole("link", { name: /춘하추동밀면/ })).toContainText("물밀면");
+  await expect(page.getByText("조회수 미확인", { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/mode=all$/);
   await page.reload();
-  await expect(page.getByRole("button", { name: "전체 목록", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: "전체 목록 17곳", exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "조회수순", exact: true }).click();
   await expect(views.getByRole("listitem")).toHaveCount(expected.length);
+  await search.fill(expected[1].name);
+  await expect(page.getByRole("link", { name: new RegExp(expected[1].name) }).getByText("2위", { exact: true })).toBeVisible();
+  await search.clear();
+
+  await chooseRegion(page, "인천");
+  const incheon = page.getByRole("region", { name: "인천투어 조회수 순위" });
+  await expect(incheon.getByRole("listitem")).toHaveCount(8);
+  await expect(incheon.getByRole("listitem").first()).toContainText(/1위.*신포닭강정 본점.*인천투어 조회/);
+  await expect(incheon.getByText(/비짓부산 조회/)).toHaveCount(0);
+  await page.screenshot({ path: `test-results/restaurants-incheon-popularity-${info.project.name}.png` });
 });
 
 test("확대된 지역을 모두 탐색할 수 있고 대전 음식점 메뉴와 사진 출처가 보인다", async ({ page }, info) => {
@@ -144,12 +161,12 @@ test("확대된 지역을 모두 탐색할 수 있고 대전 음식점 메뉴와
   for (const { id, name } of restaurantRegions) {
     await chooseRegion(page, name);
     await expect(page.getByRole("heading", { name: `${name} 음식점`, level: 1 })).toBeVisible();
-    if (id === "busan") await page.getByRole("button", { name: "전체 목록", exact: true }).click();
+    if (id === "busan" || id === "incheon") await page.getByRole("button", { name: /^전체 목록 / }).click();
     await expect(rows).toHaveCount(catalog.restaurants.filter(({ region }) => region === id).length);
   }
 
   await chooseRegion(page, "대전");
-  await expect(page.getByRole("link", { name: /월간 음식점 검색량 순위/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /^월간 검색량 순위/ })).toBeVisible();
   const restaurant = rows.getByRole("link", { name: /성심당 본점/ });
   const thumbnail = restaurant.locator("img");
   await thumbnail.scrollIntoViewIfNeeded();
@@ -186,7 +203,7 @@ test("두 탭과 상세 사이에서 검색·지역·스크롤을 복원한다",
   if (info.project.name === "mobile") {
     const viewport = page.viewportSize()!;
     await page.setViewportSize({ width: 320, height: 568 });
-    const first = page.getByRole("region", { name: "비짓부산 조회순" }).getByRole("listitem").first();
+    const first = page.getByRole("region", { name: "비짓부산 조회수 순위" }).getByRole("listitem").first();
     expect((await first.boundingBox())!.y).toBeLessThan(355);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await page.screenshot({ path: "test-results/restaurants-explore-320.png" });
@@ -214,7 +231,7 @@ test("두 탭과 상세 사이에서 검색·지역·스크롤을 복원한다",
   await expect(page.getByRole("status")).toHaveText("0곳");
   await page.getByRole("button", { name: "검색 지우기" }).click();
   await expect(restaurantSearch).toHaveValue("");
-  await page.getByRole("button", { name: "전체 목록", exact: true }).click();
+  await page.getByRole("button", { name: /^전체 목록 / }).click();
   await page.evaluate(() => scrollTo(0, 360));
   await expect.poll(() => page.evaluate(() => scrollY)).toBe(360);
   await foodTab.click();
