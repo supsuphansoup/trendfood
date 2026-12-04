@@ -81,19 +81,24 @@ test("포털 조회수는 지역마다 내림차순이며 같은 수는 공동 �
   }
 });
 
-test("모든 지역마다 음식점을 6곳 이상 제공하고 공식 시·도명과 시·군·구를 검사한다", () => {
+test("17개 지역에 123곳 이상을 제공하고 같은 공식 주소명을 쓰는 광주와 전남을 구분한다", () => {
   const catalog = parseRestaurants(snapshot, today);
+  assert.equal(restaurantRegions.length, 17);
   for (const { id } of restaurantRegions) {
     const { restaurants } = restaurantListings(catalog, id);
-    assert.ok(restaurants.length >= 6, id);
+    const minimum = id === "gwangju" ? 4 : id === "sejong" ? 5 : 6;
+    assert.ok(restaurants.length >= minimum, id);
     assert.ok(restaurants.every(({ region }) => region === id), id);
   }
-  assert.ok(catalog.restaurants.length >= 72);
+  assert.ok(catalog.restaurants.length >= 123);
 
   const restaurant = catalog.restaurants.find(({ slug }) => slug === "kkotdol-gejang")!;
   for (const address of ["전라남도 여수시 봉산2로 36", "전남광주통합특별시 순천시 봉산2로 36"]) {
     assert.throws(() => parseRestaurants({ restaurants: [{ ...restaurant, address }], rankings: [] }, today), /지역·주소/);
   }
+  const gwangju = catalog.restaurants.find(({ slug }) => slug === "songjeong-tteokgalbi-1")!;
+  assert.throws(() => parseRestaurants({ restaurants: [{ ...gwangju, region: "jeonnam" }], rankings: [] }, today), /지역·주소/);
+  assert.throws(() => parseRestaurants({ restaurants: [{ ...restaurant, region: "gwangju" }], rankings: [] }, today), /지역·주소/);
 });
 
 test("다른 지역·없는 지점·중복 등수와 집계 기간·출처 오류를 차단한다", () => {

@@ -165,6 +165,15 @@ test("확대된 지역을 모두 탐색할 수 있고 대전 음식점 메뉴와
     await expect(rows).toHaveCount(catalog.restaurants.filter(({ region }) => region === id).length);
   }
 
+  await chooseRegion(page, "광주");
+  await expect(rows.getByRole("link", { name: /꽃돌게장/ })).toHaveCount(0);
+  await page.screenshot({ path: `test-results/restaurants-gwangju-${info.project.name}.png` });
+  await rows.getByRole("link", { name: /송정떡갈비 1호점/ }).click();
+  await expect(page.getByRole("heading", { name: "송정떡갈비 1호점", level: 1 })).toBeVisible();
+  await expect(page.getByRole("region", { name: "확인된 메뉴" }).getByText("떡갈비", { exact: true })).toBeVisible();
+  await expect(page.getByRole("link", { name: /카카오맵/ })).toHaveAttribute("href", `https://map.kakao.com/link/search/${encodeURIComponent("전남광주통합특별시 광산구 광산로29번길 1")}`);
+  await page.goBack();
+
   await chooseRegion(page, "대전");
   await expect(page.getByRole("link", { name: /^월간 검색량 순위/ })).toBeVisible();
   const restaurant = rows.getByRole("link", { name: /성심당 본점/ });
