@@ -198,9 +198,12 @@ test("두 탭과 상세 사이에서 검색·지역·스크롤을 복원한다",
   const openSearch = page.getByRole("button", { name: "음식 검색 열기" });
   const foodSearch = page.getByRole("searchbox", { name: "음식 이름이나 재료로 검색" });
   if (await openSearch.isVisible()) await openSearch.click();
-  await foodSearch.fill("새우");
-  await foodSearch.press("Enter");
-  await expect(page).toHaveURL(/q=%EC%83%88%EC%9A%B0/i);
+  // 느린 CI에서는 하이드레이션 전에 입력한 값이 지워질 수 있어, 검색이 주소에 남을 때까지 다시 입력한다.
+  await expect(async () => {
+    await foodSearch.fill("새우");
+    await foodSearch.press("Enter");
+    await expect(page).toHaveURL(/q=%EC%83%88%EC%9A%B0/i, { timeout: 1000 });
+  }).toPass();
   await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(300);
   // 검색 후 부드러운 이동이 끝난 위치를 기준으로 삼는다.
   const filters = page.getByRole("region", { name: "필터 설정" });

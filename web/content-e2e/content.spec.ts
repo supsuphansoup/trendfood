@@ -392,6 +392,8 @@ test("일상 레시피 카테고리: 비유행 레시피만 모으고 연도·�
   await page.goBack();
   await expect(everyday).toHaveAttribute("aria-current", "true");
   await expect(featureTitle).toBeVisible();
+  // 뒤로 오면 복원된 스크롤에 따라 모바일 머리글 검색창이 닫혀 있을 수 있다.
+  await openFoodSearch(page);
   await page.getByRole("button", { name: "검색어 지우기", exact: true }).click();
   await trending.click();
   await expect(trending).toHaveAttribute("aria-current", "true");
