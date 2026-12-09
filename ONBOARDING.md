@@ -1,5 +1,7 @@
 # 트렌드푸드 팀원 안내서
 
+> 2026-12-09 변경: **매일 자동 수집·자동 게시를 껐다.** 새 음식은 로컬 cmd(`web/`에서 `npm run pipeline` 또는 직접 만든 JSON → `npm run content:import -- <파일> --approve`)나 `/admin`(후보 큐 직접 추가 → 승인 → 게시 → [사이트에 반영])에서 추가한다. 아래의 '하루 N회·매일 아침 자동 수집' 설명은 과거 기준이다. 자세한 내용은 [docs/automation.md](docs/automation.md) 맨 위.
+
 > 2026-11-12 업데이트: 하루 3회 수집 후 원문 조리법을 자동 대조하고, 전체 검사를 통과한 새 음식만 페이지에 추가·배포하는 경로를 연결했다. 현재 30개 출처 확인 콘텐츠를 사용하는 공개 JSON 모드와 중지·수정 방법은 [자동 반영 운영 안내](docs/automation.md)를 먼저 참고한다. 아래의 수동 승인·관리자 편집 안내는 기존 Supabase 모드에 해당한다.
 
 ---
@@ -181,13 +183,13 @@ trendfood/
 ├── docs/               ← 기준 문서: intent.md(무엇·왜) → spec.md(숫자·규칙) → plan.md(남은 작업) + design.md(시각 규칙)
 │   └── worklog/        ← 작업 기록: AI가 작업마다 파일 하나씩 남김 (팀장 확인용, AGENTS.md 규칙)
 ├── reports/            ← 조사 보고서 4개 (결정 근거, 참고용)
-├── .github/workflows/  ← deploy.yml(배포), pipeline.yml(매일 수집), ci.yml(push 검사)
+├── .github/workflows/  ← deploy.yml(배포), pipeline.yml(수동 수집), keepalive.yml(Supabase 깨우기), ci.yml(push 검사)
 └── web/                ← 실제 사이트
     ├── src/app/            주소별 화면 (/, /food/[slug], /about, /privacy, /terms, /admin)
     ├── src/app/theme.css   색·글자 크기 (디자인은 여기서만)
     ├── src/components/     화면 조각 (home, detail, admin, ui)
     ├── src/data/           데이터 형식·예시 음식 10개
-    ├── scripts/pipeline/   매일 수집 스크립트
+    ├── scripts/pipeline/   수집 스크립트(수동 실행)
     ├── supabase/           DB 만드는 SQL, 반영 버튼 함수
     └── e2e/                브라우저 자동 테스트
 ```

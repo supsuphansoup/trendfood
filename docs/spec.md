@@ -39,7 +39,7 @@ Status: approved for current build (2026-11-05). `docs/intent.md` 를 구체적�
 ### 자동화
 
 2026-11-13 사진 표시 추가 변경(R1·R4·R14): 팀장이 텍스트 카드 대신 먹음직스러운 실사·생성형 이미지를 요청해 AI 생성 사진 금지를 변경했다. 현재 음식 30개에 실사 9개·생성 예시 21개를 연결한다. 추가 실사 5개는 같은 날 Codex가 원본·메뉴·이용 조건을 대조해 교체했다. 생성분은 카드·상세·alt에 `AI 생성 예시`를 표시하고 실제 판매 제품·직접 조리 사진으로 표시하지 않는다. 생성 도구·날짜·프롬프트 등록부와 번들은 실사 출처·라이선스와 구분한다. Commons·Openverse·Pexels 공식 API의 자동 검색·검증·출처 표시와 예약 생성 미연결 상태는 [자동 반영 운영 안내](automation.md)가 최신 기준이다.
-- R17 ✅ **매일 수집**: YouTube 인기 음식 영상 제목 → LLM 음식명 추출 → 네이버 데이터랩 급상승 배수 → 후보 '대기' 저장, 상위 몇 개는 AI 상세 초안. 자동 게시는 하지 않는다.
+- R17 ✅ **수집**(2026-12-09부터 예약 없이 수동 실행만): YouTube 인기 음식 영상 제목 → LLM 음식명 추출 → 네이버 데이터랩 급상승 배수 → 후보 '대기' 저장, 상위 몇 개는 AI 상세 초안. 자동 게시는 하지 않는다.
 - R18 ✅ **배포**: main push · [사이트에 반영] · 수동 실행 때 정적 빌드 후 Cloudflare Pages 업로드.
 - R19 ✅ **통계 갱신**: 29일 지난 자동 수집 후보의 YouTube 유래 값 정리, 승인 때 개수 복사 안 함, 초안 프롬프트에 YouTube 수치 금지.
 - R20 ⬜ **분석**: GA4 + 쿠팡 `subId` 로 글별 클릭·수익 추적.
@@ -52,7 +52,7 @@ Status: approved for current build (2026-11-05). `docs/intent.md` 를 구체적�
 
 ### 시스템 구조
 ```
-GitHub Actions pipeline (매일 06:00·14:00·22:00 KST)
+GitHub Actions pipeline (수동 실행 전용, 2026-12-09 예약 제거)
   └▶ YouTube search.list → LLM → 네이버 데이터랩 → Supabase candidates (service_role)
 운영자 브라우저 /admin ──(anon 키 + 로그인 JWT, RLS)──▶ Supabase foods·ingredients·candidates·takedown_log
   └▶ [사이트에 반영] → Edge Function request-publish → GitHub repository_dispatch(publish)
@@ -187,7 +187,7 @@ DataLab은 **입력한 키워드의 추이만** 반환하므로 후보 찾기와
 2. **초안 사진 — 관리자 올리기·선택·공개 반영 해결**: AI 초안의 임시 `dubai` 사진을 번들 사진 또는 직접 올린 사진으로 바꾸고 설명을 저장할 수 있다. 사진 키 변경 시 히어로 사진·설명도 초기화한다. 데모 번들은 실서비스에 쓰지 않으며 공개 JSON은 별도 실사·생성 예시 번들을 사용한다. 올린 사진은 빌드 때 포함하고 상세 화면에 출처를 표시한다. 생성 예시는 카드·상세에 구분한다. 남음: 사진 삭제, 메인 카드 실사 출처 표시 여부는 팀 결정(R14).
 3. **조리법·재료 편집 — 해결**: 관리자에서 단계·재료 추가/삭제/순서와 타이머를 편집한다(R16). 기존 재료 가격·쿠팡 링크를 유지하며, 링크가 있는 재료 삭제는 두 번 누른다. 재료 저장 중 오류가 나면 성공 알림 없이 DB 목록을 다시 불러온다.
 4. **네이버 데이터랩 주소**: NAVER API HUB의 `https://naverapihub.apigw.ntruss.com/search-trend/v1/search` 를 기본으로 사용한다. `NAVER_DATALAB_URL` 로 전체 요청 주소를 바꿀 수 있으며, 인증은 HUB에서 발급한 `NAVER_API_HUB_KEY_ID`·`NAVER_API_HUB_KEY`를 `X-NCP-APIGW-API-KEY-ID`·`X-NCP-APIGW-API-KEY` 헤더로 전달한다. 요청 본문·성공 응답 형식은 유지하며, Gateway 오류와 검색어 트렌드 검증 오류·429 한도 초과를 처리한다(2026-11-10 [공식 공통 인증·오류](https://api.ncloud-docs.com/docs/naver-api-hub-overview) 확인). 실제 키 발급·연동 확인은 남아 있다.
-5. **무료 등급 위험**: Supabase Free 는 1주 무활동 시 정지(매일 수집이 막아 줌), 무료 등급의 상업 이용 조항 불명확. GitHub Actions 예약은 공개 저장소에서 60일 무커밋 시 정지.
+5. **무료 등급 위험**: Supabase Free 는 1주 무활동 시 정지(`keepalive.yml`이 3일마다 조회해 막아 줌), 무료 등급의 상업 이용 조항 불명확. GitHub Actions 예약은 공개 저장소에서 60일 무커밋 시 정지.
 6. **YouTube 약관**: 상세의 "관련 영상 n개" 표기 삭제, 29일 지난 자동 수집 후보의 YouTube 유래 값 정리·승인 때 개수 복사 방지·초안 프롬프트에 YouTube 수치 금지(R19) 완료. **남음: YouTube API Services 사용 고지와 YouTube 서비스 약관 동의 문구를 /about·/terms 에 넣을지는 팀 결정**.
 7. **실제 연결 일부 검증**: 2026-11-05 실제 Supabase 연결(SQL·RLS·예시 데이터)과 실제 데이터 빌드는 확인했다. 관리자 로그인·[사이트에 반영](→ GitHub `repository_dispatch`)·Cloudflare 업로드도 확인했다. 남은 것은 실제 키로 돌리는 수집(`ONBOARDING.md` 4-5).
 8. **관리자 화면 공개성**: 정적 사이트라 `/admin` 화면 자체는 누구나 열 수 있다 (데이터는 RLS 로 보호). 주소를 숨기는 것은 보안이 아니라 편의다.

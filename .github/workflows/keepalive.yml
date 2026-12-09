@@ -1,0 +1,28 @@
+# Supabase Free 는 1주 동안 요청이 없으면 프로젝트를 멈춘다(멈추면 /admin 로그인·저장 불가).
+# 매일 수집을 없앤 뒤(2026-12-09) 3일마다 공개 뷰를 한 번 읽어 깨워 둔다. 값은 바꾸지 않는다.
+# 주의: 공개 저장소는 60일 동안 커밋이 없으면 GitHub 이 예약 실행을 멈춘다. 멈추면 Actions 탭에서 다시 켠다.
+name: keepalive
+
+on:
+  schedule:
+    - cron: "23 2 */3 * *" # 한국 시간 3일마다 11:23. 정각 혼잡 회피.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Supabase 공개 뷰 1행 읽기
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          code=$(curl -sS -o /dev/null -w '%{http_code}' --max-time 30 \
+            -H "apikey: $SUPABASE_ANON_KEY" -H "Authorization: Bearer $SUPABASE_ANON_KEY" \
+            "$SUPABASE_URL/rest/v1/published_foods?select=slug&limit=1")
+          echo "Supabase 응답: $code"
+          test "$code" = "200"

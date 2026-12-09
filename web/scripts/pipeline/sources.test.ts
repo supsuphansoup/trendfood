@@ -65,12 +65,11 @@ test("네이버 HUB 요청: 주소·인증 헤더·14일 본문과 5개씩 그�
   assert.deepEqual([...result.keys()], names);
 });
 
-test("하루 한 번 한국 시간 10:17 예약은 네이버에 전날 날짜를 요청한다", async (t) => {
+test("수집은 예약 없이 수동 실행만 하고, 한국 시간 10:17 실행은 네이버에 전날 날짜를 요청한다", async (t) => {
   const workflow = await readFile(new URL("../../../.github/workflows/pipeline.yml", import.meta.url), "utf8");
-  const schedules = [...workflow.matchAll(/^\s+- cron: "([^"]+)"/gm)].map((match) => match[1]);
-  assert.deepEqual(schedules, ["17 1 * * *"]);
-  const [minute, hour] = schedules[0].split(" ").map(Number);
-  const scheduled = new Date(Date.UTC(2026, 10, 12, hour, minute));
+  assert.doesNotMatch(workflow, /^\s+schedule:/m); // 2026-12-09 팀장 결정: 예약 자동 수집 제거
+  assert.match(workflow, /^\s+workflow_dispatch:/m);
+  const scheduled = new Date(Date.UTC(2026, 10, 12, 1, 17));
   const korean = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Seoul", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(scheduled);
   assert.equal(korean, "10:17");
   t.mock.method(Date, "now", () => scheduled.getTime());

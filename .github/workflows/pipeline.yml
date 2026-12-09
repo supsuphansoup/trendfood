@@ -1,10 +1,8 @@
-# 하루 1회 수집 → 원문 근거 검증 → 검사 통과 시 콘텐츠 저장·배포. 부족한 자료는 후보 큐에 남긴다.
-# 주의: 공개 저장소는 60일 동안 커밋이 없으면 GitHub 이 이 예약 실행을 멈춘다. 멈추면 Actions 탭에서 다시 켠다.
+# 수동 실행 전용: 수집 → 원문 근거 검증 → 검사 통과 시 콘텐츠 저장·배포. 부족한 자료는 후보 큐에 남긴다.
+# 매일 예약 실행은 2026-12-09 팀장 결정으로 제거했다. 음식은 로컬 cmd 또는 /admin 에서 추가한다(docs/automation.md).
 name: pipeline
 
 on:
-  schedule:
-    - cron: "17 1 * * *" # 한국 시간 매일 10:17. 전날 UTC 날짜 확보·정각 혼잡 회피.
   workflow_dispatch:
     inputs:
       pending_only:
@@ -28,7 +26,7 @@ on:
         type: boolean
         default: false
       photo_limit:
-        description: "사진 검색 음식 수 (1~20, 예약 실행은 5)"
+        description: "사진 검색 음식 수 (1~20, 기본 5)"
         type: string
         default: "5"
 
