@@ -151,3 +151,12 @@ test("toFood 생성 이미지: 카드·히어로에 표시하는 이미지의 �
   assert.equal(toFood({ ...record, heroImage: id }, [uploaded]).generatedImage, undefined);
   assert.equal(toFood({ ...record, image: id }, [uploaded]).generatedImage, undefined);
 });
+
+test("올린 사진 지우기 전 확인: 음식 행·공개 JSON 초안·반영본 어디든 남아 있으면 쓰는 중으로 본다", () => {
+  const id = "0f8fad5b-d9cb-469f-a165-70867728950e";
+  assert.equal(photoData.photoInUse(id, [[], [{ draft: { foods: {} }, published: { foods: {} } }], "dubai"]), false);
+  assert.equal(photoData.photoInUse(id, [[{ slug: "dubai", image: id }], [], "dubai"]), true, "foods.image 로 쓰는 음식");
+  assert.equal(photoData.photoInUse(id, [[], [{ draft: { foods: { a: { image: id } } }, published: { foods: {} } }]]), true, "초안에만 있어도");
+  assert.equal(photoData.photoInUse(id, [[], [{ draft: { foods: {} }, published: { foods: { a: { image: id } } } }]]), true, "반영본에만 있어도");
+  assert.equal(photoData.photoInUse(id, [null, undefined, id]), true, "지금 저장된 사진");
+});

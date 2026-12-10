@@ -330,6 +330,46 @@ for (const tooLarge of [false, true]) {
   });
 }
 
+const oldPhoto: Photo = { id: "0f8fad5b-d9cb-469f-a165-70867728950e", path: "0f8fad5b-d9cb-469f-a165-70867728950e.webp", width: 20, height: 20, credit: "잘못 올린 사진", source_url: "", license: "직접 촬영", created_at: "2026-12-01T00:00:00Z" };
+
+test("올린 사진 지우기: 쓰지 않는 사진은 확인 뒤 정보와 파일을 지운다", async ({ page }) => {
+  const db = await installFake(page);
+  db.photos.push({ ...oldPhoto });
+  const row = await openDetails(page);
+  const photo = row.getByRole("group", { name: "사진", exact: true });
+  await expect(photo.getByRole("button", { name: "고른 사진 지우기", exact: true })).toHaveCount(0);
+  await photo.getByLabel("사진 고르기", { exact: true }).selectOption(oldPhoto.id);
+  await photo.getByRole("button", { name: "고른 사진 지우기", exact: true }).click();
+  const confirm = photo.getByRole("group", { name: "사진 지우기 확인", exact: true });
+  await expect(confirm).toContainText("되돌릴 수 없어요.");
+  await noA11y(page);
+  await confirm.getByRole("button", { name: "취소", exact: true }).click();
+  await expect(confirm).toHaveCount(0);
+  expect(db.photos).toHaveLength(1);
+  await photo.getByRole("button", { name: "고른 사진 지우기", exact: true }).click();
+  await confirm.getByRole("button", { name: "지우기", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "올린 사진을 지웠어요." })).toBeVisible();
+  expect(db.photos).toEqual([]);
+  expect(db.storageDeletes).toEqual([oldPhoto.path]);
+  await expect(photo.getByLabel("사진 고르기", { exact: true })).toHaveValue("dubai");
+  await expect(photo.getByRole("option", { name: /잘못 올린 사진/ })).toHaveCount(0);
+});
+
+test("올린 사진 지우기: 음식에 쓰이는 사진은 지우지 않고 안내한다", async ({ page }) => {
+  const db = await installFake(page);
+  db.photos.push({ ...oldPhoto });
+  db.foods[1].image = oldPhoto.id;
+  const row = await openDetails(page);
+  const photo = row.getByRole("group", { name: "사진", exact: true });
+  await photo.getByLabel("사진 고르기", { exact: true }).selectOption(oldPhoto.id);
+  await photo.getByRole("button", { name: "고른 사진 지우기", exact: true }).click();
+  await photo.getByRole("group", { name: "사진 지우기 확인", exact: true }).getByRole("button", { name: "지우기", exact: true }).click();
+  await expect(page.getByRole("status").filter({ hasText: "이 사진은 음식에 쓰이고 있어서 지울 수 없어요." })).toBeVisible();
+  expect(db.photos).toHaveLength(1);
+  expect(db.storageDeletes).toEqual([]);
+  expect(db.writes.filter((write) => write.startsWith("DELETE"))).toEqual([]);
+});
+
 test("관리자 알림: 아래쪽에서 저장해도 결과 알림이 화면 안에 보인다", async ({ page }) => {
   await installFake(page);
   await page.setViewportSize({ width: 390, height: 600 });

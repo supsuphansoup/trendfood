@@ -11,7 +11,7 @@ import type { FoodRecord, Ingredient, Step } from "@/data/catalog-schema";
 import { contentImages } from "@/data/content";
 import type { ContentEdit } from "@/data/content-edits";
 import { generatedImages } from "@/data/generated-images";
-import { photoLabel, type Photo } from "@/data/photos.ts";
+import { photoInUse, photoLabel, type Photo } from "@/data/photos.ts";
 import { photos } from "@/lib/foods";
 import { PhotoUploader } from "./photo-uploader";
 
@@ -52,6 +52,7 @@ function PhotoEditor(props: Props) {
   const [saving, setSaving] = useState(false);
   const [uploaded, setUploaded] = useState<Photo[] | null>(null);
   const [photosAvailable, setPhotosAvailable] = useState(false);
+  const [confirmDelete, setConfirmDelete] = useState(false);
 
   const loadPhotos = useCallback(async () => {
     const { data, error } = await db.from("photos").select("id, path, width, height, credit, source_url, license, created_at").order("created_at", { ascending: false }).limit(100);
@@ -86,6 +87,33 @@ function PhotoEditor(props: Props) {
     }
   }
 
+  async function removePhoto(photo: Photo) {
+    setSaving(true);
+    try {
+      const [foods, edits] = await Promise.all([
+        db.from("foods").select("slug, image").eq("image", photo.id),
+        db.from("content_edits").select("draft, published").eq("id", 1),
+      ]);
+      if (foods.error) throw foods.error;
+      // 공개 JSON 모드에서는 편집 기록을 꼭 확인한다. 예시 데이터 모드는 0005 미적용일 수 있어 건너뛴다.
+      if (edits.error && saveContent) throw edits.error;
+      if (photoInUse(photo.id, [foods.data, edits.error ? null : edits.data, row.image])) {
+        return onNotice("이 사진은 음식에 쓰이고 있어서 지울 수 없어요. 다른 사진으로 바꿔 저장하고 '사이트에 반영'한 뒤 지워 주세요.");
+      }
+      const { error } = await db.from("photos").delete().eq("id", photo.id);
+      if (error) throw error;
+      const { error: fileError } = await db.storage.from("food-photos").remove([photo.path]);
+      await loadPhotos();
+      setImage(row.image);
+      onNotice(fileError ? `사진 정보는 지웠지만 파일이 남았어요: ${fileError.message}` : "올린 사진을 지웠어요.");
+    } catch (error) {
+      onNotice(`사진을 지우지 못했어요: ${(error as Error).message}`);
+    } finally {
+      setSaving(false);
+      setConfirmDelete(false);
+    }
+  }
+
   return (
       <fieldset className="flex min-w-0 flex-col gap-3">
         <legend className="mb-3 text-lg font-bold">사진</legend>
@@ -95,7 +123,7 @@ function PhotoEditor(props: Props) {
         <div className="flex flex-wrap items-center gap-3">
           <div className="flex min-w-0 max-w-full flex-col gap-1.5">
             <Label htmlFor={`${row.slug}-photo`}>사진 고르기</Label>
-            <select id={`${row.slug}-photo`} value={image} onChange={(e) => setImage(e.target.value)} className="h-11 min-w-0 max-w-full rounded-lg border border-input bg-background px-3 text-base">
+            <select id={`${row.slug}-photo`} value={image} onChange={(e) => { setImage(e.target.value); setConfirmDelete(false); }} className="h-11 min-w-0 max-w-full rounded-lg border border-input bg-background px-3 text-base">
               {choices.map((key) => <option key={key} value={key}>{key === "pending" ? "사진 없음" : key}</option>)}
               {uploaded.map((photo) => <option key={photo.id} value={photo.id}>{photoLabel(photo)}</option>)}
             </select>
@@ -114,6 +142,17 @@ function PhotoEditor(props: Props) {
         <Button type="submit" className="self-start">사진 저장</Button>
         </fieldset>
         </form>
+        {selected && (confirmDelete ? (
+          <div role="group" aria-label="사진 지우기 확인" className="flex flex-col gap-2 rounded-xl border border-destructive/40 p-3">
+            <p className="text-sm font-bold">{`고른 사진(${photoLabel(selected)})의 파일과 정보를 지워요. 되돌릴 수 없어요.`}</p>
+            <div className="flex flex-wrap gap-2">
+              <Button type="button" variant="destructive" disabled={saving} onClick={() => void removePhoto(selected)}>지우기</Button>
+              <Button type="button" variant="outline" disabled={saving} onClick={() => setConfirmDelete(false)}>취소</Button>
+            </div>
+          </div>
+        ) : (
+          <Button type="button" variant="destructive" className="self-start" onClick={() => setConfirmDelete(true)}>고른 사진 지우기</Button>
+        ))}
         {photosAvailable ? <PhotoUploader slug={row.slug} db={db} onNotice={onNotice} onUploaded={async (id) => { await loadPhotos(); setImage(id); }} /> : <p className="text-sm text-muted-foreground">사진 올리기를 쓰려면 Supabase SQL Editor 에서 web/supabase/migrations/0004_photos.sql 을 먼저 실행해 주세요.</p>}
         </>}
       </fieldset>

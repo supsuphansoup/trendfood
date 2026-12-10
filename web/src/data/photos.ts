@@ -21,6 +21,11 @@ export function uploadedPhotoIds(values: (string | null | undefined)[]): string[
   return [...new Set(values.filter((value): value is string => typeof value === 'string' && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(value)))];
 }
 
+/** 올린 사진 id 가 음식 행·공개 JSON 편집(초안·반영본) 어디엔가 남아 있으면 지우면 안 된다. */
+export function photoInUse(id: string, places: unknown[]): boolean {
+  return places.some((place) => place !== null && place !== undefined && JSON.stringify(place).includes(id));
+}
+
 export function validPhotoPath(path: string): boolean {
   return /^[0-9a-f-]{36}\.webp$/.test(path);
 }
