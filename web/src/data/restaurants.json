@@ -2423,6 +2423,11 @@
       "category": "돼지갈비",
       "address": "세종특별자치시 연서면 도신고복로 1131-7",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.6002469491,
+        "longitude": 127.2619210875,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 산장가든", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "숯불갈비",
@@ -2450,6 +2455,11 @@
       "category": "두부요리",
       "address": "세종특별자치시 금남면 대박길 9",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.4789991367,
+        "longitude": 127.3442387397,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 콩대박", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "콩서방밥상",
@@ -2474,6 +2484,11 @@
       "category": "치킨",
       "address": "세종특별자치시 조치원읍 충현로 91",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.59668528394338,
+        "longitude": 127.29539473219728,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 신흥파닭", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "파닭",
@@ -2498,6 +2513,11 @@
       "category": "매운탕",
       "address": "세종특별자치시 연서면 안산길 154",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.6070485005,
+        "longitude": 127.2392091953,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 원두막", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "민물새우탕",
@@ -2525,6 +2545,11 @@
       "category": "카페",
       "address": "세종특별자치시 연서면 대첩로 130",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.5952862198,
+        "longitude": 127.2816497862,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 라포레스타", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "포레스타 더블 라테",

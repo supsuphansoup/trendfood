@@ -17,6 +17,7 @@
 
 - 모든 상세의 지도 영역에 주소와 카카오맵 링크를 표시한다. 같은 지점의 도로명주소와 지도 좌표를 공식 출처에서 대조한 곳은 OpenStreetMap 지도에 핀을 표시한다. [OpenStreetMap 임베드 안내](https://wiki.openstreetmap.org/wiki/Export#Embeddable_HTML)
 - 공개 파일의 `location`에 WGS84 위도 `latitude`, 경도 `longitude`, 지도 위치 `source`를 기록한다. 좌표 확인 전에는 주소와 카카오맵 링크로 안내한다.
+- 2026-12-10부터 좌표가 없는 곳은 한국관광공사 TourAPI(국문 관광정보 서비스_GW, GitHub Secret `TOUR_API_KEY`)로 찾는다. Actions `restaurant-locations`를 수동 실행하면 보고서 아티팩트만 만들고, 내려받아 `npm run restaurants:locations -- apply <보고서>`로 반영한 뒤 검사·커밋한다. 같은 시·군·구(세종은 같은 시·도)에 도로명+건물번호가 정확히 같고 후보가 하나뿐일 때만 넣는다. 첫 실행에서 72곳을 넣어 101/123곳에 핀이 있다. 남은 22곳은 TourAPI에 없거나 주소가 달라(별관·이전·다른 지점) 넣지 않았다.
 
 ## 순위 데이터 연결
 
