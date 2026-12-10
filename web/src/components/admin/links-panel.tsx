@@ -1,3 +1,4 @@
+import { ADMIN_NOTICE_CLASS } from "./notice";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { useCallback, useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -44,7 +45,7 @@ function ContentLinksPanel({ content }: { content: ContentAdmin }) {
           {foods.map((item) => <option key={item.slug} value={item.slug}>{item.name}</option>)}
         </select>
       </div>
-      <p role="status" className="text-sm font-bold empty:hidden">{notice}</p>
+      <p role="status" className={ADMIN_NOTICE_CLASS}>{notice}</p>
       <ul className="m-0 flex list-none flex-col gap-2 p-0">
         {food?.ingredients.map((ingredient, index) => (
           <li key={`${slug}-${ingredient.name}`} className="rounded-2xl border bg-background p-4">
@@ -134,7 +135,7 @@ function DatabaseLinksPanel({ db }: { db: SupabaseClient }) {
           ))}
         </select>
       </div>
-      <p role="status" className="text-sm font-bold empty:hidden">
+      <p role="status" className={ADMIN_NOTICE_CLASS}>
         {notice}
       </p>
       <ul className="m-0 flex list-none flex-col gap-2 p-0">

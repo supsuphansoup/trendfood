@@ -1,3 +1,4 @@
+import { ADMIN_NOTICE_CLASS } from "./notice";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
@@ -151,7 +152,7 @@ export function FoodsPanel({ db, content }: { db: SupabaseClient; content?: Cont
         <Input id="admin-food-search" type="search" value={query} onChange={(event) => setQuery(event.target.value)} />
         {!rows.some(matches) && <p role="status" className="text-sm text-muted-foreground">검색 결과가 없어요.</p>}
       </div>}
-      <p role="status" className="text-sm font-bold empty:hidden">
+      <p role="status" className={ADMIN_NOTICE_CLASS}>
         {notice}
       </p>
       <ol className="m-0 flex list-none flex-col gap-2 p-0">

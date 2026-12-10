@@ -330,6 +330,19 @@ for (const tooLarge of [false, true]) {
   });
 }
 
+test("관리자 알림: 아래쪽에서 저장해도 결과 알림이 화면 안에 보인다", async ({ page }) => {
+  await installFake(page);
+  await page.setViewportSize({ width: 390, height: 600 });
+  const row = await openDetails(page);
+  const save = row.getByRole("button", { name: "사진 저장", exact: true });
+  await save.scrollIntoViewIfNeeded();
+  expect(await page.evaluate(() => scrollY)).toBeGreaterThan(200);
+  await save.click();
+  const notice = page.getByRole("status").filter({ hasText: "두바이 초콜릿 사진을 저장했어요." });
+  await expect(notice).toBeVisible();
+  await expect(notice).toBeInViewport();
+});
+
 test("수집 실패 경고: 7일이 지난 실패는 숨기고 최근 실패는 빨간 경고로 보인다", async ({ page }) => {
   const db = await installFake(page);
   const failedAt = (daysAgo: number) => [{ started_at: new Date(Date.now() - daysAgo * 86_400_000).toISOString(), finished_at: null, ok: false, summary: { error: "AI 크레딧 소진" } }];

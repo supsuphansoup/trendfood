@@ -1,3 +1,4 @@
+import { ADMIN_NOTICE_CLASS } from "./notice";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { type FormEvent, useCallback, useEffect, useRef, useState } from "react";
 import type { ContentAdmin } from "./use-content-admin";
@@ -131,7 +132,7 @@ export function QueuePanel({ db, content, contentMode }: { db: SupabaseClient; c
         </div>
         <Button type="submit">후보 추가</Button>
       </form>
-      <p role="status" className="text-sm font-bold empty:hidden">
+      <p role="status" className={ADMIN_NOTICE_CLASS}>
         {notice}
       </p>
       {!rows ? (
