@@ -4,6 +4,7 @@ import Image from "next/image";
 import { ExploreListLink } from "@/components/explore-header";
 import { notFound } from "next/navigation";
 import { restaurantMapEmbedUrl, restaurantMapUrl, restaurantPath, restaurantPhotoPath, restaurantRegionPath, restaurantViewSources } from "@/data/restaurants";
+import { pageMeta } from "@/data/seo";
 import { SITE_NAME } from "@/data/site";
 import { restaurantCatalog } from "@/lib/restaurants";
 
@@ -21,8 +22,12 @@ export async function generateMetadata({ params }: PageProps<"/restaurants/[slug
   const restaurant = await getRestaurant(params);
   return restaurant ? {
     title: `${restaurant.name} 메뉴와 위치 | ${SITE_NAME}`,
-    description: `${restaurant.name}의 메뉴와 위치를 확인하세요. ${restaurant.address}`,
-    alternates: { canonical: restaurantPath(restaurant.slug) },
+    ...pageMeta({
+      title: `${restaurant.name} 메뉴와 위치`,
+      path: restaurantPath(restaurant.slug),
+      description: `${restaurant.name}의 메뉴와 위치를 확인하세요. ${restaurant.address}`,
+      ...(restaurant.photo ? { image: { url: restaurantPhotoPath(restaurant.slug), alt: restaurant.photo.alt } } : {}),
+    }),
   } : {};
 }
 

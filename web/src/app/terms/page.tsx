@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { SiteInfoPage } from "@/components/site-info-page";
+import { pageMeta } from "@/data/seo";
 import { OPERATOR_EMAIL, SITE_NAME } from "@/data/site";
 
-export const metadata: Metadata = { title: `이용약관 | ${SITE_NAME}`, alternates: { canonical: "/terms" } };
+export const metadata: Metadata = { title: `이용약관 | ${SITE_NAME}`, ...pageMeta({ title: "이용약관", path: "/terms", description: `${SITE_NAME} 서비스 내용, AI 활용·제휴 고지, 저작권과 권리 침해 신고 절차를 안내해요.` }) };
 
 export default function TermsPage() {
   return (

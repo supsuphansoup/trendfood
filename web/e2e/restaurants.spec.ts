@@ -295,3 +295,26 @@ test("등록된 음식점 각각의 정적 상세에 지점과 주소가 있다"
     expect(html, slug).toContain(address);
   }
 });
+
+test("음식점·지역·안내 페이지마다 고유 설명과 공유 미리보기(og) 태그가 있다", async ({ request }) => {
+  const meta = async (path: string) => {
+    const html = await (await request.get(path)).text();
+    const pick = (attr: string, key: string) => html.match(new RegExp(`<meta ${attr}="${key}" content="([^"]*)"`))?.[1];
+    return { description: pick("name", "description"), title: pick("property", "og:title"), url: pick("property", "og:url"), image: pick("property", "og:image") };
+  };
+  const seoulCount = catalog.restaurants.filter((restaurant) => restaurant.region === "seoul").length;
+  expect(await meta("/restaurants/bongpiyang-bangi")).toMatchObject({
+    title: "봉피양 방이본관 메뉴와 위치", url: "https://vviralfood.com/restaurants/bongpiyang-bangi", image: "https://vviralfood.com/restaurant-photos/bongpiyang-bangi.jpg",
+  });
+  const noPhoto = catalog.restaurants.find((restaurant) => !restaurant.photo)!;
+  expect((await meta(`/restaurants/${noPhoto.slug}`)).image).toBe("https://vviralfood.com/brand/vviralfood-logo-528.png");
+  expect(await meta("/restaurants/region/seoul")).toMatchObject({ title: "서울 음식점", description: `서울 음식점 ${seoulCount}곳의 대표 메뉴, 가격, 위치를 확인하세요.` });
+  expect((await meta("/restaurants")).description).toBe(`전국 ${restaurantRegions.length}개 지역의 음식점을 둘러보고 지점별 대표 메뉴, 가격, 위치를 확인하세요.`);
+  const general = (await meta("/")).description;
+  for (const path of ["/about", "/privacy", "/terms"]) {
+    const page = await meta(path);
+    expect(page.description, path).not.toBe(general);
+    expect(page.url, path).toBe(`https://vviralfood.com${path}`);
+    expect(page.image, path).toBe("https://vviralfood.com/brand/vviralfood-logo-528.png");
+  }
+});

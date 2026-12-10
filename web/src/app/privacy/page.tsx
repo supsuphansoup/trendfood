@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import { SiteInfoPage } from "@/components/site-info-page";
+import { pageMeta } from "@/data/seo";
 import { OPERATOR_EMAIL, SITE_NAME } from "@/data/site";
 import { ANALYTICS_ID } from "@/lib/analytics";
 
-export const metadata: Metadata = { title: `개인정보처리방침 | ${SITE_NAME}`, alternates: { canonical: "/privacy" } };
+export const metadata: Metadata = { title: `개인정보처리방침 | ${SITE_NAME}`, ...pageMeta({ title: "개인정보처리방침", path: "/privacy", description: `${SITE_NAME}가 받는 정보, 브라우저에만 저장되는 기록, 광고·방문 분석, 보관 기간과 삭제 방법을 안내해요.` }) };
 
 export default function PrivacyPage() {
   return (
