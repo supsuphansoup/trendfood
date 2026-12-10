@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test, type Route } from "@playwright/test";
+import { expect, test, type Route } from "../e2e/test";
 import { readFileSync } from "node:fs";
 import type { ContentSnapshot } from "../src/data/content";
 import type { ContentEditState } from "../src/data/content-edits";

@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../e2e/test";
 import { openFoodSearch } from "../e2e/food-search";
 import { readFileSync } from "node:fs";
 import type { ContentSnapshot } from "../src/data/content";

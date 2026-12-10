@@ -1,5 +1,5 @@
 import AxeBuilder from "@axe-core/playwright";
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../e2e/test";
 import { readFileSync } from "node:fs";
 import type { ContentSnapshot } from "../src/data/content.ts";
 import { recentlyPublished } from "../src/data/freshness.ts";
