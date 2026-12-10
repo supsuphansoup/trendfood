@@ -32,6 +32,7 @@ function makeFake() {
   return {
     foods, ingredients, candidates, published, takedownLog: [] as Takedown[], failTakedown: false, failIngredientName: "", writes: [] as string[],
     photos: [] as Photo[], failPhotosRead: false, failPhotosInsert: false,
+    pipelineRuns: null as Record<string, unknown>[] | null,
     storageUploads: [] as { path: string; contentType: string; upsert: string; body: Buffer }[],
     storageDeletes: [] as string[], storageFiles: new Map<string, Buffer>(),
   };
@@ -100,6 +101,7 @@ async function installFake(page: Page) {
     const f = eqFilter(url);
     const matches = (r: Record<string, unknown>) => [...url.searchParams].every(([key, value]) => !value.startsWith("eq.") || String(r[key]) === value.slice(3));
     if (table === "admins") return json(route, f?.[1] === ADMIN.id ? [{ user_id: ADMIN.id }] : []);
+    if (table === "pipeline_runs" && db.pipelineRuns) return json(route, db.pipelineRuns);
     if (table === "pipeline_runs") return json(route, [{ started_at: "2026-11-04T21:00:00Z", finished_at: "2026-11-04T21:02:00Z", ok: true, summary: { inserted: 1 } }]);
 
     const rows: Record<string, unknown>[] =
@@ -327,6 +329,19 @@ for (const tooLarge of [false, true]) {
     if (!tooLarge) expect(db.photos[0]).toMatchObject({ credit: "vviralfood 직접 촬영", license: "직접 촬영", source_url: "", width: 20, height: 20 });
   });
 }
+
+test("수집 실패 경고: 7일이 지난 실패는 숨기고 최근 실패는 빨간 경고로 보인다", async ({ page }) => {
+  const db = await installFake(page);
+  const failedAt = (daysAgo: number) => [{ started_at: new Date(Date.now() - daysAgo * 86_400_000).toISOString(), finished_at: null, ok: false, summary: { error: "AI 크레딧 소진" } }];
+  db.pipelineRuns = failedAt(8);
+  await login(page);
+  const bar = page.getByRole("region", { name: "사이트 반영" });
+  await expect(bar.getByRole("button", { name: "사이트에 반영" })).toBeVisible();
+  await expect(bar.getByText(/자동 수집/)).toHaveCount(0);
+  db.pipelineRuns = failedAt(1);
+  await page.reload();
+  await expect(bar.getByText(/^자동 수집 실패 .*AI 크레딧 소진$/)).toBeVisible();
+});
 
 test("사진 표 없음: 0004 안내와 번들 사진 선택·저장 유지", async ({ page }) => {
   const db = await installFake(page);

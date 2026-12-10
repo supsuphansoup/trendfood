@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 
 type Run = { started_at: string; finished_at: string | null; ok: boolean | null; summary: Record<string, unknown> };
 
+// 자동 수집을 끈 뒤(2026-12-09) 오래된 실패가 계속 빨간 경고로 남지 않게, 7일이 지난 실패는 숨긴다.
+const STALE_FAILURE_MS = 7 * 24 * 60 * 60 * 1000;
+
 const when = (iso: string) =>
   new Date(iso).toLocaleString("ko-KR", { month: "long", day: "numeric", hour: "2-digit", minute: "2-digit" });
 
@@ -16,6 +19,7 @@ export function PublishBar({ db, preparePublish, disabled, hasUnpublishedChanges
   publishedByDate: Record<string, number>;
 }) {
   const [run, setRun] = useState<Run | null>(null);
+  const [staleFailure, setStaleFailure] = useState(false);
   const [message, setMessage] = useState("");
   const [pending, setPending] = useState(false);
 
@@ -24,7 +28,11 @@ export function PublishBar({ db, preparePublish, disabled, hasUnpublishedChanges
       .select("started_at, finished_at, ok, summary")
       .order("started_at", { ascending: false })
       .limit(1)
-      .then(({ data }) => setRun((data?.[0] as Run | undefined) ?? null));
+      .then(({ data }) => {
+        const latest = (data?.[0] as Run | undefined) ?? null;
+        setRun(latest);
+        setStaleFailure(latest?.ok === false && Date.now() - new Date(latest.started_at).getTime() > STALE_FAILURE_MS);
+      });
   }, [db]);
 
   async function publish() {
@@ -48,7 +56,9 @@ export function PublishBar({ db, preparePublish, disabled, hasUnpublishedChanges
 
   const runText = !run
     ? "자동 수집 기록이 아직 없어요."
-    : run.ok === false
+    : staleFailure
+      ? ""
+      : run.ok === false
       ? `자동 수집 실패 (${when(run.started_at)}): ${String(run.summary?.error ?? "원인 미상")}`
       : run.finished_at
         ? `마지막 자동 수집 ${when(run.started_at)} · 새 후보 ${Number(run.summary?.inserted ?? 0)}개`
@@ -60,9 +70,11 @@ export function PublishBar({ db, preparePublish, disabled, hasUnpublishedChanges
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <p className="text-base font-bold">고친 내용은 &lsquo;사이트에 반영&rsquo;을 눌러야 방문자에게 보여요.</p>
         {hasUnpublishedChanges && <p className="text-sm font-bold text-accent">사이트에 반영할 변경이 있어요.</p>}
-        <p className={run?.ok === false ? "text-sm font-bold text-destructive" : "text-sm text-muted-foreground"}>
-          {runText}
-        </p>
+        {runText && (
+          <p className={run?.ok === false ? "text-sm font-bold text-destructive" : "text-sm text-muted-foreground"}>
+            {runText}
+          </p>
+        )}
         {run?.ok && publication?.date && typeof publication.verified === "number" && typeof publication.photoWaiting === "number" && (
           <p className="text-sm text-muted-foreground">
             {publication.date} · 원고 검증 {publication.verified}개 · 사진 대기 {publication.photoWaiting}개 · 공개 완료 {publishedByDate[publication.date] ?? 0}개
