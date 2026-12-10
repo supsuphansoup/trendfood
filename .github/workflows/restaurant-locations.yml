@@ -1,0 +1,31 @@
+# 수동 실행 전용: 좌표가 없는 음식점을 TourAPI 로 조회해 보고서(아티팩트)만 만든다. 데이터 파일은 바꾸지 않는다.
+# 보고서를 내려받아 확인한 뒤 로컬에서 `npm run restaurants:locations -- apply <보고서>` 로 반영·검사·커밋한다.
+name: restaurant-locations
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: TourAPI 로 좌표 조회
+        env:
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+        run: node scripts/restaurant-locations.ts fetch restaurant-locations-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: restaurant-locations-report
+          path: web/restaurant-locations-report.json
+          retention-days: 7
