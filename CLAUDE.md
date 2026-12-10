@@ -30,10 +30,10 @@
 이 섹션은 Orca 가 설치된 팀장 PC(작업 폴더 `C:\Users\khs62\Desktop\코딩\ai어드벤쳐`)에서만 적용한다. 그 밖의 PC·팀원 세션에서는 무시하고, 아래 일반 규칙대로 직접 구현·검증한다.
 
 - **작업 폴더: `C:\Users\khs62\Desktop\코딩\ai어드벤쳐` (브랜치 `main`). 수정은 항상 여기에 저장한다** (2026-11-05 사용자 지시). Orca 작업 폴더(`orca\workspaces\…`)는 쓰지 않는다.
-- **구현은 Orca Codex 작업자**(`gpt-6.1-sol`, effort `high`)가 한다. **Claude Code 는 감독**: 작업을 나눠 지시하고, 결과를 검사하고, 사용자에게 보고·결정 요청만 한다. Claude 가 직접 코드를 고치지 않는다 (작업자 결과 검증용 명령 실행, 문서·`CLAUDE.md` 갱신은 예외).
-- **알려진 문제 (2026-11-11 에도 재현, Orca 1.4.256):** Codex CLI 0.160.0 은 정상으로 뜨는데 Orca 가 준비 신호를 못 받아 `agent_readiness: timeout`(`session_not_reported`)으로 자주 시작 실패한다. Orca 를 껐다 켜면 한두 번은 된다. 실패하면 바로 재시도하지 말고 사용자 승인을 받아 대신한다: `codex exec -m gpt-6.1-sol -c model_reasoning_effort="high" -s workspace-write -C "D:/home/Desktop/코딩/ai어드벤쳐"` 에 지시서를 넘기는 방법(2026-11-11 사용). 이 방식은 샌드박스 때문에 Codex 가 npm 검사를 못 돌리므로 검사는 Claude 가 전부 돌린다.
-- 작업자 시작: `orca orchestration worker-start --worktree "id:0abd82fd-bc27-46ca-8dae-272e787c0564::C:/Users/khs62/Desktop/코딩/ai어드벤쳐" --agent codex --model gpt-6.1-sol --effort high --task-title "<제목>" --spec-file <지시서>` → 턴 종료, Orca 가 깨우면 처리. 폴링 금지. 안내서는 `orca skills get orchestration`.
-- **2026-12-09 기준 `gpt-6.1-sol` 은 ChatGPT 계정에서 쓸 수 없다**(Codex 0.171.0 오류: "model is not supported"). 목록에 있는 모델은 `gpt-6-luna`·`gpt-5.6-luna` 뿐이다. 다음 작업 전에 모델을 팀장에게 정해 받는다(이번 작업은 팀장 선택으로 Claude 가 직접 수정).
+- **구현은 Orca Codex 작업자**(`gpt-6-luna`, effort `high`)가 한다. **Claude Code 는 감독**: 작업을 나눠 지시하고, 결과를 검사하고, 사용자에게 보고·결정 요청만 한다. Claude 가 직접 코드를 고치지 않는다 (작업자 결과 검증용 명령 실행, 문서·`CLAUDE.md` 갱신은 예외).
+- **알려진 문제 (2026-11-11 에도 재현, Orca 1.4.256):** Codex CLI 0.160.0 은 정상으로 뜨는데 Orca 가 준비 신호를 못 받아 `agent_readiness: timeout`(`session_not_reported`)으로 자주 시작 실패한다. Orca 를 껐다 켜면 한두 번은 된다. 실패하면 바로 재시도하지 말고 사용자 승인을 받아 대신한다: `codex exec -m gpt-6-luna -c model_reasoning_effort="high" -s workspace-write -C "C:/Users/khs62/Desktop/코딩/ai어드벤쳐"` 에 지시서를 넘기는 방법(2026-11-11 사용). 이 방식은 샌드박스 때문에 Codex 가 npm 검사를 못 돌리므로 검사는 Claude 가 전부 돌린다.
+- 작업자 시작: `orca orchestration worker-start --worktree "id:0abd82fd-bc27-46ca-8dae-272e787c0564::C:/Users/khs62/Desktop/코딩/ai어드벤쳐" --agent codex --model gpt-6-luna --effort high --task-title "<제목>" --spec-file <지시서>` → 턴 종료, Orca 가 깨우면 처리. 폴링 금지. 안내서는 `orca skills get orchestration`.
+- **모델 변경(2026-12-10 팀장 위임으로 결정):** `gpt-6.1-sol` 은 2026-12-09 부터 ChatGPT 계정에서 쓸 수 없어(Codex 0.171.0 "model is not supported") `gpt-6-luna`(effort `high`)로 바꿨다. 선택 가능 모델은 `~/.codex/models_cache.json` 의 `visibility: list` 항목으로 확인한다.
 - 작업자는 `AGENTS.md` 만 자동으로 읽는다. 규칙을 바꾸면 **`AGENTS.md` 도 같이** 고친다.
 - **지시서(spec) 틀** — 매번 이 항목을 채워 자기완결로 쓴다:
   1. 목표 (`docs/spec.md` R 번호 / `docs/plan.md` 단계)
@@ -99,10 +99,10 @@
 - 설치된 스킬 활용: `frontend-design`, `vercel:shadcn`, `vercel:nextjs`.
 
 ## 다음 할 일 (순서, 2026-12-09 기준)
-1. **팀장 계정 작업:** 구글 Search Console·네이버 서치어드바이저 소유 확인과 `https://vviralfood.com/sitemap.xml` 제출, GA4 측정 ID 발급(받으면 코드에 연결), 쿠팡 파트너스 가입·승인.
+1. **팀장 계정 작업:** Search Console 사이트맵 제출은 완료(팀장 확인 2026-12-10, 기존 확인 파일 계정; 팀장 개인 계정용 `google43464aaa8eab071b.html` 도 배포됨·미확인). 남음: 네이버 서치어드바이저 확인(Chrome 확장 접근 차단), GA4 측정 ID(만들 구글 계정 결정 필요), 쿠팡 파트너스 가입(본인 정보·계좌라 팀장 직접), 공공데이터포털 TourAPI 키(음식점 좌표용).
 2. **애드센스 전 실데이터:** 81개 글은 자동 대조·미검수 상태 → 사람이 검수한 글 20~30개 확보(예: 소금빵 물 35g/85g 원문 불일치), 대표 음식부터 AI 생성 사진을 자체 촬영 사진으로 교체. 그 뒤 애드센스 신청 → `ads.txt`.
 3. **음식 추가 방식(2026-12-09~):** 로컬 cmd(`content:import`, `npm run pipeline` 은 AI 키 필요 — OpenAI 크레딧 소진)·`/admin`. AI 키를 다시 쓸지(OpenAI 충전 또는 Gemini 무료)는 팀장 결정.
-4. **개발 잔여:** 음식점 지점별 사진·검색량 연동, 좌표 없는 15곳, 홈 슬라이드 실제 iPhone Safari 확인, 관리자 알림 위치·올린 사진 삭제 기능. Codex 작업자 모델 재지정.
+4. **개발 잔여:** 음식점 좌표 없는 94곳/123곳(관광공사 페이지는 좌표를 내부 요청으로 불러와 HTML에 없음 → TourAPI 키로 일괄 대조 예정), 음식점 지점별 사진·검색량 연동, 관리자 알림 위치·올린 사진 삭제 기능. iPhone(WebKit) 점검은 2026-12-10 완료(주요 동작·홈 슬라이드 순환 14회 정상).
 5. Phase 2(후기·평점)는 사용자 확보 후.
 
 ## 팀 결정 대기·미확인 항목
