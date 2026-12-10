@@ -93,6 +93,11 @@
       "category": "돼지곰탕",
       "address": "서울 마포구 양화로7길 44-10",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.5526647072,
+        "longitude": 126.9145277954,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 옥동식", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "돼지곰탕", "highlight": "대표" },
         { "name": "김치만두" }
@@ -414,6 +419,11 @@
       "category": "중식",
       "address": "인천광역시 부평구 부평대로32번길 16",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.4943094932,
+        "longitude": 126.7239511119,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 복화루", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 3589,
         "checkedAt": "2026-12-03",
@@ -484,6 +494,11 @@
       "category": "냉면",
       "address": "인천광역시 제물포구 화평로 10",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.4778903824,
+        "longitude": 126.6301912835,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 삼미소문난냉면", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 969,
         "checkedAt": "2026-12-03",
@@ -505,6 +520,11 @@
       "category": "두부두루치기",
       "address": "대전광역시 중구 대종로505번길 29",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 36.3285325346,
+        "longitude": 127.4235574886,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 광천식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "두부두루치기", "highlight": "대표" },
         { "name": "칼국수" },
@@ -522,6 +542,11 @@
       "category": "칼국수",
       "address": "대전광역시 동구 옛신탄진로 13",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 36.341998246,
+        "longitude": 127.4250822373,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 오씨칼국수", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "손칼국수", "highlight": "대표" },
         { "name": "물총(동죽 조개탕)" }
@@ -785,6 +810,11 @@
       "category": "한정식·떡갈비",
       "address": "전남광주통합특별시 담양군 봉산면 한수동로 155",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.2687034731,
+        "longitude": 126.9412563834,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 달빛뜨락", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "달빛정식", "highlight": "인기" },
         { "name": "한우떡갈비" },
@@ -845,6 +875,11 @@
       "category": "한식",
       "address": "경상북도 경주시 사정로57번길 17",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.8380365863,
+        "longitude": 129.2091838791,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 향화정", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "꼬막비빔밥", "highlight": "대표" },
         { "name": "한우 육회 물회" }
@@ -980,6 +1015,11 @@
       "category": "돼지국밥",
       "address": "부산 남구 유엔평화로 35-1",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.1318094808,
+        "longitude": 129.092334003,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 쌍둥이돼지국밥 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 19076,
         "checkedAt": "2026-12-03",
@@ -1001,6 +1041,11 @@
       "category": "돼지국밥",
       "address": "부산 사상구 광장로 34",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.1622969434,
+        "longitude": 128.9802313714,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 합천일류돼지국밥", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 18590,
         "checkedAt": "2026-12-03",
@@ -1022,6 +1067,11 @@
       "category": "밀면",
       "address": "부산 중구 광복로 56-14",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.0989109113,
+        "longitude": 129.0312061472,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 할매가야밀면", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 15409,
         "checkedAt": "2026-12-03",
@@ -1066,6 +1116,11 @@
       "category": "돼지국밥",
       "address": "부산 남구 용호로 235",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.1112444649,
+        "longitude": 129.1112581481,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 합천국밥집", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 10871,
         "checkedAt": "2026-12-03",
@@ -1087,6 +1142,11 @@
       "category": "분식",
       "address": "부산 중구 부평1길 48",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.1015521705,
+        "longitude": 129.0260232239,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 이가네떡볶이", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 9240,
         "checkedAt": "2026-12-03",
@@ -1130,6 +1190,11 @@
       "category": "복요리",
       "address": "부산 해운대구 중동1로43번길 23",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.1624170973,
+        "longitude": 129.1644902145,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 금수복국 해운대본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 3944,
         "checkedAt": "2026-12-03",
@@ -1153,6 +1218,11 @@
       "category": "대구탕",
       "address": "부산 해운대구 달맞이길50번길 4",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.1611356513,
+        "longitude": 129.1699832817,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 해운대기와집대구탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 3125,
         "checkedAt": "2026-12-03",
@@ -1173,6 +1243,11 @@
       "category": "중식",
       "address": "인천광역시 제물포구 차이나타운로 43",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.4754584494,
+        "longitude": 126.6195896385,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 공화춘", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 2667,
         "checkedAt": "2026-12-03",
@@ -1194,6 +1269,11 @@
       "category": "새우요리",
       "address": "인천광역시 영종구 영종순환로339번길 85",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.5115395149,
+        "longitude": 126.5430984695,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 만정수산", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 4029,
         "checkedAt": "2026-12-03",
@@ -1215,6 +1295,11 @@
       "category": "중식",
       "address": "인천광역시 제물포구 차이나타운로59번길 10",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.4740273238,
+        "longitude": 126.618567293,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 태화원", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 3851,
         "checkedAt": "2026-12-03",
@@ -1237,6 +1322,11 @@
       "category": "만두",
       "address": "인천광역시 제물포구 차이나타운로 50-2",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.4750905214,
+        "longitude": 126.618781365,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 십리향", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "portalViews": {
         "count": 1831,
         "checkedAt": "2026-12-03",
@@ -1277,6 +1367,11 @@
       "category": "평양냉면",
       "address": "서울 중구 창경궁로 62-29",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.5681665345,
+        "longitude": 126.9986777641,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 우래옥", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "평양냉면", "highlight": "대표" },
         { "name": "불고기", "highlight": "인기" }
@@ -1310,6 +1405,11 @@
       "category": "두부두루치기",
       "address": "대전광역시 중구 중교로 45-5",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 36.3258795817,
+        "longitude": 127.4246935151,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 진로집", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "두부두루치기", "highlight": "대표" },
         { "name": "수육", "highlight": "대표" }
@@ -1343,6 +1443,11 @@
       "category": "순두부",
       "address": "강원특별자치도 강릉시 초당순두부길 77",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.7905202109,
+        "longitude": 128.9153489686,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 초당할머니순두부", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "순두부백반", "highlight": "대표" },
         { "name": "얼큰째복순두부", "highlight": "인기" }
@@ -1359,6 +1464,11 @@
       "category": "물회",
       "address": "강원특별자치도 속초시 영랑해안길 223",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 38.2187728213,
+        "longitude": 128.5932555847,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 봉포머구리집", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "물회", "highlight": "대표" },
         { "name": "성게알밥" }
@@ -1375,6 +1485,11 @@
       "category": "전주비빔밥",
       "address": "전북특별자치도 전주시 덕진구 기린대로 425",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.8390831941,
+        "longitude": 127.1295653863,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 한국관 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "놋쇠 비빔밥", "highlight": "대표" },
         { "name": "육회비빔밥", "highlight": "대표" }
@@ -1391,6 +1506,11 @@
       "category": "순대국밥",
       "address": "전북특별자치도 전주시 완산구 풍남문2길 39",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.8125800995,
+        "longitude": 127.1471521137,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 조점례남문피순대", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "피순대", "highlight": "대표" },
         { "name": "순대국밥" }
@@ -1407,6 +1527,11 @@
       "category": "떡갈비",
       "address": "전남광주통합특별시 담양군 담양읍 죽향대로 1121",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.3059358317,
+        "longitude": 126.9805211589,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 덕인관", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "명인 전통떡갈비", "highlight": "대표" },
         { "name": "한우LA떡갈비" },
@@ -1424,6 +1549,11 @@
       "category": "떡갈비",
       "address": "전남광주통합특별시 담양군 담양읍 담주2길 18-13",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.32162966135857,
+        "longitude": 126.98147086395409,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 신식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "떡갈비구이", "highlight": "대표" },
         { "name": "죽순떡갈비전골" }
@@ -1472,6 +1602,11 @@
       "category": "전복요리",
       "address": "제주특별자치도 제주시 구좌읍 해맞이해안로 1282",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 33.5324450423,
+        "longitude": 126.8494349804,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 명진전복", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         { "name": "전복돌솥밥", "highlight": "대표" },
         { "name": "전복죽" },
@@ -1505,6 +1640,11 @@
       "category": "소갈비",
       "address": "경기도 수원시 팔달구 중부대로223번길 41",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.2778560568,
+        "longitude": 127.0405371147,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 본수원갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "왕갈비",
@@ -1535,6 +1675,11 @@
       "category": "소갈비",
       "address": "경기도 수원시 팔달구 장다리로 282",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.2742723292,
+        "longitude": 127.0286524696,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 가보정갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "생갈비",
@@ -1562,6 +1707,11 @@
       "category": "두부요리",
       "address": "경기도 파주시 군내면 통일촌길 64",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.9106393389434,
+        "longitude": 126.733582791621,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 통일촌장단콩마을", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "장단콩정식",
@@ -1592,6 +1742,11 @@
       "category": "두부요리",
       "address": "경기도 파주시 탄현면 평화로 615",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.7745975652,
+        "longitude": 126.7166446079,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 복두부집", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "볏짚청국장",
@@ -1619,6 +1774,11 @@
       "category": "평양냉면",
       "address": "경기도 성남시 분당구 정자일로 120 2층",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.3614566866253,
+        "longitude": 127.106565664004,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 우수옥 정자본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "평양냉면",
@@ -1646,6 +1806,11 @@
       "category": "설렁탕",
       "address": "경기도 성남시 분당구 탄천로 181",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.4088177985,
+        "longitude": 127.1228247712,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 감미옥 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "돌솥설렁탕",
@@ -1673,6 +1838,11 @@
       "category": "부대찌개",
       "address": "경기도 의정부시 호국로 1102",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.7428911832,
+        "longitude": 127.0261996847,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 정통부대고기", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "부대찌개",
@@ -1697,6 +1867,11 @@
       "category": "순대국밥",
       "address": "경기도 용인시 처인구 백암면 백암로201번길 11",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.1646153044,
+        "longitude": 127.3736360894,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 백암제일식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "순대국밥",
@@ -1721,6 +1896,11 @@
       "category": "한우구이",
       "address": "경기도 이천시 신둔면 서이천로 903",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.2984315974,
+        "longitude": 127.4017755494,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 인생고기집 정육식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "한우국밥",
@@ -1748,6 +1928,11 @@
       "category": "따로국밥",
       "address": "대구광역시 중구 국채보상로 571",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.8710780518,
+        "longitude": 128.5931812499,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 국일따로국밥", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "따로국밥",
@@ -1772,6 +1957,11 @@
       "category": "찜갈비",
       "address": "대구광역시 중구 동덕로36길 9-9",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.8708755159,
+        "longitude": 128.6048495989,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 산호찜갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "찜갈비",
@@ -1796,6 +1986,11 @@
       "category": "막창구이",
       "address": "대구광역시 서구 국채보상로 308",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.871709353493,
+        "longitude": 128.56460594336392,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 구공탄막창 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "막창",
@@ -1852,6 +2047,11 @@
       "category": "중식",
       "address": "대구광역시 중구 중앙대로 406-12",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.8692727337,
+        "longitude": 128.5944006301,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 중화반점", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "야끼우동",
@@ -1900,6 +2100,11 @@
       "category": "떡갈비",
       "address": "전남광주통합특별시 광산구 광산로29번길 1",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.1389136183,
+        "longitude": 126.7948151992,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 송정떡갈비 1호점", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "떡갈비",
@@ -1927,6 +2132,11 @@
       "category": "육전",
       "address": "전남광주통합특별시 동구 백서로 218",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.1470732173,
+        "longitude": 126.9263608753,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 미미원", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "육전",
@@ -1954,6 +2164,11 @@
       "category": "중식",
       "address": "전남광주통합특별시 서구 월드컵4강로 236",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.1603595260708,
+        "longitude": 126.867402231607,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 마천루", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "유린기",
@@ -1981,6 +2196,11 @@
       "category": "한우구이",
       "address": "전남광주통합특별시 북구 금남로131번길 18",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.1552386301,
+        "longitude": 126.9096344743,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 유명회관", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "한우육회비빔밥",
@@ -2011,6 +2231,11 @@
       "category": "언양불고기",
       "address": "울산광역시 울주군 언양읍 헌양길 86",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.5653187085,
+        "longitude": 129.1222845906,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 언양기와집불고기", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "언양불고기",
@@ -2038,6 +2263,11 @@
       "category": "언양불고기",
       "address": "울산광역시 남구 월평로 205",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.5463055543,
+        "longitude": 129.3273888377,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 울산언양불고기", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "언양불고기",
@@ -2068,6 +2298,11 @@
       "category": "언양불고기",
       "address": "울산광역시 울주군 삼남읍 중평로 33",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.5581917319,
+        "longitude": 129.1200738885,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 언양진미불고기", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "진미불고기",
@@ -2149,6 +2384,11 @@
       "category": "오리요리",
       "address": "울산광역시 울주군 삼남읍 서상평강변길 9",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.5632827099676,
+        "longitude": 129.115507505237,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 조금마루", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "오리불고기",
@@ -2312,6 +2552,11 @@
       "category": "갈비요리",
       "address": "충청북도 청주시 흥덕구 강내면 태성탑연로 422",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.6200546338,
+        "longitude": 127.3587473437,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 청주숯불갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "돼지갈비찜정식",
@@ -2339,6 +2584,11 @@
       "category": "매운탕",
       "address": "충청북도 충주시 충주호수로 590",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 37.0110827154,
+        "longitude": 127.9789182938,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 충주댐가든", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "매운탕",
@@ -2369,6 +2619,11 @@
       "category": "송어요리",
       "address": "충청북도 제천시 청풍면 배시론로 4",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.9969351631,
+        "longitude": 128.1666339969,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 느티나무횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "송어비빔회",
@@ -2396,6 +2651,11 @@
       "category": "메밀냉면",
       "address": "충청북도 보은군 보은읍 동편길 35",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.4823611266,
+        "longitude": 127.72249129,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 강서면옥(보은)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "메밀냉면",
@@ -2420,6 +2680,11 @@
       "category": "한정식",
       "address": "충청북도 보은군 속리산면 사내7길 11-4",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.5324830796,
+        "longitude": 127.8215462644,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 경희식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "경희한정식",
@@ -2441,6 +2706,11 @@
       "category": "한식",
       "address": "충청북도 단양군 단양읍 상진13길 4-1",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.977724392,
+        "longitude": 128.3561274868,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 오학식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "묵밥정식",
@@ -2471,6 +2741,11 @@
       "category": "어탕국수",
       "address": "충청북도 옥천군 옥천읍 성왕로 1250",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.3153674283,
+        "longitude": 127.576884851,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 대박집", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "어탕국수",
@@ -2498,6 +2773,11 @@
       "category": "병천순대",
       "address": "충청남도 천안시 동남구 병천면 아우내순대길 47",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.7617753545,
+        "longitude": 127.2991047044,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 박순자 아우내순대", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "순대국밥",
@@ -2522,6 +2802,11 @@
       "category": "소갈비",
       "address": "충청남도 예산군 예산읍 천변로195번길 9",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.6795134057,
+        "longitude": 126.8502363558,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 소복갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "생갈비",
@@ -2549,6 +2834,11 @@
       "category": "소머리국밥",
       "address": "충청남도 예산군 삽교읍 삽교역로 58",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.6846272544,
+        "longitude": 126.7490913289,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 한일식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "소머리국밥",
@@ -2576,6 +2866,11 @@
       "category": "쌈밥",
       "address": "충청남도 부여군 부여읍 나루터로 31",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.2853036259,
+        "longitude": 126.9095968087,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 구드래돌쌈밥", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "돌쌈밥정식",
@@ -2624,6 +2919,11 @@
       "category": "낙지요리",
       "address": "충청남도 태안군 태안읍 수등길 6",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.7525092532,
+        "longitude": 126.3211633481,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 정가네박속낙지탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "박속낙지탕",
@@ -2648,6 +2948,11 @@
       "category": "게국지",
       "address": "충청남도 서산시 관아문길 19-10",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.7825745376,
+        "longitude": 126.4519637581,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 진국집", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "게국지백반",
@@ -2676,6 +2981,11 @@
       "category": "진주냉면",
       "address": "경상남도 진주시 진주대로 1317-20",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.1939208391,
+        "longitude": 128.0606971532,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 하연옥", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "진주냉면",
@@ -2724,6 +3034,11 @@
       "category": "멍게비빔밥",
       "address": "경상남도 거제시 계룡로 47",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 34.8751686558,
+        "longitude": 128.6267999249,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 백만석", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "멍게비빔밥 정식",
@@ -2748,6 +3063,11 @@
       "category": "분식",
       "address": "경상남도 창원시 마산합포구 동서북14길 21-1",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.2059454259,
+        "longitude": 128.5755679899,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 창동복희집", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "단팥죽",
@@ -2775,6 +3095,11 @@
       "category": "한우구이",
       "address": "경상남도 창원시 의창구 동읍로457번길 7-1",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.3062794654,
+        "longitude": 128.6539773486,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 주남한우", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "한우구이",
@@ -2799,6 +3124,11 @@
       "category": "굴요리",
       "address": "경상남도 통영시 도남로 257-81",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 34.8289455692,
+        "longitude": 128.4328497989,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 통영굴마당", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "굴정식",
@@ -2829,6 +3159,11 @@
       "category": "재첩요리",
       "address": "경상남도 하동군 하동읍 경서대로 98",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.0646027713,
+        "longitude": 127.7471605807,
+        "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 부흥재첩식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
       "menus": [
         {
           "name": "모둠 정식",

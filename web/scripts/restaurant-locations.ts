@@ -97,22 +97,44 @@ async function fetchReport(out: string) {
   if (report.errors.length) console.log(report.errors.slice(0, 5).join("\n"));
 }
 
+/** 손으로 정리한 파일 형식을 지키려고, 해당 음식점의 "checkedAt" 줄 바로 뒤에 location 블록만 글자로 끼워 넣는다. */
+export function insertLocation(raw: string, slug: string, location: { latitude: number; longitude: number; source: { title: string; url: string } }) {
+  const nl = raw.includes("\r\n") ? "\r\n" : "\n";
+  const start = raw.indexOf(`"slug": ${JSON.stringify(slug)}`);
+  if (start < 0) return null;
+  const next = raw.indexOf(`"slug": `, start + 1);
+  const at = raw.indexOf(`"checkedAt": `, start);
+  if (at < 0 || (next >= 0 && at > next)) return null;
+  const lineStart = raw.lastIndexOf("\n", at) + 1;
+  const indent = raw.slice(lineStart, at);
+  const lineEnd = raw.indexOf(nl, at);
+  const block = [
+    `${indent}"location": {`,
+    `${indent}  "latitude": ${location.latitude},`,
+    `${indent}  "longitude": ${location.longitude},`,
+    `${indent}  "source": {"title": ${JSON.stringify(location.source.title)}, "url": ${JSON.stringify(location.source.url)}}`,
+    `${indent}},`,
+  ].join(nl);
+  return `${raw.slice(0, lineEnd + nl.length)}${block}${nl}${raw.slice(lineEnd + nl.length)}`;
+}
+
 function apply(input: string) {
   const report = JSON.parse(readFileSync(input, "utf8")) as Report;
-  const { raw, data } = readData();
+  let { raw, data } = readData();
   let added = 0;
   for (const m of report.matched) {
     const r = data.restaurants.find((x) => x.slug === m.slug);
     if (!r || r.location || r.address !== m.address) continue; // 보고서 뒤에 바뀐 곳은 건너뛴다
     if (!sameAddress(r.address, r.district, m.apiAddress)) continue;
-    r.location = { latitude: m.latitude, longitude: m.longitude, source: { ...LOCATION_SOURCE, title: `${LOCATION_SOURCE.title} · ${m.apiTitle}` } };
+    const location = { latitude: m.latitude, longitude: m.longitude, source: { ...LOCATION_SOURCE, title: `${LOCATION_SOURCE.title} · ${m.apiTitle}` } };
+    const next = insertLocation(raw, m.slug, location);
+    if (!next) continue;
+    raw = next;
     added++;
   }
-  const indent = (raw.match(/\n( +)"/) ?? [, "  "])[1].length;
-  let out = JSON.stringify(data, null, indent);
-  if (raw.endsWith("\n")) out += "\n";
-  if (raw.includes("\r\n")) out = out.replace(/\n/g, "\r\n");
-  writeFileSync(DATA, out);
+  data = JSON.parse(raw); // 끼워 넣은 결과가 올바른 JSON 인지 확인
+  if (data.restaurants.filter((x) => x.location).length < added) throw new Error("좌표 반영 결과가 맞지 않아요.");
+  writeFileSync(DATA, raw);
   console.log(`좌표 추가 ${added}곳`);
 }
 

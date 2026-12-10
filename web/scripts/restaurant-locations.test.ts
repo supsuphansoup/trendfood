@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { districts, pickMatch, roadKey, sameAddress } from "./restaurant-locations.ts";
+import { districts, insertLocation, pickMatch, roadKey, sameAddress } from "./restaurant-locations.ts";
 
 test("도로명+건물번호를 공백 없이 뽑는다", () => {
   assert.equal(roadKey("서울 성동구 연무장길 45"), "연무장길45");
@@ -35,4 +35,37 @@ test("주소가 맞는 항목이 정확히 하나일 때만 좌표를 쓰고, �
   assert.equal(pickMatch(r, [ok, { ...ok, mapx: "127.06", contentid: "2" }]), null, "같은 주소에 좌표가 둘이면 고르지 않음");
   assert.equal(pickMatch(r, [{ ...ok, mapy: "0", mapx: "0" }]), null);
   assert.equal(pickMatch(r, []), null);
+});
+
+test("좌표는 checkedAt 줄 뒤에 기존 손 정리 형식대로 끼워 넣고 다른 줄은 건드리지 않는다", () => {
+  const raw = [
+    "{",
+    '  "restaurants": [',
+    "    {",
+    '      "slug": "a",',
+    '      "checkedAt": "2026-12-03",',
+    '      "menus": [{ "name": "국밥" }]',
+    "    },",
+    "    {",
+    '      "slug": "b",',
+    '      "checkedAt": "2026-12-03",',
+    '      "menus": [{ "name": "냉면" }]',
+    "    }",
+    "  ]",
+    "}",
+    "",
+  ].join("\r\n");
+  const out = insertLocation(raw, "b", { latitude: 37.5, longitude: 127.1, source: { title: "출처 · 가게", url: "https://example.com/a" } })!;
+  const added = out.split("\r\n").filter((line) => !raw.split("\r\n").includes(line));
+  assert.deepEqual(added, [
+    '      "location": {',
+    '        "latitude": 37.5,',
+    '        "longitude": 127.1,',
+    '        "source": {"title": "출처 · 가게", "url": "https://example.com/a"}',
+    "      },",
+  ]);
+  const parsed = JSON.parse(out);
+  assert.equal(parsed.restaurants[0].location, undefined);
+  assert.deepEqual(parsed.restaurants[1].location, { latitude: 37.5, longitude: 127.1, source: { title: "출처 · 가게", url: "https://example.com/a" } });
+  assert.equal(insertLocation(raw, "없음", { latitude: 1, longitude: 1, source: { title: "x", url: "https://x" } }), null);
 });
