@@ -23,13 +23,19 @@ export function districts(address: string) {
   return new Set(address.split(/\s+/).filter((t) => /^[가-힣]+(시|군|구)$/.test(t) && !/(특별시|광역시|특별자치시)$/.test(t)));
 }
 
-/** 우리 주소와 같은 시·군·구에 있고 도로명+건물번호가 정확히 같으면 일치로 본다. */
+/** 시·도 이름 앞 두 글자(예: "서울특별시"·"서울" → "서울", "세종특별자치시" → "세종"). */
+const province = (address: string) => address.trim().slice(0, 2);
+
+/** 우리 주소와 같은 시·군·구에 있고 도로명+건물번호가 정확히 같으면 일치로 본다.
+ *  세종처럼 시·군·구가 없는 주소는 같은 시·도인지로 비교한다. */
 export function sameAddress(ours: string, district: string, theirs: string) {
   const key = roadKey(ours);
   if (!key || key !== roadKey(theirs)) return false;
+  const theirDistricts = districts(theirs);
+  if (theirDistricts.size === 0) return districts(ours).size === 0 && province(ours) === province(theirs);
   const mine = districts(ours);
   mine.add(district);
-  return [...districts(theirs)].some((d) => mine.has(d));
+  return [...theirDistricts].some((d) => mine.has(d));
 }
 
 /** 응답 항목 중 주소가 일치하는 항목이 정확히 하나일 때만 좌표를 돌려준다. */
