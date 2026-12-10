@@ -1093,6 +1093,11 @@
       "category": "돼지국밥",
       "address": "부산 동구 중앙대로214번길 3-8",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.11661,
+        "longitude": 129.0414,
+        "source": {"title": "비짓부산 본전돼지국밥 지도", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002001000&uc_seq=230"}
+      },
       "portalViews": {
         "count": 10943,
         "checkedAt": "2026-12-03",
@@ -1168,6 +1173,11 @@
       "category": "곱창구이",
       "address": "부산 중구 자갈치로23번길 6",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.097015,
+        "longitude": 129.02707,
+        "source": {"title": "비짓부산 백화양곱창 지도", "url": "https://www.visitbusan.net/index.do?lang_cd=ko&menuCd=DOM_000000201002004001&uc_seq=2483"}
+      },
       "portalViews": {
         "count": 6595,
         "checkedAt": "2026-12-03",
@@ -1347,6 +1357,11 @@
       "category": "만두",
       "address": "인천광역시 미추홀구 매소홀로 435",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.4400202209,
+        "longitude": 126.6703667101,
+        "source": {"title": "인천투어 개성손만두 학익점 지도", "url": "https://itour.incheon.go.kr/ssst/ssst/detail.do?cotId=APD21120810001378992"}
+      },
       "portalViews": {
         "count": 2662,
         "checkedAt": "2026-12-03",
@@ -1570,6 +1585,11 @@
       "category": "분식",
       "address": "경상북도 경주시 계림로93번길 3",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.842567690917,
+        "longitude": 129.213236853959,
+        "source": {"title": "경주시 명동쫄면 지도", "url": "https://www.gyeongju.go.kr/tour/page.do?cmd=2&con_uid=760&mnu_uid=4830"}
+      },
       "menus": [
         { "name": "온쫄면", "highlight": "대표" },
         { "name": "냉쫄면" },
