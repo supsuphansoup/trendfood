@@ -1441,6 +1441,11 @@
       "category": "냉면",
       "address": "대전광역시 서구 둔산로31번길 77",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 36.355257813877785,
+        "longitude": 127.3772707346618,
+        "source": {"title": "한국관광공사 사리원면옥 지도", "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?menuSn=211&vcontsId=190315"}
+      },
       "menus": [
         { "name": "물냉면", "highlight": "대표" },
         { "name": "비빔냉면" },
@@ -2353,6 +2358,11 @@
       "category": "한식",
       "address": "울산광역시 울주군 상북면 배내로 1032",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.5333009407652,
+        "longitude": 129.0104959672,
+        "source": {"title": "한국관광공사 풍경 한식당 지도", "url": "https://english.visitkorea.or.kr/svc/whereToGo/locIntrdn/rgnContentsView.do?vcontsId=192799"}
+      },
       "menus": [
         {
           "name": "한우버섯전골",
@@ -2940,6 +2950,11 @@
       "category": "한식",
       "address": "충청남도 천안시 서북구 동서대로 93",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 36.826847857415,
+        "longitude": 127.133738287264,
+        "source": {"title": "한국관광공사 산이내린밥상곤드레밥집 지도", "url": "https://english.visitkorea.or.kr/svc/contents/contentsView.do?vcontsId=56713"}
+      },
       "menus": [
         {
           "name": "곤드레밥정식",
