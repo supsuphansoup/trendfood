@@ -306,6 +306,10 @@ test("음식점·지역·안내 페이지마다 고유 설명과 공유 미리�
   expect(await meta("/restaurants/bongpiyang-bangi")).toMatchObject({
     title: "봉피양 방이본관 메뉴와 위치", url: "https://vviralfood.com/restaurants/bongpiyang-bangi", image: "https://vviralfood.com/restaurant-photos/bongpiyang-bangi.jpg",
   });
+  const html = await (await request.get("/restaurants/bonjeon-gukbap")).text();
+  const ld = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)![1]);
+  expect(ld[0]).toMatchObject({ "@type": "Restaurant", name: "본전돼지국밥", geo: { latitude: 35.11661, longitude: 129.0414 }, address: { addressRegion: "부산" } });
+  expect(ld[1].itemListElement.at(-1)).toMatchObject({ position: 4, name: "본전돼지국밥", item: "https://vviralfood.com/restaurants/bonjeon-gukbap" });
   const noPhoto = catalog.restaurants.find((restaurant) => !restaurant.photo)!;
   expect((await meta(`/restaurants/${noPhoto.slug}`)).image).toBe("https://vviralfood.com/brand/vviralfood-logo-528.png");
   expect(await meta("/restaurants/region/seoul")).toMatchObject({ title: "서울 음식점", description: `서울 음식점 ${seoulCount}곳의 대표 메뉴, 가격, 위치를 확인하세요.` });

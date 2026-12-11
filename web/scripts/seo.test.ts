@@ -1,7 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { recipeJson, safeJson } from "../src/data/seo.ts";
+import { recipeJson, restaurantJson, safeJson } from "../src/data/seo.ts";
+import type { Restaurant } from "../src/data/restaurants.ts";
 import { seedFoods } from "../src/data/seed-foods.ts";
 
 test("구조화 정보는 실제 레시피에만 실제 수량·시간·단계·공개일을 넣는다", () => {
@@ -32,4 +33,29 @@ test("검색 서비스 소유확인 주소는 원본 HTML을 직접 제공하도
     assert.equal(file.trim(), `${service}-site-verification: ${filename}`);
     assert.ok(redirects.includes(`/${filename} /${filename.slice(0, -5)} 200`));
   }
+});
+
+test("음식점 구조화 정보: 주소·좌표·메뉴 가격·사진·이동 경로를 화면 값 그대로 넣고 없는 값은 뺀다", () => {
+  const base: Restaurant = {
+    slug: "a-house", name: "가게", region: "busan", district: "중구", category: "국밥", address: "부산 중구 광복로 1", checkedAt: "2026-12-03",
+    menus: [{ name: "국밥", highlight: "대표", price: 9000, portion: "1인분" }, { name: "수육" }], sources: [{ title: "출처", url: "https://example.com" }],
+  };
+  const [place, crumbs] = JSON.parse(safeJson(restaurantJson(base)));
+  assert.equal(place["@type"], "Restaurant");
+  assert.equal(place.url, "https://vviralfood.com/restaurants/a-house");
+  assert.deepEqual(place.address, { "@type": "PostalAddress", streetAddress: "부산 중구 광복로 1", addressRegion: "부산", addressCountry: "KR" });
+  assert.equal(place.geo, undefined);
+  assert.equal(place.image, undefined);
+  assert.deepEqual(place.hasMenu.hasMenuItem, [
+    { "@type": "MenuItem", name: "국밥", description: "1인분", offers: { "@type": "Offer", price: 9000, priceCurrency: "KRW" } },
+    { "@type": "MenuItem", name: "수육" },
+  ]);
+  assert.deepEqual(crumbs.itemListElement.map((item: { position: number; name: string; item: string }) => [item.position, item.name, item.item]), [
+    [1, "vviralfood", "https://vviralfood.com/"], [2, "음식점", "https://vviralfood.com/restaurants"],
+    [3, "부산 음식점", "https://vviralfood.com/restaurants/region/busan"], [4, "가게", "https://vviralfood.com/restaurants/a-house"],
+  ]);
+  const full = restaurantJson({ ...base, location: { latitude: 35.1, longitude: 129.03, source: { title: "지도", url: "https://example.com/map" } },
+    photo: { alt: "국밥", width: 10, height: 10, source: { title: "s", url: "https://example.com/s" }, license: { title: "CC0", url: "https://example.com/l" } } })[0];
+  assert.deepEqual("geo" in full && full.geo, { "@type": "GeoCoordinates", latitude: 35.1, longitude: 129.03 });
+  assert.deepEqual("image" in full && full.image, ["https://vviralfood.com/restaurant-photos/a-house.jpg"]);
 });

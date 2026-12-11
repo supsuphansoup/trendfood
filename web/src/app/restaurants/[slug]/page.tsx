@@ -4,7 +4,7 @@ import Image from "next/image";
 import { ExploreListLink } from "@/components/explore-header";
 import { notFound } from "next/navigation";
 import { restaurantMapEmbedUrl, restaurantMapUrl, restaurantPath, restaurantPhotoPath, restaurantRegionPath, restaurantViewSources } from "@/data/restaurants";
-import { pageMeta } from "@/data/seo";
+import { pageMeta, restaurantJson, safeJson } from "@/data/seo";
 import { SITE_NAME } from "@/data/site";
 import { restaurantCatalog } from "@/lib/restaurants";
 
@@ -46,6 +46,7 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
   const { location, photo, portalViews } = restaurant;
   return (
     <main className="flex-1">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(restaurantJson(restaurant)) }} />
       <div className="mx-auto max-w-[1100px] px-5 pt-4 pb-12 sm:px-8 md:pt-6 md:pb-16">
         <ExploreListLink section="restaurants" href={restaurantRegionPath(restaurant.region)} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-key">
           <ChevronLeft className="size-4" aria-hidden /> 음식점 목록
