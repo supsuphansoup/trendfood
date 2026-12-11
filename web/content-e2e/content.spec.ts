@@ -1155,6 +1155,7 @@ test("모든 상세에 출처가 있고 레시피에만 사용량·단계를 제
       await expect(page.getByRole("link", { name: "소개 출처 보기" })).toBeVisible();
     } else {
       const amounts = page.locator("#cart").getByText(/사용량/);
+      if (food.kind === "product") await expect(page.getByText(/^난이도 /)).toHaveCount(0);
       if (food.kind === "product") await expect(amounts).toHaveCount(0);
       else await expect(amounts.first()).toBeVisible();
       const headings = page.getByRole("main").getByRole("heading", { level: 2 });

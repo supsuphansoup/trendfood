@@ -65,7 +65,7 @@ export default async function FoodPage({ params }: PageProps<"/food/[slug]">) {
 
   const discovery = food.kind === "discovery";
   const structured = recipeJson(food, food.imageAvailable ? (food.heroImage ?? food.image).src : undefined);
-  const chips = [...new Set([food.change, food.cookLabel, ...(!discovery ? [`난이도 ${food.difficulty}`, food.servings] : [])])];
+  const chips = [...new Set([food.change, food.cookLabel, ...(!discovery ? [...(food.kind === "product" ? [] : [`난이도 ${food.difficulty}`]), food.servings] : [])])];
 
   return (
     <>
