@@ -1403,6 +1403,11 @@
       "category": "국수",
       "address": "서울 영등포구 국제금융로6길 33",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.52078947719326,
+        "longitude": 126.92691027043377,
+        "source": {"title": "서울시 관광 안내 진주집 지도", "url": "https://korean.visitseoul.net/restaurants/%EC%A7%84%EC%A3%BC%EC%A7%91/KOP005413"}
+      },
       "menus": [
         { "name": "콩국수", "highlight": "대표" },
         { "name": "비빔국수", "highlight": "인기" },
@@ -1612,6 +1617,11 @@
       "category": "베이커리",
       "address": "경상북도 경주시 태종로 783",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.84086198015742,
+        "longitude": 129.21149831478914,
+        "source": {"title": "황남빵 공식 매장 안내 지도", "url": "https://hwangnam.com/shopinfo/store.html"}
+      },
       "menus": [
         { "name": "황남빵", "highlight": "대표" }
       ],
