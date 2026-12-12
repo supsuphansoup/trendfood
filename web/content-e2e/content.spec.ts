@@ -28,6 +28,17 @@ test("정적 페이지와 음식 상세의 미리 불러오기 파일이 응답�
   }
 });
 
+test("애드센스 승인 전에는 첫 화면과 레시피 상세에 빈 광고 자리를 보이지 않는다", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.locator("#list")).toBeVisible();
+  await expect(page.getByText(/광고 자리/)).toHaveCount(0);
+  await expect(page.getByLabel("광고", { exact: true })).toHaveCount(0);
+  await page.goto("/food/salt-bread");
+  await expect(page.getByRole("heading", { level: 1, name: "소금빵" })).toBeVisible();
+  await expect(page.getByText(/광고 자리/)).toHaveCount(0);
+  await expect(page.getByLabel("광고", { exact: true })).toHaveCount(0);
+});
+
 test("첫 화면에서 추천 음식 사진과 출처 영상을 전환한다", async ({ page }, info) => {
   const foods = trendFoods.slice(0, 3);
   await page.emulateMedia({ reducedMotion: "reduce" });

@@ -54,6 +54,8 @@ jobs:
           TF_CONTENT_REVISION: ${{ inputs.revision || github.sha }}
           NEXT_PUBLIC_GA_MEASUREMENT_ID: ${{ vars.NEXT_PUBLIC_GA_MEASUREMENT_ID }}
           NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION: ${{ vars.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION }}
+          # 애드센스 승인 후 저장소 변수 NEXT_PUBLIC_ADS_ENABLED=1 로 광고 자리를 켠다
+          NEXT_PUBLIC_ADS_ENABLED: ${{ vars.NEXT_PUBLIC_ADS_ENABLED }}
       - name: Cloudflare 키 확인
         id: cloudflare
         env:

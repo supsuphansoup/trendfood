@@ -30,6 +30,8 @@ export default defineConfig({
       NEXT_PUBLIC_SUPABASE_URL: FAKE_SUPABASE,
       NEXT_PUBLIC_SUPABASE_ANON_KEY: "test-anon-key",
       NEXT_PUBLIC_GA_MEASUREMENT_ID: "G-TEST123",
+      // 광고 자리 배치(위치·개수) 검사용. 운영 빌드는 애드센스 승인 전이라 꺼 둔다.
+      NEXT_PUBLIC_ADS_ENABLED: "1",
     },
   },
 });
