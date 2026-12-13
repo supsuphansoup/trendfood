@@ -15,25 +15,30 @@ export function Analytics() {
     const enabled = granted && !pathname.startsWith("/admin");
     flags[`ga-disable-${ANALYTICS_ID}`] = !enabled;
     if (!enabled) return;
+    const page_location = `${location.origin}${safePage(pathname)}`;
     const firstPage = !document.getElementById("tf-ga");
     if (firstPage) {
       window.dataLayer = window.dataLayer ?? [];
       // Google 공식 스니펫의 Arguments 큐 형식을 따른다.
       window.gtag = function () { window.dataLayer!.push(arguments); }; // eslint-disable-line prefer-rest-params
-      window.gtag("js", new Date());
-      // 첫 화면의 page_view는 config가 보낸다. send_page_view: false로 꺼도 태그가 보내서 직접 보내면 두 번 집계된다(2026-12-13 확인).
-      window.gtag("config", ANALYTICS_ID, {
-        allow_google_signals: false, allow_ad_personalization_signals: false,
-        page_location: `${location.origin}${safePage(pathname)}`, page_referrer: "", ignore_referrer: true,
-      });
-      const script = document.createElement("script");
-      script.id = "tf-ga";
-      script.async = true;
-      script.src = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`;
-      document.head.append(script);
     }
-    window.gtag?.("set", { page_location: `${location.origin}${safePage(pathname)}`, page_referrer: "" });
-    if (!firstPage) track("page_view", { page_location: `${location.origin}${safePage(pathname)}` });
+    // 반드시 "js"·"config"보다 먼저 보낸다. 늦으면 자동 page_view가 검색어가 든 실제 주소와 이전 페이지 주소를 보낸다.
+    window.gtag?.("set", { page_location, page_referrer: "" });
+    if (!firstPage) {
+      track("page_view", { page_location });
+      return;
+    }
+    // 첫 화면의 page_view는 태그가 보낸다. send_page_view: false로 꺼도 보내므로 직접 보내면 두 번 집계된다(2026-12-13 확인).
+    window.gtag?.("js", new Date());
+    window.gtag?.("config", ANALYTICS_ID, {
+      allow_google_signals: false, allow_ad_personalization_signals: false,
+      page_location, page_referrer: "", ignore_referrer: true,
+    });
+    const script = document.createElement("script");
+    script.id = "tf-ga";
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${ANALYTICS_ID}`;
+    document.head.append(script);
   }, [granted, pathname]);
 
   useEffect(() => {

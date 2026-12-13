@@ -84,6 +84,10 @@ test("방문 통계는 허용 전 호출하지 않고 검색어·필터를 보�
   await page.getByRole("button", { name: "검색", exact: true }).click();
   const events = () => page.evaluate(() => (window.dataLayer ?? []) as unknown[][]);
   await expect.poll(async () => (await events()).some((row) => row[1] === "search")).toBe(true);
+  // 태그는 "js"보다 먼저 받은 주소만 첫 조회에 쓴다. 순서가 바뀌면 ?q= 가 든 실제 주소가 전송된다.
+  const [first, second] = await events();
+  expect([first[0], second[0]]).toEqual(["set", "js"]);
+  expect(first[1]).toEqual({ page_location: new URL("/", page.url()).href, page_referrer: "" });
   const payload = JSON.stringify(await events());
   expect(payload).not.toContain("비밀검색어");
   expect(payload).not.toContain("?q=");
