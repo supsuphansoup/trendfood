@@ -12,7 +12,7 @@
 지금 유행하는 음식을 가장 빨리 알려주고(주목적), 필요한 재료를 쿠팡에서 "다음 재료 연속 담기"로 담게 돕는 한국 모바일 우선 웹 서비스. 수익은 **쿠팡 파트너스 커미션 + 구글 애드센스**.
 
 ## 현재 상태
-- **서비스 이름 `vviralfood`, 도메인 https://vviralfood.com (Cloudflare Pages 연결 완료, `web/src/data/seo.ts` 의 `SITE_URL`). `trendfood.pages.dev` 도 응답.** 콘텐츠는 공개 JSON(`web/src/data/content/foods.json`, 2026-12-09 기준 81개: 레시피 68·완제품 3·음식 소개 10, 모두 자동 대조·개별 미검수 표시). 구글·네이버 소유 확인 파일은 배포됨(콘솔에서 확인·사이트맵 제출은 미기록). GA4 측정 ID 없음(코드 준비됨). `/admin` 은 `TF_CONTENT_ADMIN=1` 로 공개 JSON 음식을 편집(`0005_content_edits.sql` 운영 적용 완료 2026-11-26).
+- **서비스 이름 `vviralfood`, 도메인 https://vviralfood.com (Cloudflare Pages 연결 완료, `web/src/data/seo.ts` 의 `SITE_URL`). `trendfood.pages.dev` 도 응답.** 콘텐츠는 공개 JSON(`web/src/data/content/foods.json`, 2026-12-09 기준 81개: 레시피 68·완제품 3·음식 소개 10, 모두 자동 대조·개별 미검수 표시). 구글·네이버 소유 확인 파일은 배포됨(콘솔에서 확인·사이트맵 제출은 미기록). GA4 연결됨(2026-12-13, 측정 ID `G-VX94585EXF`, 저장소 변수 `NEXT_PUBLIC_GA_MEASUREMENT_ID`, 운영 계정 trendfood2026, 통계를 허용한 방문자만 집계). `/admin` 은 `TF_CONTENT_ADMIN=1` 로 공개 JSON 음식을 편집(`0005_content_edits.sql` 운영 적용 완료 2026-11-26).
 - **2026-12-09 매일 자동 수집 중지(팀장 결정):** OpenAI 크레딧 소진으로 12-04~12-08 `pipeline` 예약 실행이 실패했다. `pipeline.yml`의 `schedule`을 지우고 수동 실행만 남겼다. 음식은 로컬 cmd(`npm run pipeline`(AI 키 필요) 또는 JSON → `content:import`)나 `/admin`에서 추가한다. Supabase 정지 방지는 `keepalive.yml`(3일마다 공개 뷰 조회)이 맡는다. 12-03~12-04에는 **음식점 탭**(17개 지역·123곳 이상, 지도, 인기 메뉴, 포털 조회수 순위)이 추가됐다(`docs/worklog/2026-12-0*`).
 - **2026-11-12 팀장 요청으로 자동 반영 추가:** 기존 10개 포함 출처 확인 콘텐츠 30개·2020~2026년 탐색·사진 10개를 JSON에 보존. GitHub의 실제 연결과 하루 3회 수집을 확인했고, 기존의 "수집 키 없음" 기록은 과거 상태다. `PIPELINE_AUTO_PUBLISH=true`일 때 최근 7일 서로 다른 제작자 2명 이상·검색 관심 상승·설명란 조리법 근거 검증을 통과한 새 음식만 실행당 최대 3개 자동 추가한다. 나머지는 대기. 공개 JSON 모드(`TF_CONTENT_ONLY=1`)에서 검사 후 저장·Cloudflare 배포를 연속 실행한다. 기존 관리자·Supabase 기능은 유지되지만 JSON 글 편집은 `content:import` 경로다. 세부 조건·중지 방법은 `docs/automation.md`.
 - **기획 v2.1 완료, 디자인 확정(포토 피드형), `docs/design.md`·테마 토큰, MVP 화면 + 관리자 화면 + 자동 수집 파이프라인 코드 완료.** **계정 연결 완료(2026-11-05, 팀장 개인 계정):** Supabase 프로젝트 `trendfood`(ref `axhhdqrajhsambxulbhi`, 서울, 예시 음식 10개, 가입 막음, 운영자 `trendfood2026@gmail.com`, Edge Function `request-publish` + `GITHUB_TOKEN`(만료 없음)·`GITHUB_REPO`), Cloudflare Pages `trendfood`(https://trendfood.pages.dev), GitHub Secrets(Supabase·Cloudflare). **수집 키(YouTube·네이버·AI)는 아직 없음** → 매일 06:00 수집이 예시 후보를 `candidates` 에 넣는다. 교수님·팀 확인 대기 항목은 `ONBOARDING.md` 0장.
@@ -99,7 +99,7 @@
 - 설치된 스킬 활용: `frontend-design`, `vercel:shadcn`, `vercel:nextjs`.
 
 ## 다음 할 일 (순서, 2026-12-09 기준)
-1. **팀장 계정 작업:** Search Console 사이트맵 제출은 완료(팀장 확인 2026-12-10, 기존 확인 파일 계정; 팀장 개인 계정용 `google43464aaa8eab071b.html` 도 배포됨·미확인). 남음: 네이버 서치어드바이저 확인(Chrome 확장 접근 차단), GA4 측정 ID(만들 구글 계정 결정 필요), 쿠팡 파트너스 가입(본인 정보·계좌라 팀장 직접).
+1. **팀장 계정 작업:** Search Console 사이트맵 제출은 완료(팀장 확인 2026-12-10, 기존 확인 파일 계정; 팀장 개인 계정용 `google43464aaa8eab071b.html` 도 배포됨·미확인). 남음: 네이버 서치어드바이저 확인(Chrome 확장 접근 차단), 쿠팡 파트너스 가입(본인 정보·계좌라 팀장 직접).
 2. **애드센스 전 실데이터:** 81개 글은 자동 대조·미검수 상태 → 사람이 검수한 글 20~30개 확보(레시피 68개 분량의 원문 대조는 2026-12-12 완료, 6곳 수정 — `docs/worklog/2026-12-12-claude-레시피-분량-원문대조.md`. 남은 것은 직접 조리 확인), 대표 음식부터 AI 생성 사진을 자체 촬영 사진으로 교체. 그 뒤 애드센스 신청 → `ads.txt` → 저장소 변수 `NEXT_PUBLIC_ADS_ENABLED=1`(승인 전 "광고 자리" 박스는 2026-12-12부터 숨김).
 3. **음식 추가 방식(2026-12-09~):** 로컬 cmd(`content:import`, `npm run pipeline` 은 AI 키 필요 — OpenAI 크레딧 소진)·`/admin`. AI 키를 다시 쓸지(OpenAI 충전 또는 Gemini 무료)는 팀장 결정.
 4. **개발 잔여:** 음식점 지점별 사진·검색량 연동. 관리자 알림 위치(위쪽 고정)·올린 사진 삭제는 2026-12-10 완료. 음식점 좌표는 2026-12-13 123/123곳 완료(`docs/restaurants.md` 지점 지도). iPhone(WebKit) 점검은 2026-12-10 완료(주요 동작·홈 슬라이드 순환 14회 정상).
