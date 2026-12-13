@@ -280,10 +280,18 @@ test("상세에서 인기 메뉴·메뉴·지도 바로가기와 지점 좌표�
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 
   await page.goto("/restaurants/bongpiyang-bangi");
-  await expect(map.locator("iframe")).toHaveCount(0);
+  await expect(map.getByTitle("봉피양 방이본관 위치 지도")).toHaveAttribute("src", /&marker=37\.51001%2C127\.126209$/);
   await expect(map.getByRole("link", { name: /카카오맵에서 보기/ })).toHaveAttribute(
     "href", `https://map.kakao.com/link/search/${encodeURIComponent("서울 송파구 양재대로71길 1-4")}`,
   );
+
+  // 좌표가 없는 지점이 새로 생기면 빈 지도 없이 주소와 카카오맵 링크만 보여야 한다
+  const unmapped = catalog.restaurants.find(({ location }) => !location);
+  if (unmapped) {
+    await page.goto(`/restaurants/${unmapped.slug}`);
+    await expect(map.getByRole("link", { name: /카카오맵에서 보기/ })).toBeVisible();
+    await expect(map.locator("iframe")).toHaveCount(0);
+  }
 });
 
 test("등록된 음식점 각각의 정적 상세에 지점과 주소가 있다", async ({ request }) => {

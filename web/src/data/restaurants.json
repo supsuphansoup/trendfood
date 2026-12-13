@@ -53,6 +53,11 @@
       "category": "평양냉면·돼지갈비",
       "address": "서울 송파구 양재대로71길 1-4",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.51001,
+        "longitude": 127.126209,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "photo": {
         "alt": "봉피양의 순면",
         "width": 960,
@@ -78,6 +83,11 @@
       "category": "감자탕",
       "address": "서울 성동구 연무장길 45",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 37.542929,
+        "longitude": 127.054422,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         { "name": "감자탕", "highlight": "대표" }
       ],
@@ -251,6 +261,11 @@
       "category": "밀면",
       "address": "부산 부산진구 서면문화로 48-1",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.161471,
+        "longitude": 129.05552,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "photo": {
         "alt": "춘하추동밀면의 간판과 입구",
         "width": 960,
@@ -593,6 +608,11 @@
       "category": "소국밥",
       "address": "대전광역시 유성구 온천동로65번길 50",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 36.357466,
+        "longitude": 127.350215,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         { "name": "소국밥", "highlight": "대표" },
         { "name": "내장탕" },
@@ -675,6 +695,11 @@
       "category": "닭강정",
       "address": "강원특별자치도 속초시 중앙로147번길 16",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 38.2045,
+        "longitude": 128.590205,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         { "name": "닭강정", "highlight": "대표" }
       ],
@@ -752,6 +777,11 @@
       "category": "추어탕",
       "address": "전북특별자치도 남원시 요천로 1397",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 35.400445,
+        "longitude": 127.37515,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         { "name": "추어탕", "highlight": "대표" },
         { "name": "미꾸라지 깻잎말이 튀김" },
@@ -896,6 +926,11 @@
       "category": "찜닭",
       "address": "경상북도 안동시 번영길 19",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 36.56556,
+        "longitude": 128.728152,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         { "name": "찜닭", "highlight": "대표" },
         { "name": "쪼림닭" },
@@ -911,8 +946,13 @@
       "region": "gyeongbuk",
       "district": "포항시 북구",
       "category": "물회·횟집",
-      "address": "경상북도 포항시 북구 해안로 2",
+      "address": "경상북도 포항시 북구 해안로 227-1",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 36.063876,
+        "longitude": 129.387773,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         { "name": "물회", "highlight": "대표" },
         { "name": "전복죽" }
@@ -1659,6 +1699,11 @@
       "category": "회국수",
       "address": "제주특별자치도 제주시 구좌읍 동복로 33",
       "checkedAt": "2026-12-03",
+      "location": {
+        "latitude": 33.553664,
+        "longitude": 126.709888,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         { "name": "회국수", "highlight": "대표" },
         { "name": "성게국수" }
@@ -2053,6 +2098,11 @@
       "category": "비빔밥·냉면",
       "address": "대구광역시 중구 동성로 36-6 2층",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.870079,
+        "longitude": 128.596488,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         {
           "name": "물냉면",
@@ -2108,6 +2158,11 @@
       "category": "복어불고기",
       "address": "대구광역시 수성구 들안로 87",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.837771,
+        "longitude": 128.616378,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         {
           "name": "밀복불고기",
@@ -2403,6 +2458,11 @@
       "category": "한정식",
       "address": "울산광역시 남구 삼산로77번길 25",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.536702,
+        "longitude": 129.315157,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         {
           "name": "한정식",
@@ -3080,6 +3140,11 @@
       "category": "돼지국밥",
       "address": "경상남도 김해시 인제로 91",
       "checkedAt": "2026-12-04",
+      "location": {
+        "latitude": 35.236836,
+        "longitude": 128.904171,
+        "source": {"title": "국토지리정보원 국토정보맵 주소 검색", "url": "https://map.ngii.go.kr/ms/map/NlipMap.do"}
+      },
       "menus": [
         {
           "name": "돼지국밥",
