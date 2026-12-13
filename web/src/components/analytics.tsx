@@ -15,13 +15,15 @@ export function Analytics() {
     const enabled = granted && !pathname.startsWith("/admin");
     flags[`ga-disable-${ANALYTICS_ID}`] = !enabled;
     if (!enabled) return;
-    if (!document.getElementById("tf-ga")) {
+    const firstPage = !document.getElementById("tf-ga");
+    if (firstPage) {
       window.dataLayer = window.dataLayer ?? [];
       // Google 공식 스니펫의 Arguments 큐 형식을 따른다.
       window.gtag = function () { window.dataLayer!.push(arguments); }; // eslint-disable-line prefer-rest-params
       window.gtag("js", new Date());
+      // 첫 화면의 page_view는 config가 보낸다. send_page_view: false로 꺼도 태그가 보내서 직접 보내면 두 번 집계된다(2026-12-13 확인).
       window.gtag("config", ANALYTICS_ID, {
-        send_page_view: false, allow_google_signals: false, allow_ad_personalization_signals: false,
+        allow_google_signals: false, allow_ad_personalization_signals: false,
         page_location: `${location.origin}${safePage(pathname)}`, page_referrer: "", ignore_referrer: true,
       });
       const script = document.createElement("script");
@@ -31,7 +33,7 @@ export function Analytics() {
       document.head.append(script);
     }
     window.gtag?.("set", { page_location: `${location.origin}${safePage(pathname)}`, page_referrer: "" });
-    track("page_view", { page_location: `${location.origin}${safePage(pathname)}` });
+    if (!firstPage) track("page_view", { page_location: `${location.origin}${safePage(pathname)}` });
   }, [granted, pathname]);
 
   useEffect(() => {

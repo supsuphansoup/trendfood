@@ -134,6 +134,9 @@ test("동의한 음식 선택·찜·구매 클릭은 각각 한 번 집계하고
   await (await popup).close();
   const events = await page.evaluate(() => (window.dataLayer ?? []) as unknown[][]);
   for (const name of ["select_content", "food_like", "purchase_click"]) expect(events.filter((row) => row[0] === "event" && row[1] === name), name).toHaveLength(1);
+  // 첫 화면 조회는 config 기본 전송에 맡기고(중복 집계 방지) 화면 이동만 직접 한 번 보낸다.
+  expect(events.filter((row) => row[0] === "config")).toHaveLength(1);
+  expect(events.filter((row) => row[0] === "event" && row[1] === "page_view").map((row) => new URL((row[2] as { page_location: string }).page_location).pathname)).toEqual(["/food/butter-garaetteok"]);
   await page.goto("/admin");
   await expect(page.locator("#tf-ga")).toHaveCount(0);
   expect(await page.evaluate(() => window.dataLayer)).toBeUndefined();
