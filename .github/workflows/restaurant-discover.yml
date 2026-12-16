@@ -1,0 +1,43 @@
+# 수동 실행 전용: 새 음식점 후보를 TourAPI 에서 받아 보고서(아티팩트)만 만든다. 데이터 파일은 바꾸지 않는다.
+# list 로 전국 목록을 받고, 고른 곳의 콘텐츠 번호를 detail 에 넣어 메뉴를 받는다.
+name: restaurant-discover
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 목록(list) 또는 메뉴(detail)
+        type: choice
+        options: [list, detail]
+        default: list
+      ids:
+        description: detail 에서 조회할 콘텐츠 번호(쉼표 구분)
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: TourAPI 조회
+        env:
+          TOUR_API_KEY: ${{ secrets.TOUR_API_KEY }}
+          MODE: ${{ inputs.mode }}
+          CONTENT_IDS: ${{ inputs.ids }}
+        run: node scripts/restaurant-discover.ts "$MODE" restaurant-discover-report.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: restaurant-discover-report
+          path: web/restaurant-discover-report.json
+          retention-days: 7
