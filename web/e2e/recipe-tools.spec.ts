@@ -100,6 +100,13 @@ test("방문 통계는 허용 전 호출하지 않고 검색어·필터를 보�
   expect((await events()).length).toBe(count);
 });
 
+test("애드센스 소유 확인 태그가 공개 페이지마다 하나씩 있다", async ({ request }) => {
+  for (const path of ["/", "/food/butter-garaetteok", "/restaurants", "/about", "/privacy"]) {
+    const html = await (await request.get(path)).text();
+    expect(html.match(/<meta name="google-adsense-account" content="ca-pub-3061711408642420"\/?>/g), path).toHaveLength(1);
+  }
+});
+
 test("정적 SEO: 사이트맵·크롤링 규칙·canonical·Recipe가 실제 음식과 일치한다", async ({ page, request }) => {
   await page.addInitScript(() => {
     Object.defineProperty(navigator, "share", {
