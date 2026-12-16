@@ -131,12 +131,12 @@ test("지역부터 고르고 부산은 확인된 조회수 내림차순으로 �
   await expect(views.getByText(/소개 페이지 누적 조회/)).toBeVisible();
   await page.screenshot({ path: `test-results/restaurants-busan-popularity-${info.project.name}.png` });
 
-  await page.getByRole("button", { name: "전체 목록 17곳", exact: true }).click();
+  await page.getByRole("button", { name: `전체 목록 ${catalog.restaurants.filter(({ region }) => region === "busan").length}곳`, exact: true }).click();
   await expect(page.getByRole("link", { name: /춘하추동밀면/ })).toContainText("물밀면");
   await expect(page.getByText("조회수 미확인", { exact: true })).toBeVisible();
   await expect(page).toHaveURL(/mode=all$/);
   await page.reload();
-  await expect(page.getByRole("button", { name: "전체 목록 17곳", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("button", { name: `전체 목록 ${catalog.restaurants.filter(({ region }) => region === "busan").length}곳`, exact: true })).toHaveAttribute("aria-pressed", "true");
   await page.getByRole("button", { name: "조회수순", exact: true }).click();
   await expect(views.getByRole("listitem")).toHaveCount(expected.length);
   await search.fill(expected[1].name);
@@ -222,23 +222,23 @@ test("두 탭과 상세 사이에서 검색·지역·스크롤을 복원한다",
     await page.setViewportSize(viewport);
   }
   const restaurantSearch = page.getByRole("searchbox", { name: "음식점 이름이나 메뉴로 검색" });
-  await restaurantSearch.fill("부산 생갈비");
+  await restaurantSearch.fill("해운대암소갈비");
   const galbi = page.getByRole("link", { name: /해운대암소갈비집/ });
   await expect(galbi).toBeVisible();
   await expect(page.getByRole("status")).toHaveText("1곳");
   await galbi.click();
   await expect(page).toHaveURL(/\/restaurants\/haeundae-amsogalbijip\/?$/);
   await page.goBack();
-  await expect(restaurantSearch).toHaveValue("부산 생갈비");
+  await expect(restaurantSearch).toHaveValue("해운대암소갈비");
   await galbi.click();
   await page.getByRole("link", { name: "음식점 목록", exact: true }).click();
-  await expect(restaurantSearch).toHaveValue("부산 생갈비");
+  await expect(restaurantSearch).toHaveValue("해운대암소갈비");
   await expect(page.getByRole("heading", { name: "부산 음식점", exact: true })).toBeVisible();
   await foodTab.click();
   await expect(foodSearch).toHaveValue("새우");
   await expect.poll(() => page.evaluate((y) => Math.abs(scrollY - y), foodY)).toBeLessThanOrEqual(2);
   await restaurantsTab.click();
-  await expect(restaurantSearch).toHaveValue("부산 생갈비");
+  await expect(restaurantSearch).toHaveValue("해운대암소갈비");
   await restaurantSearch.fill("없는 메뉴 이름");
   await expect(page.getByRole("status")).toHaveText("0곳");
   await page.getByRole("button", { name: "검색 지우기" }).click();
