@@ -52,7 +52,7 @@ test("음식점 탭에서 지역을 고르고 대표 메뉴·가격·지도·출
   const thumbnail = page.getByRole("link", { name: /신창국밥 본점/ }).locator("img");
   await thumbnail.scrollIntoViewIfNeeded();
   await expect.poll(() => thumbnail.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBe(960);
-  await expect(page.getByRole("link", { name: /해운대암소갈비집/ }).locator("img")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: /합천일류돼지국밥/ }).locator("img")).toHaveCount(0);
   await expect(page.getByRole("heading", { name: "명동교자 본점" })).toHaveCount(0);
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({ path: `test-results/restaurants-list-${info.project.name}.png`, fullPage: true });

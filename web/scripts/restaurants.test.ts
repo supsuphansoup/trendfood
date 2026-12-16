@@ -54,6 +54,7 @@ test("포털 조회수는 지역마다 내림차순이며 같은 수는 공동 �
   const counts = [undefined, 0, undefined, 100, 1000, 100];
   const restaurants = busan.slice(0, counts.length).map((restaurant, index) => ({
     ...restaurant,
+    photo: undefined,
     portalViews: counts[index] === undefined ? undefined : { ...sample, count: counts[index] },
   }));
   const fixture = parseRestaurants({ restaurants, rankings: [] }, today);
