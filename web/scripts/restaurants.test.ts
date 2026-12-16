@@ -81,16 +81,15 @@ test("포털 조회수는 지역마다 내림차순이며 같은 수는 공동 �
   }
 });
 
-test("17개 지역에 123곳 이상을 제공하고 같은 공식 주소명을 쓰는 광주와 전남을 구분한다", () => {
+test("17개 지역에 17곳 이상씩 모두 313곳 이상을 제공하고 같은 공식 주소명을 쓰는 광주와 전남을 구분한다", () => {
   const catalog = parseRestaurants(snapshot, today);
   assert.equal(restaurantRegions.length, 17);
   for (const { id } of restaurantRegions) {
     const { restaurants } = restaurantListings(catalog, id);
-    const minimum = id === "gwangju" ? 4 : id === "sejong" ? 5 : 6;
-    assert.ok(restaurants.length >= minimum, id);
+    assert.ok(restaurants.length >= 17, id);
     assert.ok(restaurants.every(({ region }) => region === id), id);
   }
-  assert.ok(catalog.restaurants.length >= 123);
+  assert.ok(catalog.restaurants.length >= 313);
 
   const restaurant = catalog.restaurants.find(({ slug }) => slug === "kkotdol-gejang")!;
   for (const address of ["전라남도 여수시 봉산2로 36", "전남광주통합특별시 순천시 봉산2로 36"]) {
