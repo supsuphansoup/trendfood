@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import coupangLinks from "../src/data/coupang-links.json" with { type: "json" };
 import { test } from "node:test";
 import { readFileSync } from "node:fs";
 import { runInNewContext } from "node:vm";
@@ -108,8 +109,16 @@ runInNewContext(compiled.outputText, {
     if (specifier === "@/data/generated-images") return { generatedImages };
     if (specifier === "@/lib/generated-photos") return { generatedPhotos: Object.fromEntries(Object.keys(generatedImages).map((key) => [key, { src: `/generated/${key}.webp`, width: 1200, height: 800 }])) };
     if (specifier === "@/data/catalog-schema") return {};
+    if (specifier === "@/data/coupang-links.json") return { default: coupangLinks };
     throw new Error(`예상하지 못한 import: ${specifier}`);
   },
+});
+
+test("쿠팡 주소: 목록에 있는 재료는 용량을 떼고 파트너스 링크, 나머지는 일반 검색", () => {
+  const { coupangUrl } = foodExports;
+  assert.equal(coupangUrl("두부"), coupangLinks["두부"]);
+  assert.equal(coupangUrl("버터 200g"), coupangLinks["버터"]);
+  for (const name of ["무염 버터", "constructor"]) assert.equal(coupangUrl(name), `https://www.coupang.com/np/search?q=${encodeURIComponent(name)}`);
 });
 
 test("toFood: 올린 사진은 로컬 경로·크기·출처, 번들 사진과 없는 UUID는 기존 동작", () => {
