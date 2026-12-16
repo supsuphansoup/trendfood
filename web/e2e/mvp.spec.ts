@@ -523,7 +523,7 @@ test("사용법 안내: 첫 화면 버튼으로 열고 단계마다 화면 안�
   const guide = page.getByRole("dialog", { name: "사용법" });
   await expect(guide).toHaveCount(0); // 첫 화면을 가로막지 않고, 누를 때만 열린다.
   await open.click();
-  const titles = ["끌리는 음식을 골라요", "왜 유행했는지 보고 따라 만들어요", "집에 있는 재료는 빼요", "찜해 두거나, 먹으러 가요"];
+  const titles = ["뜨는 음식을 구경해요", "왜 떴는지 알아봐요", "먹으러 가거나, 만들어 봐요"];
   const next = guide.getByRole("button", { name: "다음", exact: true });
   await expect(next).toBeFocused();
   for (const [i, title] of titles.entries()) {

@@ -1,7 +1,6 @@
-import { ArrowRight, ArrowUpRight, Check, Heart, Search, X } from "lucide-react";
+import { ArrowRight, Search, X } from "lucide-react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import { FoodImage } from "@/components/food-image";
-import { ingredientName } from "@/data/recipe-tools";
 import { restaurantRegions } from "@/data/restaurants";
 import type { Food } from "@/lib/foods";
 import { cn } from "@/lib/utils";
@@ -28,52 +27,22 @@ function PickPicture({ foods }: { foods: Food[] }) {
   );
 }
 
-function CookPicture({ food }: { food: Food }) {
+function WhyPicture({ food }: { food: Food }) {
   return (
     <div className="grid w-full grid-cols-[2fr_3fr] gap-3 rounded-lg bg-card p-3">
       <Photo food={food} className="min-h-40" />
-      <div className="min-w-0">
+      <div className="min-w-0 self-center">
         <b className="block truncate text-base">{food.name}</b>
-        <p className="mt-1 line-clamp-2 text-[13px] leading-snug text-muted-foreground">{food.history?.note ?? food.why}</p>
-        <b className="mt-3 block border-t pt-2 text-sm">만드는 법</b>
-        <ol className="mt-1.5 grid list-none grid-cols-1 gap-1.5 p-0">
-          {food.steps.slice(0, 2).map((step, i) => (
-            <li key={step.text} className="flex items-center gap-2 text-[13px]">
-              <span className="grid size-5 shrink-0 place-items-center rounded-full bg-primary text-xs font-bold text-primary-foreground">{i + 1}</span>
-              <span className="truncate">{step.text}</span>
-            </li>
-          ))}
-        </ol>
+        {food.history && <span className="mt-2 inline-block rounded-full bg-key-bg px-2.5 py-1 text-[13px] font-bold text-key">{food.history.years.at(-1)}년 화제</span>}
+        <p className="mt-2 line-clamp-4 text-sm leading-snug text-body">{food.history?.note ?? food.why}</p>
       </div>
     </div>
   );
 }
 
-function ShopPicture({ food }: { food: Food }) {
-  const home = food.ingredients.find((item) => item.pantry) ?? food.ingredients[0];
-  const buy = food.ingredients.filter((item) => item !== home).slice(0, 2);
-  return (
-    <div className="grid w-full gap-1.5 rounded-lg bg-card p-3 text-sm">
-      {[home, ...buy].map((item) => (
-        <span key={item.name} className={cn("flex h-10 items-center gap-2.5 rounded-lg px-3", item === home ? "border border-dashed border-line-strong text-muted-foreground" : "bg-muted")}>
-          <span className={cn("grid size-5 shrink-0 place-items-center rounded-sm", item === home ? "border border-input" : "bg-primary text-primary-foreground")}>{item !== home && <Check className="size-4" />}</span>
-          <span className="truncate">{ingredientName(item.name)}</span>
-          {item === home && <span className="ml-auto shrink-0 text-[13px] font-bold">집에 있어요</span>}
-        </span>
-      ))}
-      <span className="mt-1 flex h-10 items-center justify-center gap-1.5 rounded-lg bg-accent px-3 font-bold text-accent-foreground"><ArrowUpRight className="size-4 shrink-0" /><span className="truncate">쿠팡에서 {ingredientName(buy[0].name)} 보기</span></span>
-    </div>
-  );
-}
-
-function SavePicture({ food }: { food: Food }) {
+function EatPicture({ food }: { food: Food }) {
   return (
     <div className="grid w-full grid-cols-2 gap-3">
-      <div className="relative rounded-lg bg-card p-1.5">
-        <Photo food={food} className="h-32" />
-        <span className="absolute top-3 right-3 grid size-9 place-items-center rounded-full bg-card"><Heart className="size-5 fill-accent text-accent" /></span>
-        <b className="mt-1.5 block truncate px-1 text-sm">찜한 음식</b>
-      </div>
       <div className="rounded-lg bg-card p-1.5">
         <span className="grid h-32 grid-cols-2 gap-1">
           {restaurantRegions.slice(0, 6).map(({ id, name }, i) => (
@@ -81,6 +50,10 @@ function SavePicture({ food }: { food: Food }) {
           ))}
         </span>
         <b className="mt-1.5 block px-1 text-sm">음식점</b>
+      </div>
+      <div className="rounded-lg bg-card p-1.5">
+        <Photo food={food} className="h-32" />
+        <b className="mt-1.5 block truncate px-1 text-sm">만드는 법</b>
       </div>
     </div>
   );
@@ -103,14 +76,12 @@ export function HomeGuide({ foods, onClose, onStart }: { foods: Food[]; onClose:
   const finish = (after: () => void) => { dialog.current?.close(); after(); };
 
   const pictured = foods.filter((food) => food.imageAvailable);
-  const recipe = pictured.find((food) => (food.kind ?? "recipe") === "recipe" && food.ingredients.length >= 3 && food.steps.length >= 2);
+  const trend = pictured.find((food) => food.history) ?? pictured[0];
+  const recipe = pictured.find((food) => (food.kind ?? "recipe") === "recipe" && food !== trend) ?? trend;
   const steps: { title: string; text: string; picture: ReactNode }[] = [
-    { title: "끌리는 음식을 골라요", text: "사진을 누르면 자세히 볼 수 있어요. 찾는 음식이 있으면 위쪽 검색을 써 보세요.", picture: <PickPicture foods={pictured.slice(0, 2)} /> },
-    ...(recipe ? [
-      { title: "왜 유행했는지 보고 따라 만들어요", text: "레시피가 있는 음식은 재료와 만드는 법을 순서대로 알려 드려요.", picture: <CookPicture food={recipe} /> },
-      { title: "집에 있는 재료는 빼요", text: "체크를 풀면 ‘집에 있어요’로 기억해요. 남은 재료는 쿠팡에서 하나씩 볼 수 있어요.", picture: <ShopPicture food={recipe} /> },
-    ] : []),
-    ...(pictured.length ? [{ title: "찜해 두거나, 먹으러 가요", text: "하트를 누르면 ‘찜한 음식’에 모여요. 위쪽 ‘음식점’에서는 지역별 음식점을 볼 수 있어요.", picture: <SavePicture food={pictured[0]} /> }] : []),
+    { title: "뜨는 음식을 구경해요", text: "사진을 누르면 자세히 볼 수 있어요. 찾는 음식이 있으면 위쪽 검색을 써 보세요.", picture: <PickPicture foods={pictured.slice(0, 2)} /> },
+    { title: "왜 떴는지 알아봐요", text: "언제, 왜 주목받았는지 참고한 출처와 함께 알려 드려요.", picture: trend && <WhyPicture food={trend} /> },
+    { title: "먹으러 가거나, 만들어 봐요", text: "위쪽 ‘음식점’에서 지역별 음식점을 찾아보세요. 레시피가 있는 음식은 집에서 만들 수도 있어요.", picture: recipe && <EatPicture food={recipe} /> },
   ];
   const step = steps[index];
   const last = index === steps.length - 1;
