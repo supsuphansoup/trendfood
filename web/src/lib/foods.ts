@@ -18,6 +18,7 @@ import { photoCredits, type PhotoCredit } from "@/data/photo-credits";
 import { curatedPhotos } from "@/lib/curated-photos";
 import { generatedPhotos } from "@/lib/generated-photos";
 import { generatedImages, type GeneratedImage } from "@/data/generated-images";
+import coupangLinks from "@/data/coupang-links.json";
 import { formatCookLabel } from "@/data/cook-duration";
 
 export { categoryOptions, sortOptions, tagOptions } from "@/data/catalog-schema";
@@ -80,7 +81,11 @@ export const buyable = (food: Food) => food.ingredients.filter((i) => !i.pantry)
 
 export const won = (n: number) => `${n.toLocaleString("ko-KR")}원`;
 
-/** 수동·자동 등록된 제휴 링크가 없는 재료의 일반 쿠팡 검색 주소. 제휴 수익을 보장하지 않는다. */
-export const coupangUrl = (name: string) =>
-  `https://www.coupang.com/np/search?q=${encodeURIComponent(name.replace(/\s[\d.]+\s?(g|kg|ml|매|개|개입|구|장|단).*$/, ""))}`;
+/** 재료에 직접 등록한 링크가 없을 때 쓰는 쿠팡 주소. 자주 쓰는 재료는 파트너스 검색 링크, 나머지는 수수료 없는 일반 검색이다. */
+export const coupangUrl = (name: string) => {
+  const keyword = name.replace(/\s[\d.]+\s?(g|kg|ml|매|개|개입|구|장|단).*$/, "");
+  return Object.hasOwn(coupangLinks, keyword)
+    ? (coupangLinks as Record<string, string>)[keyword]
+    : `https://www.coupang.com/np/search?q=${encodeURIComponent(keyword)}`;
+};
 

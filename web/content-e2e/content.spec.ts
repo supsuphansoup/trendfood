@@ -7,6 +7,7 @@ import type { GeneratedImage } from "../src/data/generated-images";
 import { parseYouTubeId } from "../src/data/youtube";
 import { directPhotoCredits } from "../src/data/photos";
 import { formatCookDuration } from "../src/data/cook-duration";
+import coupangLinks from "../src/data/coupang-links.json" with { type: "json" };
 
 const snapshot = JSON.parse(readFileSync(new URL("../src/data/content/foods.json", import.meta.url), "utf8")) as ContentSnapshot;
 const period = ({ history }: ContentSnapshot["foods"][number]) => history?.latestPeriod ?? String(Math.max(0, ...(history?.years ?? [])));
@@ -417,7 +418,7 @@ test("일상 레시피 카테고리: 비유행 레시피만 모으고 연도·�
   await expect(cardTitles).toHaveText(recipes.map((food) => food.name));
 });
 
-test("추가 일상 레시피는 검색·실사·재료 분량과 일반 구매 검색을 제공한다", async ({ page }) => {
+test("추가 일상 레시피는 검색·실사·재료 분량과 파트너스 구매 링크를 제공한다", async ({ page }) => {
   await page.goto("/?collection=everyday&q=두부조림");
   await expect(page.locator("#list li").getByRole("heading")).toHaveText(["두부조림"]);
   await page.locator("#list").getByRole("link", { name: "음식 살펴보기", exact: true }).click();
@@ -427,7 +428,8 @@ test("추가 일상 레시피는 검색·실사·재료 분량과 일반 구매 
   await expect(cart.getByRole("checkbox")).toHaveCount(food.ingredients.length);
   await expect(cart.getByText("사용량 300g", { exact: true })).toBeVisible();
   const purchase = cart.getByRole("link", { name: "쿠팡에서 두부 보기", exact: true });
-  await expect(purchase).toHaveAttribute("href", /^https:\/\/www\.coupang\.com\/np\/search\?/);
+  await expect(purchase).toHaveAttribute("href", coupangLinks["두부"]);
+  await expect(purchase).toHaveAttribute("rel", /sponsored/);
   await expect(purchase).toHaveAttribute("target", "_blank");
   const image = page.getByRole("region", { name: "음식 소개", exact: true }).getByRole("img", { name: food.alt, exact: true });
   await expect.poll(() => image.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);

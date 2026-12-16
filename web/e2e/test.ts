@@ -12,6 +12,11 @@ async function settle(page: Page) {
 }
 
 export const test = base.extend({
+  context: async ({ context }, provide) => {
+    // 테스트가 실제 파트너스 링크를 눌러 클릭 실적을 만들지 않게 막는다. 테스트가 따로 건 route 가 우선한다.
+    await context.route(/^https?:\/\/link\.coupang\.com\//, (route) => route.fulfill({ contentType: "text/html", body: "<!doctype html><title>구매 테스트</title>" }));
+    await provide(context);
+  },
   page: async ({ page }, provide) => {
     // page.clock 으로 시간을 멈춘 테스트는 브라우저 타이머가 돌지 않으므로 공통 대기를 건너뛴다(그 테스트가 직접 기다린다).
     let clockInstalled = false;
