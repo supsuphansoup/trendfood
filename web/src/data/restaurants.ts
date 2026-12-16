@@ -19,6 +19,29 @@ export const restaurantRegions = [
 ] as const;
 
 export type RestaurantRegion = (typeof restaurantRegions)[number]["id"];
+/** 전국 지도판의 배치 순서(4열). 실제 위치를 따라 서쪽에서 동쪽, 북쪽에서 남쪽으로 놓고 제주는 맨 아래에 둔다. 메뉴는 등록된 음식점에 있는 이름만 쓴다. */
+export const restaurantMapTiles: { region: RestaurantRegion; menu: string }[] = [
+  { region: "incheon", menu: "짜장면" }, { region: "seoul", menu: "평양냉면" }, { region: "gyeonggi", menu: "부대찌개" }, { region: "gangwon", menu: "닭갈비" },
+  { region: "chungnam", menu: "순대국밥" }, { region: "sejong", menu: "파닭" }, { region: "chungbuk", menu: "어탕국수" }, { region: "gyeongbuk", menu: "찜닭" },
+  { region: "jeonbuk", menu: "전주비빔밥" }, { region: "daejeon", menu: "튀김소보로" }, { region: "daegu", menu: "막창" }, { region: "ulsan", menu: "언양불고기" },
+  { region: "gwangju", menu: "떡갈비" }, { region: "jeonnam", menu: "홍어삼합" }, { region: "gyeongnam", menu: "진주냉면" }, { region: "busan", menu: "돼지국밥" },
+  { region: "jeju", menu: "고기국수" },
+];
+
+/** 세부 업종을 손님이 고르는 음식 종류로 묶는다. 새 업종을 넣으면 여기에도 추가한다(단위 테스트가 확인). */
+export const restaurantKinds = [
+  { id: "meat", name: "고기", categories: ["돼지고기구이", "한우구이", "고기구이", "돼지갈비", "소갈비", "찜갈비", "갈비요리", "떡갈비", "언양불고기", "막창구이", "곱창구이", "닭갈비", "닭강정", "치킨", "찜닭", "닭요리", "오리요리", "흑염소요리"] },
+  { id: "soup", name: "국밥·탕", categories: ["감자탕", "돼지곰탕", "삼계탕", "곰탕", "돼지국밥", "소국밥", "추어탕", "국밥", "해장국", "대구탕", "순대국밥", "설렁탕", "부대찌개", "따로국밥", "매운탕", "병천순대", "소머리국밥", "국밥·탕", "민물매운탕", "다슬기탕", "전골", "삼계탕·냉면", "해물뚝배기", "게국지"] },
+  { id: "noodle", name: "면", categories: ["평양냉면·돼지갈비", "평양냉면", "냉면", "밀면", "칼국수·만두", "칼국수", "막국수", "제주식 국수", "보말칼국수", "국수", "회국수", "메밀냉면", "어탕국수", "진주냉면", "막국수·메밀", "라멘", "칼국수·국수"] },
+  { id: "seafood", name: "해산물", categories: ["활어회", "횟집", "물회·횟집", "물회", "게장", "낙지 요리", "낙지요리", "복요리", "복어불고기", "새우요리", "전복요리", "송어요리", "송어회", "굴요리", "재첩요리", "주꾸미요리", "곰장어구이", "장어구이", "아귀찜", "코다리요리", "홍어요리", "갈치요리"] },
+  { id: "rice", name: "한식·밥상", categories: ["한식", "한정식", "한정식·떡갈비", "비빔밥", "전주비빔밥", "멍게비빔밥", "무국·비빔밥", "비빔밥·냉면", "두부요리", "두부두루치기", "순두부", "쌈밥", "죽", "파전", "육전", "찜요리"] },
+  { id: "world", name: "중식·양식·분식", categories: ["중식", "양식", "피자", "햄버거", "돈가스", "초밥", "분식", "만두", "김밥"] },
+  { id: "cafe", name: "카페·빵", categories: ["카페", "찻집", "베이커리", "베이커리·카페", "제과점"] },
+] as const;
+export type RestaurantKind = (typeof restaurantKinds)[number]["id"];
+export const restaurantKind = (category: string): RestaurantKind | undefined =>
+  restaurantKinds.find(({ categories }) => (categories as readonly string[]).includes(category))?.id;
+
 const gwangjuDistricts = new Set(["동구", "서구", "남구", "북구", "광산구"]);
 export const restaurantViewSources: Partial<Record<RestaurantRegion, { name: string; host: string }>> = {
   busan: { name: "비짓부산", host: "visitbusan.net" },
@@ -32,6 +55,8 @@ type RestaurantPhoto = {
   alt: string;
   width: number;
   height: number;
+  /** 음식이 주인공인 사진. 첫 화면 사진 줄에 먼저 쓴다. */
+  food?: true;
   source: RestaurantSource;
   license: RestaurantSource;
   changes?: string;
@@ -107,6 +132,7 @@ export function parseRestaurants(raw: unknown, today: string): RestaurantCatalog
       return fail(`${slug}: 국내 지점 좌표와 지도 출처를 확인해 주세요`);
     }
     if (photo !== undefined && (!object(photo) || !text(photo.alt) || !positiveInteger(photo.width) || !positiveInteger(photo.height) ||
+      (photo.food !== undefined && photo.food !== true) ||
       !isSource(photo.source) || !isSource(photo.license) || (photo.changes !== undefined && !text(photo.changes)))) {
       return fail(`${slug}: 사진 설명·크기·출처·이용 조건을 확인해 주세요`);
     }
@@ -160,7 +186,9 @@ export function restaurantListings(catalog: RestaurantCatalog, region?: Restaura
   const group = (restaurant: Restaurant) => restaurant.portalViews ? viewRegions.indexOf(restaurant.region) : viewRegions.length;
   const restaurants = catalog.restaurants
     .filter((restaurant) => !region || restaurant.region === region)
-    .sort((a, b) => group(a) - group(b) || (b.portalViews?.count ?? -1) - (a.portalViews?.count ?? -1));
+    .sort((a, b) => group(a) - group(b) || (b.portalViews?.count ?? -1) - (a.portalViews?.count ?? -1) ||
+      // 조회수가 없는 곳은 음식 사진이 있는 곳을 앞에 둔다. 나머지는 등록 순서를 지킨다.
+      (a.portalViews ? 0 : Number(!!b.photo?.food) - Number(!!a.photo?.food)));
   const viewRanks: Partial<Record<string, number>> = {};
   if (region) {
     let lastCount: number | undefined;
@@ -182,6 +210,33 @@ export function restaurantListings(catalog: RestaurantCatalog, region?: Restaura
     })),
   }));
   return { restaurants, rankings, viewRanks };
+}
+
+/** 목록 화면에 필요한 값만 남긴다. 출처·좌표·사진 이용 조건은 상세 화면에서 보여 준다. */
+export function restaurantSummary({ slug, name, region, district, category, address, menus, photo, portalViews }: Restaurant) {
+  return {
+    slug, name, region, district, category, address,
+    menus: menus.map(({ name, highlight }) => ({ name, highlight })),
+    photo: photo && { width: photo.width, height: photo.height, food: photo.food },
+    portalViews: portalViews && { count: portalViews.count },
+  };
+}
+export type RestaurantSummary = ReturnType<typeof restaurantSummary>;
+
+/** 3:2 칸에 꽉 차는 음식 사진 → 다른 음식 사진 → 나머지 사진 순으로, 되도록 지역이 겹치지 않게 고른다. */
+export function pickWithPhotos<T extends Pick<Restaurant, "region"> & { photo?: { width: number; height: number; food?: true } }>(restaurants: T[], count: number): T[] {
+  const order = ({ photo }: T) => !photo?.food ? 2 : Math.abs(photo.width / photo.height - 1.5) < 0.05 ? 0 : 1;
+  const candidates = restaurants.filter(({ photo }) => photo).sort((a, b) => order(a) - order(b));
+  const seen = new Set<string>();
+  const distinct = candidates.filter(({ region }) => !seen.has(region) && !!seen.add(region));
+  return [...distinct, ...candidates.filter((restaurant) => !distinct.includes(restaurant))].slice(0, count);
+}
+
+/** 사진이 없는 음식점의 벽 차림표에 세로로 적을 짧은 메뉴 이름. */
+export function menuBoardNames(menus: Pick<RestaurantMenu, "name">[], count = 4): string[] {
+  const names = menus.map(({ name }) => name.replace(/\s*[([].*$/, "").trim()).filter(Boolean);
+  const short = [...new Set(names.filter((name) => name.length <= 7))];
+  return (short.length ? short : names.slice(0, 1).map((name) => name.split(" ").at(-1)!.slice(0, 7))).slice(0, count);
 }
 
 export const restaurantPath = (slug: string) => `/restaurants/${slug}`;

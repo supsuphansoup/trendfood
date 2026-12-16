@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "./test";
-import { restaurantRegions, type Restaurant } from "../src/data/restaurants";
+import { restaurantKind, restaurantKinds, restaurantRegions, type Restaurant } from "../src/data/restaurants";
 
 const catalog = JSON.parse(readFileSync(new URL("../src/data/restaurants.json", import.meta.url), "utf8")) as { restaurants: Restaurant[] };
 
@@ -12,7 +12,7 @@ async function chooseRegion(page: Page, name: string) {
     await select.selectOption({ label: name });
     await expect(select.locator("option:checked")).toHaveText(name);
   } else {
-    const link = page.getByRole("navigation", { name: "음식점 지역" }).getByRole("link", { name: new RegExp(`^${name}(?: \\d+곳)?$`) });
+    const link = page.getByRole("navigation", { name: "음식점 지역" }).getByRole("link", { name: new RegExp(`^${name}(?: \\d+곳 .+)?$`) });
     await link.click();
     await expect(page.getByRole("heading", { name: `${name} 음식점`, level: 1 })).toBeVisible();
   }
@@ -106,9 +106,12 @@ test("지역부터 고르고 부산은 확인된 조회수 내림차순으로 �
   await expect(regionNav.getByRole("link")).toHaveCount(restaurantRegions.length);
   for (const { id, name } of restaurantRegions) {
     const count = catalog.restaurants.filter(({ region }) => region === id).length;
-    await expect(regionNav.getByRole("link", { name: `${name} ${count}곳`, exact: true })).toBeVisible();
+    await expect(regionNav.getByRole("link", { name: new RegExp(`^${name} ${count}곳 `) })).toBeVisible();
   }
-  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "확인된 음식점" })).toHaveCount(0);
+  for (const { name } of restaurantKinds) {
+    await expect(page.getByRole("region", { name, exact: true }).getByRole("listitem")).toHaveCount(4);
+  }
   expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   await page.screenshot({ path: `test-results/restaurants-region-picker-${info.project.name}.png` });
 
@@ -117,7 +120,8 @@ test("지역부터 고르고 부산은 확인된 조회수 내림차순으로 �
   await expect(page.getByRole("heading", { name: "성심당 본점" })).toBeVisible();
   await expect(search).toBeFocused();
   await search.clear();
-  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "확인된 음식점" })).toHaveCount(0);
+  await expect(regionNav.getByRole("link")).toHaveCount(restaurantRegions.length);
 
   await chooseRegion(page, "부산");
   const views = page.getByRole("region", { name: "비짓부산 조회수 순위" });
@@ -329,4 +333,60 @@ test("음식점·지역·안내 페이지마다 고유 설명과 공유 미리�
     expect(page.url, path).toBe(`https://vviralfood.com${path}`);
     expect(page.image, path).toBe("https://vviralfood.com/brand/vviralfood-logo-528.png");
   }
+});
+
+test("지도판에서 지역 사진을 미리 보고 음식 종류로 목록을 좁힌다", async ({ page }, info) => {
+  await page.goto("/restaurants");
+  const nav = page.getByRole("navigation", { name: "음식점 지역" });
+  if (info.project.name === "desktop") {
+    const preview = page.locator("main a:has(img)").first();
+    await expect(preview).toContainText("전남");
+    await nav.getByRole("link", { name: /^제주 / }).hover();
+    await expect(preview).toContainText("제주");
+    await nav.getByRole("link", { name: /^부산 / }).focus();
+    await expect(preview).toContainText("부산");
+  }
+  const seafood = catalog.restaurants.filter(({ category }) => restaurantKind(category) === "seafood");
+  await page.getByRole("button", { name: `해산물 ${seafood.length}곳 모두 보기` }).click();
+  await expect(page).toHaveURL(/\/restaurants\/?\?kind=seafood$/);
+  await expect(page.getByRole("status")).toHaveText(`${seafood.length}곳`);
+  const kinds = page.getByRole("group", { name: "음식 종류" });
+  await expect(kinds.getByRole("button", { name: /^해산물 / })).toHaveAttribute("aria-pressed", "true");
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+
+  // 고른 종류는 지역을 옮기거나 새로 불러와도 유지된다.
+  await chooseRegion(page, "제주");
+  await expect(page).toHaveURL(/\/restaurants\/region\/jeju\/?\?kind=seafood$/);
+  const jeju = seafood.filter(({ region }) => region === "jeju");
+  await expect(page.getByRole("status")).toHaveText(`${jeju.length}곳`);
+  await page.reload();
+  await expect(page.getByRole("status")).toHaveText(`${jeju.length}곳`);
+  await page.getByRole("searchbox", { name: "음식점 이름이나 메뉴로 검색" }).fill("흑돼지");
+  await expect(page.getByText("조건에 맞는 음식점이 없어요.")).toBeVisible();
+  await page.getByRole("button", { name: "모든 음식 종류 보기" }).click();
+  await expect(page.getByRole("link", { name: /바다풍경 정육식당/ })).toBeVisible();
+  await page.getByRole("searchbox", { name: "음식점 이름이나 메뉴로 검색" }).clear();
+  await expect(page).toHaveURL(/\/restaurants\/region\/jeju\/?$/);
+
+  await page.goto("/restaurants?mode=all");
+  await page.getByRole("button", { name: "지역 지도 보기" }).click();
+  await expect(nav.getByRole("link")).toHaveCount(restaurantRegions.length);
+  await expect(page).toHaveURL(/\/restaurants\/?$/);
+});
+
+test("관광공사 사진은 자르지 않고 보여 주며 상세 위쪽에 출처와 이용 조건을 둔다", async ({ page }, info) => {
+  await page.goto("/restaurants/daeheungsikdang");
+  const photo = page.getByRole("img", { name: "대흥식당의 놋그릇에 담은 육회비빔밥" });
+  await expect.poll(() => photo.evaluate((image: HTMLImageElement) => image.naturalWidth)).toBeGreaterThan(0);
+  expect(await photo.evaluate((image) => getComputedStyle(image).objectFit)).toBe("contain");
+  const figure = page.getByRole("figure");
+  await expect(figure.getByRole("link", { name: /한국관광공사 TourAPI · 대흥식당.*사진 출처/ })).toHaveAttribute("href", /^https:\/\/www\.data\.go\.kr\//);
+  await expect(figure.getByRole("link", { name: /공공누리 제3유형/ })).toHaveAttribute("href", "https://www.kogl.or.kr/info/licenseType3.do");
+  expect((await photo.boundingBox())!.y).toBeLessThan(400);
+  const nearby = page.getByRole("region", { name: "전남의 다른 음식점" });
+  await expect(nearby.getByRole("listitem")).toHaveCount(4);
+  await expect(nearby.getByRole("link", { name: /대흥식당/ })).toHaveCount(0);
+  expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+  await page.screenshot({ path: `test-results/restaurants-tour-photo-${info.project.name}.png`, fullPage: true });
 });

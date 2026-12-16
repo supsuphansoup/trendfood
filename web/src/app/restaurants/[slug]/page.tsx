@@ -1,9 +1,9 @@
 import { ArrowUpRight, ChevronLeft, MapPin } from "lucide-react";
 import type { Metadata } from "next";
-import Image from "next/image";
 import { ExploreListLink } from "@/components/explore-header";
+import { RestaurantCard, RestaurantPicture } from "@/components/restaurants/restaurant-card";
 import { notFound } from "next/navigation";
-import { restaurantMapEmbedUrl, restaurantMapUrl, restaurantPath, restaurantPhotoPath, restaurantRegionPath, restaurantViewSources } from "@/data/restaurants";
+import { restaurantKind, restaurantMapEmbedUrl, restaurantMapUrl, restaurantPath, restaurantPhotoPath, restaurantRegionPath, restaurantRegions, restaurantSummary, restaurantViewSources } from "@/data/restaurants";
 import { pageMeta, restaurantJson, safeJson } from "@/data/seo";
 import { SITE_NAME } from "@/data/site";
 import { restaurantCatalog } from "@/lib/restaurants";
@@ -44,6 +44,14 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
   const popular = restaurant.menus.filter(({ highlight }) => highlight === "인기");
   const featured = restaurant.menus.filter(({ highlight }) => highlight === "대표");
   const { location, photo, portalViews } = restaurant;
+  const regionName = restaurantRegions.find(({ id }) => id === restaurant.region)!.name;
+  const neighbors = restaurantCatalog.restaurants.filter(({ region, slug }) => region === restaurant.region && slug !== restaurant.slug);
+  const kind = restaurantKind(restaurant.category);
+  // 같은 지역에서 같은 종류를 먼저 보여 준다. 시작 위치를 음식점마다 달리해 늘 같은 곳만 나오지 않게 한다.
+  const start = restaurantCatalog.restaurants.indexOf(restaurant) % neighbors.length;
+  const rotated = [...neighbors.slice(start), ...neighbors.slice(0, start)].filter(({ photo }) => photo);
+  const nearby = [...rotated.filter(({ category }) => restaurantKind(category) === kind), ...rotated.filter(({ category }) => restaurantKind(category) !== kind)]
+    .slice(0, 4).map(restaurantSummary);
   return (
     <main className="flex-1">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: safeJson(restaurantJson(restaurant)) }} />
@@ -51,20 +59,18 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
         <ExploreListLink section="restaurants" href={restaurantRegionPath(restaurant.region)} className="inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-muted-foreground hover:text-key">
           <ChevronLeft className="size-4" aria-hidden /> 음식점 목록
         </ExploreListLink>
-        <div className="mt-3 md:mt-5">
-          <p className="mb-2 text-sm font-semibold text-muted-foreground">{restaurant.category}</p>
-          <h1 className="text-4xl font-black tracking-tight md:text-5xl">{restaurant.name}</h1>
-        </div>
-        <nav aria-label="음식점 상세 바로가기" className="mt-5 flex flex-wrap gap-x-4 border-b sm:gap-x-6 md:mt-7">
-          {detailSections.map(({ id, label }) => (
-            <a key={id} href={`#${id}`} className="inline-flex min-h-11 min-w-11 items-center justify-center font-bold text-key hover:underline underline-offset-4">
-              {label}
-            </a>
-          ))}
-        </nav>
-        <div className="mt-7 grid items-start gap-8 md:mt-9 md:grid-cols-[minmax(0,1fr)_minmax(15rem,0.64fr)] md:gap-10">
+        <div className="mt-1 grid items-start gap-3 md:mt-4 md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] md:gap-10">
           <div className="min-w-0">
-            <section aria-labelledby="popular-menu" className="mb-7 rounded-lg border border-line-strong bg-muted p-4 sm:p-5">
+            <p className="mb-2 text-sm font-semibold text-muted-foreground">{regionName} {restaurant.district} {restaurant.category}</p>
+            <h1 className="text-4xl font-black tracking-tight wrap-anywhere md:text-5xl">{restaurant.name}</h1>
+            <nav aria-label="음식점 상세 바로가기" className="mt-3 flex flex-wrap gap-x-4 border-b sm:gap-x-6 md:mt-5">
+              {detailSections.map(({ id, label }) => (
+                <a key={id} href={`#${id}`} className="inline-flex min-h-11 min-w-11 items-center justify-center font-bold text-key hover:underline underline-offset-4">
+                  {label}
+                </a>
+              ))}
+            </nav>
+            <section aria-labelledby="popular-menu" className="mt-5 md:mt-7">
               <h2 id="popular-menu" tabIndex={-1} className="scroll-mt-24 text-xl font-black tracking-tight">인기 메뉴</h2>
               {popular.length === 0 && (
                 <p className="mt-2 text-sm text-body">인기 메뉴는 확인 중이에요.{featured.length > 0 && " 대표 메뉴를 살펴보세요."}</p>
@@ -77,6 +83,26 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
                 </ul>
               )}
             </section>
+          </div>
+          {photo ? (
+            <figure className="min-w-0 max-md:order-first">
+              <RestaurantPicture restaurant={restaurant} alt={photo.alt} eager className="rounded-feature" />
+              <figcaption className="flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
+                <a href={photo.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-key underline underline-offset-4">
+                  {photo.source.title}<span className="sr-only"> (사진 출처, 새 창)</span>
+                </a>
+                <a href={photo.license.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-key underline underline-offset-4">
+                  {photo.license.title}<span className="sr-only"> (사진 이용 조건, 새 창)</span>
+                </a>
+                {photo.changes && <span>{photo.changes}</span>}
+              </figcaption>
+            </figure>
+          ) : (
+            <div className="hidden md:block"><RestaurantPicture restaurant={restaurant} className="rounded-feature" /></div>
+          )}
+        </div>
+        <div className="mt-7 grid items-start gap-8 md:mt-9 md:grid-cols-[minmax(0,1fr)_minmax(15rem,0.64fr)] md:gap-10">
+          <div className="min-w-0">
             <section aria-labelledby="restaurant-menu">
               <h2 id="restaurant-menu" tabIndex={-1} className="mb-3 scroll-mt-24 text-xl font-black tracking-tight">확인된 메뉴</h2>
               <ul className="m-0 list-none divide-y border-y p-0">
@@ -136,23 +162,17 @@ export default async function RestaurantPage({ params }: PageProps<"/restaurants
                   <span><time dateTime={portalViews.checkedAt}>{portalViews.checkedAt}</time> 확인</span>
                 </p>
               )}
-              {photo && (
-                <figure className="mt-4">
-                  <Image src={restaurantPhotoPath(restaurant.slug)} alt={photo.alt} width={photo.width} height={photo.height} className="h-auto w-full" />
-                  <figcaption className="mt-2 flex flex-wrap items-center gap-x-3 text-xs text-muted-foreground">
-                    <a href={photo.source.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-key underline underline-offset-4">
-                      {photo.source.title}<span className="sr-only"> (사진 출처, 새 창)</span>
-                    </a>
-                    <a href={photo.license.url} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center font-semibold text-key underline underline-offset-4">
-                      {photo.license.title}<span className="sr-only"> (사진 이용 조건, 새 창)</span>
-                    </a>
-                    {photo.changes && <span>{photo.changes}</span>}
-                  </figcaption>
-                </figure>
-              )}
             </section>
           </div>
         </div>
+        {nearby.length > 0 && (
+          <section aria-labelledby="nearby-restaurants" className="mt-12 border-t pt-8 md:mt-16">
+            <h2 id="nearby-restaurants" className="mb-4 text-2xl font-black tracking-tight">{regionName}의 다른 음식점</h2>
+            <ul className="m-0 grid list-none grid-cols-2 gap-x-3 gap-y-7 p-0 sm:gap-x-5 md:grid-cols-4">
+              {nearby.map((item) => <li key={item.slug} className="min-w-0"><RestaurantCard restaurant={item} /></li>)}
+            </ul>
+          </section>
+        )}
       </div>
     </main>
   );

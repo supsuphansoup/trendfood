@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
+import sharp from "sharp";
 import { publicationDate } from "../src/data/content.ts";
-import { parseRestaurants, restaurantListings, restaurantMapEmbedUrl, restaurantMapUrl, restaurantPhotoPath, restaurantRegions, type RestaurantRanking } from "../src/data/restaurants.ts";
+import { menuBoardNames, parseRestaurants, pickWithPhotos, restaurantKind, restaurantKinds, restaurantListings, restaurantMapTiles, restaurantMapEmbedUrl, restaurantMapUrl, restaurantPhotoPath, restaurantRegions, type RestaurantRanking } from "../src/data/restaurants.ts";
 
 const snapshot: unknown = JSON.parse(readFileSync(new URL("../src/data/restaurants.json", import.meta.url), "utf8"));
 const today = publicationDate(new Date());
@@ -146,17 +147,22 @@ test("상세 지도는 출처가 확인된 좌표에 핀을 놓고 잘못된 위
   assert.equal(withoutLocation.restaurants[0].location, undefined);
 });
 
-test("음식점 사진은 로컬 JPEG와 설명·출처·이용 조건을 함께 등록한다", () => {
+test("음식점 사진은 로컬 JPEG와 설명·실제 크기·출처·이용 조건을 함께 등록한다", async () => {
   const base = parseRestaurants(snapshot, today);
   const restaurantsWithPhotos = base.restaurants.filter(({ photo }) => photo);
   assert.ok(restaurantsWithPhotos.length > 0);
-  for (const { slug } of restaurantsWithPhotos) {
+  for (const { slug, photo } of restaurantsWithPhotos) {
     const file = readFileSync(new URL(`../public${restaurantPhotoPath(slug)}`, import.meta.url));
     assert.equal(file.readUInt16BE(0), 0xffd8);
+    const { width, height } = await sharp(file).metadata();
+    assert.deepEqual([width, height], [photo!.width, photo!.height], slug);
+    // 변경 금지(제3유형) 사진은 받은 파일 그대로 쓰므로 편집 내용이 있으면 안 된다.
+    if (photo!.license.title === "공공누리 제3유형") assert.equal(photo!.changes, undefined, slug);
   }
 
   const [restaurant] = restaurantsWithPhotos;
   const photo = restaurant.photo!;
+  assert.throws(() => parseRestaurants({ restaurants: [{ ...restaurant, photo: { ...photo, food: false } }], rankings: [] }, today), /사진 설명·크기·출처·이용 조건/);
   for (const invalid of [
     { ...photo, alt: "" },
     { ...photo, width: 0 },
@@ -165,4 +171,45 @@ test("음식점 사진은 로컬 JPEG와 설명·출처·이용 조건을 함께
   ]) {
     assert.throws(() => parseRestaurants({ restaurants: [{ ...restaurant, photo: invalid }], rankings: [] }, today), /사진 설명·크기·출처·이용 조건/);
   }
+});
+
+test("모든 업종은 음식 종류 하나에만 속하고 지도판은 17개 지역과 등록된 메뉴만 쓴다", () => {
+  const { restaurants } = parseRestaurants(snapshot, today);
+  const categories = restaurantKinds.flatMap(({ categories }) => categories as readonly string[]);
+  assert.equal(new Set(categories).size, categories.length);
+  for (const { slug, category } of restaurants) assert.ok(restaurantKind(category), `${slug}: ${category}`);
+  assert.equal(restaurantKind("없는 업종"), undefined);
+
+  assert.deepEqual(restaurantMapTiles.map(({ region }) => region).sort(), restaurantRegions.map(({ id }) => id).sort());
+  for (const { region, menu } of restaurantMapTiles) {
+    assert.ok(restaurants.some((restaurant) => restaurant.region === region && restaurant.menus.some(({ name }) => name.includes(menu))), `${region}: ${menu}`);
+    assert.ok(pickWithPhotos(restaurants.filter((restaurant) => restaurant.region === region), 1)[0]?.photo?.food, `${region}: 음식 사진`);
+  }
+});
+
+test("사진 줄은 음식 사진과 서로 다른 지역을 먼저 고르고 차림표에는 짧은 메뉴만 쓴다", () => {
+  const photo = { width: 900, height: 600 };
+  const items = [
+    { id: "none", region: "seoul" as const },
+    { id: "place", region: "jeju" as const, photo },
+    { id: "square", region: "busan" as const, photo: { width: 600, height: 600, food: true as const } },
+    { id: "food-1", region: "seoul" as const, photo: { ...photo, food: true as const } },
+    { id: "food-2", region: "seoul" as const, photo: { ...photo, food: true as const } },
+  ];
+  assert.deepEqual(pickWithPhotos(items, 4).map(({ id }) => id), ["food-1", "square", "place", "food-2"]);
+  assert.deepEqual(pickWithPhotos(items, 9).length, 4);
+
+  const board = (...names: string[]) => menuBoardNames(names.map((name) => ({ name })));
+  assert.deepEqual(board("순댓국(특)", "순댓국", "아주 길어서 못 쓰는 정식", "수육", "전골", "만두", "냉면"), ["순댓국", "수육", "전골", "만두"]);
+  assert.deepEqual(board("순살 닭강정 반반세트"), ["반반세트"]);
+  for (const { slug, menus } of parseRestaurants(snapshot, today).restaurants) assert.ok(menuBoardNames(menus).length > 0, slug);
+});
+
+test("조회수가 없는 지역 목록은 음식 사진이 있는 곳을 앞에 두고 나머지는 등록 순서를 지킨다", () => {
+  const catalog = parseRestaurants(snapshot, today);
+  const listed = restaurantListings(catalog, "jeju").restaurants;
+  const food = listed.filter(({ photo }) => photo?.food);
+  assert.ok(food.length > 0);
+  assert.deepEqual(listed.slice(0, food.length), food);
+  assert.deepEqual(listed.slice(food.length), catalog.restaurants.filter(({ region, photo }) => region === "jeju" && !photo?.food));
 });

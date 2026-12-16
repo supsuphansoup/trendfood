@@ -62,6 +62,7 @@
         "alt": "봉피양의 순면",
         "width": 960,
         "height": 540,
+        "food": true,
         "source": { "title": "CYAN · 위키미디어 공용", "url": "https://commons.wikimedia.org/wiki/File:Naengmyeon_a0.jpg" },
         "license": { "title": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/" },
         "changes": "위키미디어에서 크기를 줄인 사진"
@@ -326,6 +327,7 @@
         "alt": "명동교자의 칼국수",
         "width": 960,
         "height": 702,
+        "food": true,
         "source": { "title": "Mobius6 · 위키미디어 공용", "url": "https://commons.wikimedia.org/wiki/File:Kalguksu_20230430_002.jpg" },
         "license": { "title": "CC BY-SA 4.0", "url": "https://creativecommons.org/licenses/by-sa/4.0/" },
         "changes": "위키미디어에서 크기를 줄인 사진"
@@ -3335,6 +3337,14 @@
         "longitude": 126.9799237,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 신승관 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "신승관의 소스에 버무리고 부추를 올린 요리",
+        "width": 699,
+        "height": 466,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 신승관", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "삼선짬뽕", "highlight": "대표" },
         { "name": "고추짜장" },
@@ -3359,6 +3369,13 @@
         "longitude": 126.9922277,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 호왕 서래본점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "호왕 서래본점 건물과 간판",
+        "width": 940,
+        "height": 461,
+        "source": {"title": "한국관광공사 TourAPI · 호왕 서래본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "호왕스페셜", "highlight": "대표" },
         { "name": "한우 평양불고기 정식" },
@@ -3381,6 +3398,13 @@
         "latitude": 37.580089,
         "longitude": 126.9846191,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 부빙 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "부빙 건물과 간판",
+        "width": 699,
+        "height": 460,
+        "source": {"title": "한국관광공사 TourAPI · 부빙", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "팥빙수", "highlight": "대표" },
@@ -3405,6 +3429,14 @@
         "longitude": 127.0537923,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 오뷔아이스크림 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "오뷔아이스크림의 상자에 담은 두 가지 맛 아이스크림",
+        "width": 940,
+        "height": 705,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 오뷔아이스크림", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "1가지 맛 아이스크림", "highlight": "대표" },
         { "name": "2가지 맛 아이스크림" },
@@ -3427,6 +3459,14 @@
         "latitude": 37.5031525,
         "longitude": 127.0261633,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 까사생갈비 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "까사생갈비의 나무판에 담은 생고기와 양념",
+        "width": 940,
+        "height": 705,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 까사생갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "숙성 돼지 생갈비", "highlight": "대표" },
@@ -3452,6 +3492,13 @@
         "longitude": 126.9196388,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 비하인드(B-hind) (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "비하인드 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 비하인드", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "아메리카노", "highlight": "대표" },
         { "name": "카페라떼" },
@@ -3475,6 +3522,13 @@
         "latitude": 37.5148617,
         "longitude": 127.1077455,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 샛집남원추어탕 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "샛집남원추어탕 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 샛집남원추어탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "추어탕", "highlight": "대표" },
@@ -3501,6 +3555,14 @@
         "longitude": 127.0647244,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 월출산 삼성본점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "월출산 삼성본점의 나무판에 담은 생고기",
+        "width": 940,
+        "height": 827,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 월출산 삼성본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "한우 1++ 꽃등심", "highlight": "대표" },
         { "name": "제주산 흑돼지 오겹살" },
@@ -3523,6 +3585,13 @@
         "latitude": 37.5249936,
         "longitude": 127.1285969,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 남원황토추어탕 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "남원황토추어탕 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 남원황토추어탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "황토추어탕", "highlight": "대표" },
@@ -3547,6 +3616,14 @@
         "longitude": 127.084141,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 본초쌍화 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "본초쌍화의 쟁반에 차린 쌍화탕과 다과",
+        "width": 940,
+        "height": 627,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 본초쌍화", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "본초쌍화탕", "highlight": "대표" },
         { "name": "녹용대보차" },
@@ -3569,6 +3646,13 @@
         "latitude": 37.5714836,
         "longitude": 127.0729509,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 돈벼락김치삼겹살 장안동본점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "돈벼락김치삼겹살 장안동본점 건물과 간판",
+        "width": 940,
+        "height": 529,
+        "source": {"title": "한국관광공사 TourAPI · 돈벼락김치삼겹살 장안동본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "김치삼겹살", "highlight": "대표" },
@@ -3616,6 +3700,13 @@
         "longitude": 126.9248845,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 운산 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "운산 내부 식탁",
+        "width": 940,
+        "height": 594,
+        "source": {"title": "한국관광공사 TourAPI · 운산", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "해정식", "highlight": "대표" },
         { "name": "달정식" },
@@ -3638,6 +3729,13 @@
         "latitude": 37.6399962,
         "longitude": 126.9369567,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 청류 은평한옥마을본점 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "청류 은평한옥마을본점 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 청류 은평한옥마을본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "평양냉면", "highlight": "대표" },
@@ -3662,6 +3760,15 @@
         "longitude": 127.3561527,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 뿌리가든 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "뿌리가든의 버섯 전골과 반찬을 차린 상",
+        "width": 1200,
+        "height": 900,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 뿌리가든", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"},
+        "changes": "가로 1200px로 크기를 줄인 사진"
+      },
       "menus": [
         { "name": "뿌리정식", "highlight": "대표" },
         { "name": "두부보쌈" },
@@ -3684,6 +3791,13 @@
         "latitude": 37.0119314,
         "longitude": 127.1118549,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 주걱집 평택본점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "주걱집 평택본점 건물과 간판",
+        "width": 940,
+        "height": 516,
+        "source": {"title": "한국관광공사 TourAPI · 주걱집 평택본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "수제 돼지양념 갈비구이", "highlight": "대표" },
@@ -3708,6 +3822,13 @@
         "longitude": 127.2881898,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 산마루 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "산마루 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 산마루", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "빠가사리매운탕", "highlight": "대표" },
         { "name": "민물참게탕" },
@@ -3730,6 +3851,13 @@
         "latitude": 37.7300018,
         "longitude": 127.5040053,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 더강 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "더강 앞 강 풍경",
+        "width": 940,
+        "height": 940,
+        "source": {"title": "한국관광공사 TourAPI · 더강", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "더강 라떼", "highlight": "대표" },
@@ -3754,6 +3882,14 @@
         "longitude": 127.6406547,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 여주쭈꾸미 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "여주쭈꾸미의 매콤하게 볶은 주꾸미",
+        "width": 940,
+        "height": 940,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 여주쭈꾸미", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "쭈꾸미덮밥", "highlight": "대표" },
         { "name": "우쭈덮밥" },
@@ -3775,6 +3911,14 @@
         "latitude": 37.4630746,
         "longitude": 127.1689518,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 고암남원추어탕 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "고암남원추어탕의 그릇에 담은 추어탕",
+        "width": 700,
+        "height": 525,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 고암남원추어탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "고암추어탕", "highlight": "대표" },
@@ -3799,6 +3943,13 @@
         "longitude": 127.4185468,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 관촌순두부 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "관촌순두부 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 관촌순두부", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "순두부정식", "highlight": "대표" },
         { "name": "콩비지정식" },
@@ -3821,6 +3972,13 @@
         "latitude": 37.8303898,
         "longitude": 127.1415047,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 송우닭한마리 본점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "송우닭한마리 본점 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 송우닭한마리 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "닭한마리", "highlight": "대표" },
@@ -3867,6 +4025,13 @@
         "longitude": 127.404205,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 프렌치발리 가평본점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "프렌치발리 가평본점 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 프렌치발리 가평본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "마쉬멜로우 초코라떼", "highlight": "대표" },
         { "name": "쑥 크림 라떼" },
@@ -3889,6 +4054,14 @@
         "latitude": 37.3319619,
         "longitude": 126.7802238,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 해주옥 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "해주옥의 메밀면과 샤브샤브 재료를 펼친 상차림",
+        "width": 940,
+        "height": 705,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 해주옥", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "5가지 풀코스 메밀샤브칼국수", "highlight": "대표" },
@@ -3913,6 +4086,13 @@
         "longitude": 127.3845042,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 이동궁전갈비 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "이동궁전갈비 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 이동궁전갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "포천이동갈비", "highlight": "대표" },
         { "name": "생갈비" },
@@ -3936,6 +4116,13 @@
         "longitude": 126.7356548,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 청미횟집 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "청미횟집 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 청미횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "모둠회", "highlight": "대표" },
         { "name": "해산물모둠" },
@@ -3958,6 +4145,14 @@
         "latitude": 37.1964777,
         "longitude": 127.0785844,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 쿠모 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "쿠모의 여러 가지 라멘과 덮밥",
+        "width": 940,
+        "height": 574,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 쿠모", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "쿠모라멘 (돈코츠라멘)", "highlight": "대표" },
@@ -4005,6 +4200,13 @@
         "longitude": 129.131789,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 밀레니엄횟집 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "밀레니엄횟집 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 밀레니엄횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "코스요리", "highlight": "대표" },
         { "name": "참돔" },
@@ -4027,6 +4229,13 @@
         "latitude": 35.1688489,
         "longitude": 129.117077,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 원조산곰장어집 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "원조산곰장어집 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 원조산곰장어집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "산곰장어 소금구이", "highlight": "대표" },
@@ -4051,6 +4260,13 @@
         "longitude": 129.0845422,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 우정갈비 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "우정갈비 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 우정갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "양념갈비", "highlight": "대표" },
         { "name": "생갈비" },
@@ -4073,6 +4289,13 @@
         "latitude": 35.0939549,
         "longitude": 129.0561669,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 아트센트 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "아트센트 건물과 간판",
+        "width": 940,
+        "height": 607,
+        "source": {"title": "한국관광공사 TourAPI · 아트센트", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "큐브라떼", "highlight": "대표" },
@@ -4097,6 +4320,14 @@
         "longitude": 129.064302,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 코스모스 부산 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "코스모스 부산의 샤브샤브와 요리를 가득 차린 상",
+        "width": 940,
+        "height": 940,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 코스모스 부산", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "코스모스 한우 샤브샤브 세트", "highlight": "대표" },
         { "name": "코스모스 탕평채" },
@@ -4119,6 +4350,13 @@
         "latitude": 35.322138,
         "longitude": 129.269115,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 고스락 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "고스락 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 고스락", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "돼지국밥", "highlight": "대표" },
@@ -4143,6 +4381,13 @@
         "longitude": 129.2269622,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 남항횟집 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "남항횟집 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 남항횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "멸치쌈밥세트", "highlight": "대표" },
         { "name": "남항코스" },
@@ -4165,6 +4410,14 @@
         "latitude": 37.4139824,
         "longitude": 126.6808881,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 갯마을갯뻘낙지 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "갯마을갯뻘낙지의 뚝배기에서 끓는 낙지탕",
+        "width": 700,
+        "height": 525,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 갯마을갯뻘낙지", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "박속낙지", "highlight": "대표" },
@@ -4189,6 +4442,13 @@
         "longitude": 126.6720259,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 참치싸다구 동춘점 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "참치싸다구 동춘점 건물과 간판",
+        "width": 940,
+        "height": 693,
+        "source": {"title": "한국관광공사 TourAPI · 참치싸다구 동춘점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "싸다구 기본", "highlight": "대표" },
         { "name": "일품참치" },
@@ -4211,6 +4471,13 @@
         "latitude": 37.507744,
         "longitude": 126.7230814,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 소금빛풍천장어 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "소금빛풍천장어 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 소금빛풍천장어", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "풍천장어", "highlight": "대표" },
@@ -4237,6 +4504,13 @@
         "longitude": 126.4048677,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 베토벤하우스 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "스피커가 놓인 베토벤하우스 내부",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 베토벤하우스", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "베토벤 커피 플래터", "highlight": "대표" },
         { "name": "에스프레소 콘비라" },
@@ -4260,6 +4534,13 @@
         "longitude": 126.6563777,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 본당 송도점 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "본당 송도점 건물과 간판",
+        "width": 940,
+        "height": 940,
+        "source": {"title": "한국관광공사 TourAPI · 본당 송도점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "숙성본생돈", "highlight": "대표" },
         { "name": "본생갈비" },
@@ -4282,6 +4563,13 @@
         "latitude": 37.4632819,
         "longitude": 126.6775204,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 하림한정식 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "하림한정식 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 하림한정식", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "보리굴비", "highlight": "대표" },
@@ -4307,6 +4595,13 @@
         "longitude": 126.4559267,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 황토옛집 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "황토옛집 건물과 간판",
+        "width": 699,
+        "height": 469,
+        "source": {"title": "한국관광공사 TourAPI · 황토옛집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "옛집 쌀밥 정식", "highlight": "대표" },
         { "name": "영양돌솥밥" },
@@ -4329,6 +4624,13 @@
         "latitude": 37.4919711,
         "longitude": 126.7257025,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 인천항갈매기 (2026-08 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "인천항갈매기 건물과 간판",
+        "width": 940,
+        "height": 626,
+        "source": {"title": "한국관광공사 TourAPI · 인천항갈매기", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "소금갈매기", "highlight": "대표" },
@@ -4353,6 +4655,13 @@
         "longitude": 128.6050801,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 동원찜갈비 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "동원찜갈비 건물과 간판",
+        "width": 525,
+        "height": 700,
+        "source": {"title": "한국관광공사 TourAPI · 동원찜갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "찜갈비 호주산", "highlight": "대표" },
         { "name": "찜갈비 국내산 한우" },
@@ -4375,6 +4684,13 @@
         "latitude": 35.8209127,
         "longitude": 128.5254841,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 감성골실비국밥 (2026-04 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "감성골실비국밥 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 감성골실비국밥", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "감성골 돼지국밥", "highlight": "대표" },
@@ -4399,6 +4715,13 @@
         "longitude": 128.5823596,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 예원 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "예원 건물과 간판",
+        "width": 700,
+        "height": 467,
+        "source": {"title": "한국관광공사 TourAPI · 예원", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "중국식 냉면", "highlight": "대표" },
         { "name": "냉짬뽕" },
@@ -4421,6 +4744,13 @@
         "latitude": 35.8438759,
         "longitude": 128.6038977,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 대동강식당 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "대동강식당 건물과 간판",
+        "width": 700,
+        "height": 525,
+        "source": {"title": "한국관광공사 TourAPI · 대동강식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "물냉면", "highlight": "대표" },
@@ -4445,6 +4775,13 @@
         "longitude": 128.5684736,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 수반 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "수반 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 수반", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "돌솥 곤드레밥정식", "highlight": "대표" },
         { "name": "돌솥 더덕정식" },
@@ -4467,6 +4804,13 @@
         "latitude": 35.7986959,
         "longitude": 128.4921567,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 고구려숯불갈비 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "고구려숯불갈비 건물과 간판",
+        "width": 700,
+        "height": 526,
+        "source": {"title": "한국관광공사 TourAPI · 고구려숯불갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "돼지갈비", "highlight": "대표" },
@@ -4491,6 +4835,13 @@
         "longitude": 128.5968946,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 광명반점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "광명반점 건물과 간판",
+        "width": 700,
+        "height": 525,
+        "source": {"title": "한국관광공사 TourAPI · 광명반점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "짜장면", "highlight": "대표" },
         { "name": "볶음밥" },
@@ -4513,6 +4864,14 @@
         "latitude": 35.8028145,
         "longitude": 128.622436,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 호찐빵만두나라 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "호찐빵만두나라의 반으로 가른 팥찐빵",
+        "width": 699,
+        "height": 466,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 호찐빵만두나라", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "팥찐빵", "highlight": "대표" },
@@ -4537,6 +4896,13 @@
         "longitude": 128.6265601,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 팔공산장작구이 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "팔공산장작구이 건물과 간판",
+        "width": 750,
+        "height": 500,
+        "source": {"title": "한국관광공사 TourAPI · 팔공산장작구이", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "모듬 장작구이", "highlight": "대표" },
         { "name": "오리 장작구이" },
@@ -4559,6 +4925,13 @@
         "latitude": 35.8026284,
         "longitude": 128.6221582,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 박지연의 가창옛날찐빵손만두 본점 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "박지연의 가창옛날찐빵손만두 본점 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 박지연의 가창옛날찐빵손만두 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "찐빵", "highlight": "대표" },
@@ -4583,6 +4956,13 @@
         "longitude": 128.6179134,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 내안에 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "내안에 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 내안에", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "초밥", "highlight": "대표" },
         { "name": "롤스시" },
@@ -4605,6 +4985,14 @@
         "latitude": 35.1608232,
         "longitude": 126.8566005,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 빌리지 1호점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "빌리지 1호점의 팬케이크와 오믈렛, 샐러드 접시",
+        "width": 500,
+        "height": 298,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 빌리지 1호점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "뉴욕 오믈렛", "highlight": "대표" },
@@ -4629,6 +5017,13 @@
         "longitude": 126.8974521,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 이영미궁중한방삼계탕 (2026-08 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "이영미궁중한방삼계탕 건물과 간판",
+        "width": 940,
+        "height": 781,
+        "source": {"title": "한국관광공사 TourAPI · 이영미궁중한방삼계탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "한방삼계탕", "highlight": "대표" },
         { "name": "한방삼채삼계탕" },
@@ -4651,6 +5046,13 @@
         "latitude": 35.1543891,
         "longitude": 126.9312463,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 장어촌 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "장어촌 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 장어촌", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "소금구이", "highlight": "대표" },
@@ -4675,6 +5077,13 @@
         "longitude": 126.9106089,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 파세아르 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "파세아르의 바 자리",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 파세아르", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "흑임자 크림 라떼", "highlight": "대표" },
         { "name": "말차 라떼" },
@@ -4697,6 +5106,14 @@
         "latitude": 35.1176338,
         "longitude": 126.8474641,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 일상흑염소 (2026-07 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "일상흑염소의 흑염소 요리와 반찬을 펼친 상차림",
+        "width": 940,
+        "height": 627,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 일상흑염소", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "시락 흑염소탕", "highlight": "대표" },
@@ -4722,6 +5139,13 @@
         "longitude": 126.9553779,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 전북식당 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "전북식당 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 전북식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "백반정식", "highlight": "대표" },
         { "name": "보리밥" },
@@ -4744,6 +5168,13 @@
         "latitude": 35.1285747,
         "longitude": 126.8853624,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 영빈관 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "영빈관 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 영빈관", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "한정식", "highlight": "대표" },
@@ -4768,6 +5199,13 @@
         "longitude": 126.8284503,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 무등숯불갈비 본점 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "무등숯불갈비 본점 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 무등숯불갈비 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "숯불돼지갈비", "highlight": "대표" },
         { "name": "숯불쪽갈비" },
@@ -4790,6 +5228,13 @@
         "latitude": 35.1615545,
         "longitude": 126.9057375,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 풍년오리탕 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "풍년오리탕 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 풍년오리탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "오리탕", "highlight": "대표" },
@@ -4815,6 +5260,13 @@
         "longitude": 126.9150622,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 온자담 티하우스 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "온자담 티하우스 마당",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 온자담 티하우스", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "쌍화차", "highlight": "대표" },
         { "name": "여름에기운차" },
@@ -4837,6 +5289,14 @@
         "latitude": 35.1787118,
         "longitude": 126.8940718,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 구전국밥 용봉본점 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "구전국밥 용봉본점의 국밥과 수육, 순대를 차린 상",
+        "width": 940,
+        "height": 627,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 구전국밥 용봉본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "시락 장터국밥", "highlight": "대표" },
@@ -4861,6 +5321,13 @@
         "longitude": 126.9061819,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 영광오리탕 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "영광오리탕 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 영광오리탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "오리탕", "highlight": "대표" },
         { "name": "주물럭" },
@@ -4883,6 +5350,13 @@
         "latitude": 35.1524746,
         "longitude": 126.8838064,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 가매일식 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "가매일식 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 가매일식", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "남도초밥", "highlight": "대표" },
@@ -4907,6 +5381,13 @@
         "longitude": 127.3510628,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 비빔가 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "비빔가 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 비빔가", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "전주비빔밥", "highlight": "대표" },
         { "name": "육회비빔밥" },
@@ -4929,6 +5410,13 @@
         "latitude": 36.3523631,
         "longitude": 127.3733254,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 라오송 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "라오송 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 라오송", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "항저우동파육", "highlight": "대표" },
@@ -4953,6 +5441,13 @@
         "longitude": 127.3134441,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 완도수산 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "완도수산 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 완도수산", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "도다리 세꼬시코스", "highlight": "대표" },
         { "name": "모둠회코스" },
@@ -4975,6 +5470,14 @@
         "latitude": 36.3310588,
         "longitude": 127.4314483,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 꿈틀 (2026-04 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "꿈틀 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 꿈틀", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"},
+        "changes": "JPEG로 변환한 사진"
       },
       "menus": [
         { "name": "꿈돌이 즉석 호두과자", "highlight": "대표" },
@@ -4999,6 +5502,13 @@
         "longitude": 127.4279533,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 아저씨돈까스 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "아저씨돈까스 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 아저씨돈까스", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "돈까스 김치볶음밥(돈김)", "highlight": "대표" },
         { "name": "아저씨 스페셜 정식" },
@@ -5022,6 +5532,13 @@
         "longitude": 127.3575497,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 삼부자부대찌개 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "삼부자부대찌개 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 삼부자부대찌개", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "부대찌개", "highlight": "대표" },
         { "name": "부대전골" },
@@ -5043,6 +5560,13 @@
         "latitude": 36.3663022,
         "longitude": 127.3804828,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 귀빈돌솥밥 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "귀빈돌솥밥 내부와 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 귀빈돌솥밥", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "돌솥밥", "highlight": "대표" },
@@ -5067,6 +5591,14 @@
         "longitude": 127.3379194,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 유성불백 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "유성불백의 접시에 담은 불백",
+        "width": 699,
+        "height": 466,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 유성불백", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "유성불백", "highlight": "대표" },
         { "name": "속초명태회무침" },
@@ -5088,6 +5620,13 @@
         "latitude": 36.2909973,
         "longitude": 127.4615398,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 별천지식당 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "별천지식당 입구의 나무 문",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 별천지식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "동충하초한방오리백숙", "highlight": "대표" },
@@ -5113,6 +5652,13 @@
         "longitude": 127.4188136,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 멜뷰 (2026-03 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "멜뷰 건물과 간판",
+        "width": 940,
+        "height": 696,
+        "source": {"title": "한국관광공사 TourAPI · 멜뷰", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "보문산 몽블랑", "highlight": "대표" },
         { "name": "벚꽃슈크림라떼" },
@@ -5135,6 +5681,14 @@
         "latitude": 36.2907121,
         "longitude": 127.4588732,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 백제식당 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "백제식당의 불판에 굽는 삼겹살과 마늘, 김치",
+        "width": 750,
+        "height": 500,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 백제식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "생삼겹살", "highlight": "대표" },
@@ -5159,6 +5713,14 @@
         "longitude": 129.3417692,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 진하아구찜 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "진하아구찜의 아귀와 미나리, 버섯을 담은 냄비",
+        "width": 699,
+        "height": 466,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 진하아구찜", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "아귀찜", "highlight": "대표" },
         { "name": "뽈찜" },
@@ -5181,6 +5743,13 @@
         "latitude": 35.4911253,
         "longitude": 129.430359,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 둥지터 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "둥지터 건물과 간판",
+        "width": 940,
+        "height": 626,
+        "source": {"title": "한국관광공사 TourAPI · 둥지터", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "시래기코다리찜", "highlight": "대표" },
@@ -5205,6 +5774,13 @@
         "longitude": 129.3783936,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 동해농장식당 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "동해농장식당 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 동해농장식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "멧돼지불고기", "highlight": "대표" },
         { "name": "멧돼지갈비" },
@@ -5227,6 +5803,13 @@
         "latitude": 35.6648803,
         "longitude": 129.2373846,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 오계절 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "오계절 건물과 간판",
+        "width": 940,
+        "height": 626,
+        "source": {"title": "한국관광공사 TourAPI · 오계절", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "오계절 꽃차", "highlight": "대표" },
@@ -5274,6 +5857,14 @@
         "longitude": 129.4330697,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 보리꽃 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "보리꽃의 나무 상에 차린 보리밥과 나물 반찬",
+        "width": 940,
+        "height": 627,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 보리꽃", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "보리밥", "highlight": "대표" },
         { "name": "곤드레솥밥" },
@@ -5296,6 +5887,13 @@
         "latitude": 35.5632364,
         "longitude": 129.3117586,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 스컹크웍스 우정점 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "스컹크웍스 우정점 건물과 간판",
+        "width": 940,
+        "height": 635,
+        "source": {"title": "한국관광공사 TourAPI · 스컹크웍스 우정점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "동동라떼", "highlight": "대표" },
@@ -5320,6 +5918,14 @@
         "longitude": 129.4559601,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 해마지 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "해마지의 전복을 올린 물회",
+        "width": 940,
+        "height": 627,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 해마지", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "전복돌솥밥", "highlight": "대표" },
         { "name": "전복해물뚝배기" },
@@ -5342,6 +5948,13 @@
         "latitude": 35.6494781,
         "longitude": 129.3593024,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 삼정한우축산 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "삼정한우축산 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 삼정한우축산", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "한우 숯불구이", "highlight": "대표" },
@@ -5366,6 +5979,13 @@
         "longitude": 129.3429788,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · smash coffee (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "smash coffee 내부 자리",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · smash coffee", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "블랙빈 라테", "highlight": "대표" },
         { "name": "오늘의커피" },
@@ -5388,6 +6008,14 @@
         "latitude": 35.6006677,
         "longitude": 129.3618327,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 라오 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "라오의 굴과 새우가 들어간 국물 요리",
+        "width": 940,
+        "height": 627,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 라오", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "탕수육", "highlight": "대표" },
@@ -5412,6 +6040,13 @@
         "longitude": 127.3026595,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 청향일식 (2026-09 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "청향일식 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 청향일식", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "대광어회", "highlight": "대표" },
         { "name": "광어초밥" },
@@ -5434,6 +6069,14 @@
         "latitude": 36.5290625,
         "longitude": 127.366261,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 맛나당칼국수 (2026-04 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "맛나당칼국수의 김 가루를 올린 얼큰한 칼국수",
+        "width": 940,
+        "height": 594,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 맛나당칼국수", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "칼국수", "highlight": "대표" },
@@ -5458,6 +6101,13 @@
         "longitude": 127.2675,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 세컨드세컨드 (2026-05 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "세컨드세컨드 건물과 잔디밭",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 세컨드세컨드", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "로투스 크림라떼", "highlight": "대표" },
         { "name": "블랙체리포레스트" },
@@ -5480,6 +6130,14 @@
         "latitude": 36.5030968,
         "longitude": 127.2224387,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 곤드레말 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "곤드레말의 부추를 올린 추어탕",
+        "width": 750,
+        "height": 500,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 곤드레말", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "추어탕", "highlight": "대표" },
@@ -5504,6 +6162,14 @@
         "longitude": 127.2270254,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 도가네매운탕(도가네) (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "도가네매운탕의 매운탕과 반찬을 차린 상",
+        "width": 750,
+        "height": 500,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 도가네매운탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "메기매운탕", "highlight": "대표" },
         { "name": "새우매운탕" },
@@ -5525,6 +6191,13 @@
         "latitude": 36.4374299,
         "longitude": 127.2408691,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 카페리즌 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "카페리즌 건물과 간판",
+        "width": 734,
+        "height": 562,
+        "source": {"title": "한국관광공사 TourAPI · 카페리즌", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "에그인헬", "highlight": "대표" },
@@ -5595,6 +6268,14 @@
         "longitude": 127.2168743,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 아리에떼 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "아리에떼의 수제 버거와 달걀프라이, 샐러드",
+        "width": 750,
+        "height": 563,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 아리에떼", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "마르게리따 피자", "highlight": "대표" },
         { "name": "리코타 치즈 루꼴라 피자" },
@@ -5617,6 +6298,13 @@
         "latitude": 36.5127662,
         "longitude": 127.3579551,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 강산매운탕 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "강산매운탕 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 강산매운탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "참게메기매운탕", "highlight": "대표" },
@@ -5641,6 +6329,13 @@
         "longitude": 127.2762973,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 이해윤 추어명가 세종본점 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "이해윤 추어명가 세종본점 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 이해윤 추어명가 세종본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "추어탕", "highlight": "대표" },
         { "name": "명가전복정식" },
@@ -5663,6 +6358,13 @@
         "latitude": 36.4377679,
         "longitude": 127.2212923,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 풍류다방 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "강이 보이는 풍류다방 창가 자리",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 풍류다방", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "풍류다방 비엔나", "highlight": "대표" },
@@ -5687,6 +6389,13 @@
         "longitude": 128.3448694,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 백담순두부 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "백담순두부 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 백담순두부", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "순두부정식", "highlight": "대표" },
         { "name": "산채비빔밥" },
@@ -5710,6 +6419,13 @@
         "longitude": 127.7080074,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 라모스버거 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "라모스버거 건물과 간판",
+        "width": 940,
+        "height": 931,
+        "source": {"title": "한국관광공사 TourAPI · 라모스버거", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "나고야버거", "highlight": "대표" },
         { "name": "라모스버거" },
@@ -5732,6 +6448,14 @@
         "latitude": 37.8778007,
         "longitude": 127.7349164,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 큰집한우 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "큰집한우의 달걀노른자를 올린 육회",
+        "width": 940,
+        "height": 627,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 큰집한우", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "채끝등심", "highlight": "대표" },
@@ -5758,6 +6482,13 @@
         "longitude": 128.6224712,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 메타비치 양양 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "메타비치 양양에서 본 해변",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 메타비치 양양", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "메타 수제 비프버거", "highlight": "대표" },
         { "name": "메타 수제 치킨버거" },
@@ -5780,6 +6511,13 @@
         "latitude": 37.7963309,
         "longitude": 128.9172649,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 고씨네동해막국수&순두부칼국수 본점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "고씨네동해막국수&순두부칼국수 본점 건물과 간판",
+        "width": 940,
+        "height": 780,
+        "source": {"title": "한국관광공사 TourAPI · 고씨네동해막국수&순두부칼국수 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "메밀막국수", "highlight": "대표" },
@@ -5804,6 +6542,14 @@
         "longitude": 129.1195587,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 선창횟집 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "선창횟집의 여러 가지 생선회를 담은 접시",
+        "width": 500,
+        "height": 333,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 선창횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "모둠회", "highlight": "대표" },
         { "name": "생선 물회" },
@@ -5826,6 +6572,14 @@
         "latitude": 37.7100904,
         "longitude": 128.5995931,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 오대산서울식당 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "오대산서울식당의 돌솥에 담은 산채비빔밥",
+        "width": 700,
+        "height": 467,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 오대산서울식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "더덕 산채정식", "highlight": "대표" },
@@ -5850,6 +6604,13 @@
         "longitude": 128.5846004,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 마숩당 속초의 아침 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "마숩당 속초의 아침 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 마숩당 속초의 아침", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "해물 듬뿍죽", "highlight": "대표" },
         { "name": "얼큰 해물 듬뿍죽" },
@@ -5871,6 +6632,14 @@
         "latitude": 37.6577904,
         "longitude": 127.8320468,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 은광통나무집 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "은광통나무집의 불판에 굽는 양념고기와 반찬",
+        "width": 500,
+        "height": 333,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 은광통나무집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "화로양념삼겹살", "highlight": "대표" },
@@ -5895,6 +6664,13 @@
         "longitude": 129.1646219,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 영플러드 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "영플러드 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 영플러드", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "크림헤이즐", "highlight": "대표" },
         { "name": "슈퍼 말차라떼" },
@@ -5917,6 +6693,13 @@
         "latitude": 38.0344063,
         "longitude": 128.2156232,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 하늘내린 막국수 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "하늘내린 막국수 건물과 간판",
+        "width": 940,
+        "height": 542,
+        "source": {"title": "한국관광공사 TourAPI · 하늘내린 막국수", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "들기름 막국수", "highlight": "대표" },
@@ -5941,6 +6724,14 @@
         "longitude": 127.9694634,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 마당가든 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "마당가든의 민물고기와 채소를 담은 냄비",
+        "width": 699,
+        "height": 466,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 마당가든", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "쏘가리탕", "highlight": "대표" },
         { "name": "빠가탕" },
@@ -5963,6 +6754,13 @@
         "latitude": 36.4829194,
         "longitude": 127.7175755,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 보은대추닭강정 본점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "보은대추닭강정 본점 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 보은대추닭강정 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "순살닭강정", "highlight": "대표" },
@@ -5987,6 +6785,13 @@
         "longitude": 128.3705981,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 돌집식당 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "돌집식당 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 돌집식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "돌집정식", "highlight": "대표" },
         { "name": "떡갈비" },
@@ -6009,6 +6814,13 @@
         "latitude": 36.9696703,
         "longitude": 127.9360733,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 세상상회 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "세상상회 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 세상상회", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "플랫화이트", "highlight": "대표" },
@@ -6033,6 +6845,13 @@
         "longitude": 127.4875388,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 학천불고기·카페목간 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "학천불고기·카페목간 건물과 간판",
+        "width": 940,
+        "height": 626,
+        "source": {"title": "한국관광공사 TourAPI · 학천불고기·카페목간", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "학천불고기", "highlight": "대표" },
         { "name": "아메리카노" },
@@ -6055,6 +6874,13 @@
         "latitude": 36.634608,
         "longitude": 127.4870874,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 조선면옥 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "조선면옥 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 조선면옥", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "갈비", "highlight": "대표" },
@@ -6079,6 +6905,14 @@
         "longitude": 128.5101382,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 금강식당 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "금강식당의 나물을 둘러 담은 비빔밥",
+        "width": 700,
+        "height": 465,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 금강식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "더덕백반", "highlight": "대표" },
         { "name": "산채비빔쟁반냉면" },
@@ -6101,6 +6935,13 @@
         "latitude": 36.7820681,
         "longitude": 127.5787772,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 소담한상 (2026-03 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "소담한상 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 소담한상", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "소담반계탕+곤드레밥", "highlight": "대표" },
@@ -6125,6 +6966,13 @@
         "longitude": 127.5885303,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 새강변가든 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "새강변가든 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 새강변가든", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "인삼메기탕", "highlight": "대표" },
         { "name": "옻메기탕" },
@@ -6147,6 +6995,13 @@
         "latitude": 36.7724694,
         "longitude": 127.6477737,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 해듬카페 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "위에서 본 해듬카페 건물과 마당",
+        "width": 940,
+        "height": 703,
+        "source": {"title": "한국관광공사 TourAPI · 해듬카페", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "괴산사과팥빵", "highlight": "대표" },
@@ -6195,6 +7050,13 @@
         "longitude": 126.5381652,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 황제바지락칼국수.당진.왜목마을 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "황제바지락칼국수 당진왜목마을 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 황제바지락칼국수 당진왜목마을", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "황제 통문어 바지락 한상", "highlight": "대표" },
         { "name": "얼큰민새비" },
@@ -6217,6 +7079,13 @@
         "latitude": 36.759384,
         "longitude": 127.2980077,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 아우내한방순대 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "아우내한방순대 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 아우내한방순대", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "정식", "highlight": "대표" },
@@ -6241,6 +7110,13 @@
         "longitude": 127.0924018,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 구루미 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "구루미의 크리스마스 장식과 강아지",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 구루미", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "핑크솔트라떼", "highlight": "대표" },
         { "name": "땅콩카라멜" },
@@ -6263,6 +7139,13 @@
         "latitude": 36.7542706,
         "longitude": 126.9733864,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 마시코 신정호 본점 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "마시코 신정호 본점 건물과 간판",
+        "width": 940,
+        "height": 940,
+        "source": {"title": "한국관광공사 TourAPI · 마시코 신정호 본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "묵은지코다리정식", "highlight": "대표" },
@@ -6287,6 +7170,13 @@
         "longitude": 126.4576146,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 갯마을회센타 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "갯마을회센타 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 갯마을회센타", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "보리굴비 정식", "highlight": "대표" },
         { "name": "전복솥밥" },
@@ -6309,6 +7199,14 @@
         "latitude": 36.6962414,
         "longitude": 126.6627873,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 뜨끈이집 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "뜨끈이집의 뚝배기에 담은 해장국",
+        "width": 699,
+        "height": 393,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 뜨끈이집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "해장국", "highlight": "대표" },
@@ -6333,6 +7231,13 @@
         "longitude": 126.6037103,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 우미장 (2026-07 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "우미장 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 우미장", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "한방전복오리백숙", "highlight": "대표" },
         { "name": "토종닭묵은지볶음탕" },
@@ -6354,6 +7259,14 @@
         "latitude": 36.8639526,
         "longitude": 126.8714515,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 옛날돌집장어 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "옛날돌집장어의 석쇠에 굽는 양념장어와 소금구이 장어",
+        "width": 699,
+        "height": 466,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 옛날돌집장어", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "장어양념구이", "highlight": "대표" },
@@ -6378,6 +7291,13 @@
         "longitude": 126.8010796,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 청양고추빵공장 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "청양고추빵공장 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 청양고추빵공장", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "오리지널 고추빵", "highlight": "대표" },
         { "name": "로제치즈 고추빵" },
@@ -6401,6 +7321,13 @@
         "longitude": 126.6277118,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 인천가든 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "인천가든 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 인천가든", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "새우탕", "highlight": "대표" },
         { "name": "메기탕" },
@@ -6422,6 +7349,13 @@
         "latitude": 35.8288663,
         "longitude": 127.1749103,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 우백갈비 아중리본점 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "우백갈비 아중리본점 건물과 간판",
+        "width": 940,
+        "height": 550,
+        "source": {"title": "한국관광공사 TourAPI · 우백갈비 아중리본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "고급 꽃갈비", "highlight": "대표" },
@@ -6446,6 +7380,14 @@
         "longitude": 127.5866692,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 서울숯불갈비 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "서울숯불갈비의 불판에 굽는 양념갈비와 반찬",
+        "width": 699,
+        "height": 466,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 서울숯불갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "양념돼지갈비", "highlight": "대표" },
         { "name": "생삼겹살" },
@@ -6468,6 +7410,13 @@
         "latitude": 35.8294369,
         "longitude": 127.63987,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 시골제빵소 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "시골제빵소 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 시골제빵소", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "소금빵", "highlight": "대표" },
@@ -6492,6 +7441,13 @@
         "longitude": 126.7406,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 거목아리랑 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "거목아리랑 건물과 간판",
+        "width": 940,
+        "height": 516,
+        "source": {"title": "한국관광공사 TourAPI · 거목아리랑", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "닭볶음탕", "highlight": "대표" },
         { "name": "능이·참옻·엄나무백숙(오리·닭)" },
@@ -6514,6 +7470,13 @@
         "latitude": 35.4363047,
         "longitude": 126.7153152,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 우진장어 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "우진장어 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 우진장어", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "풍천장어", "highlight": "대표" },
@@ -6538,6 +7501,13 @@
         "longitude": 127.160544,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 성심회관 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "성심회관 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 성심회관", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "원조다슬기탕", "highlight": "대표" },
         { "name": "추어탕" },
@@ -6560,6 +7530,13 @@
         "latitude": 35.4202367,
         "longitude": 126.7384691,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 산골추어정 고창본점 (2026-09 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "산골추어정 고창본점 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 산골추어정 고창본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "상황추어탕", "highlight": "대표" },
@@ -6584,6 +7561,13 @@
         "longitude": 126.6132099,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 식도락게장 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "식도락게장 건물과 간판",
+        "width": 700,
+        "height": 467,
+        "source": {"title": "한국관광공사 TourAPI · 식도락게장", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "암꽃게장", "highlight": "대표" },
         { "name": "수꽃게장" },
@@ -6607,6 +7591,13 @@
         "longitude": 127.3832553,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 히든브릿지 (2026-09 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "히든브릿지 건물과 간판",
+        "width": 940,
+        "height": 940,
+        "source": {"title": "한국관광공사 TourAPI · 히든브릿지", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "몽룡한눈빛", "highlight": "대표" },
         { "name": "춘향애愛이드" },
@@ -6629,6 +7620,13 @@
         "latitude": 35.9413871,
         "longitude": 126.9513375,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 금종제과 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "시계와 아치 장식이 있는 금종제과 내부",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 금종제과", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "와르르 보름 케이크", "highlight": "대표" },
@@ -6654,6 +7652,13 @@
         "latitude": 34.7963891,
         "longitude": 126.3860623,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 신안뻘낙지 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "신안뻘낙지 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 신안뻘낙지", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "연포탕", "highlight": "대표" },
@@ -6701,6 +7706,14 @@
         "longitude": 126.5229428,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 대흥식당 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "대흥식당의 놋그릇에 담은 육회비빔밥",
+        "width": 699,
+        "height": 466,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 대흥식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "육회비빔밥", "highlight": "대표" },
         { "name": "육회" },
@@ -6722,6 +7735,13 @@
         "latitude": 34.7883815,
         "longitude": 126.3866011,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 화신연쇄점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "화신연쇄점 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 화신연쇄점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "1990 화신크림라떼", "highlight": "대표" },
@@ -6746,6 +7766,13 @@
         "longitude": 126.9058381,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 맷돌 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "맷돌 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 맷돌", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "키조개모둠버섯전골", "highlight": "대표" },
         { "name": "아구해물찜" },
@@ -6769,6 +7796,13 @@
         "longitude": 126.815571,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 수인관 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "수인관 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 수인관", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "연탄불고기 백반", "highlight": "대표" },
         { "name": "족발" },
@@ -6791,6 +7825,13 @@
         "latitude": 34.9692778,
         "longitude": 127.5795788,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 시내식당 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "시내식당 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 시내식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "광양불고기 한우", "highlight": "대표" },
@@ -6837,6 +7878,13 @@
         "longitude": 126.7104378,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 홍어일번지 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "홍어일번지 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 홍어일번지", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "홍어삼합", "highlight": "대표" },
         { "name": "홍어일번지 7단계 정식" },
@@ -6859,6 +7907,13 @@
         "latitude": 34.8864533,
         "longitude": 126.0447467,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 어느찻집 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "어느찻집 건물과 간판",
+        "width": 940,
+        "height": 626,
+        "source": {"title": "한국관광공사 TourAPI · 어느찻집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "쑥라떼", "highlight": "대표" },
@@ -6883,6 +7938,13 @@
         "longitude": 126.4716877,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 무화제빵소 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "무화제빵소 건물과 간판",
+        "width": 940,
+        "height": 796,
+        "source": {"title": "한국관광공사 TourAPI · 무화제빵소", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "쌀무화과빵", "highlight": "대표" },
         { "name": "무화과 깜빠뉴" },
@@ -6905,6 +7967,13 @@
         "latitude": 36.6455885,
         "longitude": 128.1903064,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 송정송어장 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "송정송어장 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 송정송어장", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "송어회", "highlight": "대표" },
@@ -6929,6 +7998,14 @@
         "longitude": 128.1656049,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 명주골 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "명주골의 국수와 튀김을 차린 상",
+        "width": 940,
+        "height": 705,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 명주골", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "메밀새싹 막국수", "highlight": "대표" },
         { "name": "들깨 칼국수" },
@@ -6951,6 +8028,14 @@
         "latitude": 36.5516009,
         "longitude": 128.7625635,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 김정순명인의집 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "김정순명인의집의 민물고기와 버섯, 채소를 담은 냄비",
+        "width": 500,
+        "height": 333,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 김정순명인의집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "잉어찜", "highlight": "대표" },
@@ -6977,6 +8062,13 @@
         "longitude": 128.7312723,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 아차가 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "아차가 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 아차가", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "수제 젤라또", "highlight": "대표" },
         { "name": "아메리카노" },
@@ -6999,6 +8091,13 @@
         "latitude": 36.4172964,
         "longitude": 128.1641548,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 혜원&부림해물손수제비칼국수 (2026-07 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "혜원&부림해물손수제비칼국수 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 혜원&부림해물손수제비칼국수", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "해물손수제비", "highlight": "대표" },
@@ -7023,6 +8122,14 @@
         "longitude": 128.1067921,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 문경약돌한우정육식당(사가네) (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "문경약돌한우정육식당 사가네의 뚝배기에 담은 탕과 밥, 반찬",
+        "width": 700,
+        "height": 467,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 문경약돌한우정육식당 사가네", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "소한마리", "highlight": "대표" },
         { "name": "문경약돌한우탕" },
@@ -7046,6 +8153,13 @@
         "longitude": 128.7408574,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 정박사냉면삼계탕 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "정박사냉면삼계탕 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 정박사냉면삼계탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "삼계탕", "highlight": "대표" },
         { "name": "물냉면" },
@@ -7067,6 +8181,13 @@
         "latitude": 36.8237879,
         "longitude": 128.6226784,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 낭중애사과닭강정 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "낭중애사과닭강정 건물과 간판",
+        "width": 940,
+        "height": 681,
+        "source": {"title": "한국관광공사 TourAPI · 낭중애사과닭강정", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "순살반반세트", "highlight": "대표" },
@@ -7090,6 +8211,13 @@
         "latitude": 35.826311,
         "longitude": 128.7348692,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 동해횟집 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "동해횟집 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 동해횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "모듬회", "highlight": "대표" },
@@ -7116,6 +8244,13 @@
         "longitude": 128.399895,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 하루역 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "하루역 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 하루역", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "핸드드립 커피", "highlight": "대표" },
         { "name": "카페라떼" },
@@ -7139,6 +8274,13 @@
         "longitude": 128.1997401,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 미성레스토랑 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "미성레스토랑 건물과 간판",
+        "width": 940,
+        "height": 434,
+        "source": {"title": "한국관광공사 TourAPI · 미성레스토랑", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "망치돈가스", "highlight": "대표" },
         { "name": "망고돈가스" },
@@ -7161,6 +8303,13 @@
         "latitude": 34.8404024,
         "longitude": 128.4229921,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 거구장갈비 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "거구장갈비 건물과 간판",
+        "width": 700,
+        "height": 467,
+        "source": {"title": "한국관광공사 TourAPI · 거구장갈비", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "안창살", "highlight": "대표" },
@@ -7187,6 +8336,13 @@
         "longitude": 128.6953541,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 별난횟집 매미성본점 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "별난횟집 매미성본점 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 별난횟집 매미성본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "자연산 회", "highlight": "대표" },
         { "name": "멍게" },
@@ -7212,6 +8368,13 @@
         "longitude": 128.4122044,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 통영바다이야기 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "통영바다이야기 건물과 간판",
+        "width": 699,
+        "height": 466,
+        "source": {"title": "한국관광공사 TourAPI · 통영바다이야기", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "회정식", "highlight": "대표" },
         { "name": "멍게비빔밥" },
@@ -7233,6 +8396,13 @@
         "latitude": 35.494847,
         "longitude": 128.745681,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 밀양시문화도시센터 열두달 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "나무 정자가 있는 열두달 내부",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 밀양시문화도시센터 열두달", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "플라워에이드", "highlight": "대표" },
@@ -7257,6 +8427,13 @@
         "longitude": 128.3277615,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 청해진횟집 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "청해진횟집 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 청해진횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "청해진 모듬회 스페셜", "highlight": "대표" },
         { "name": "회정식 스페셜" },
@@ -7280,6 +8457,13 @@
         "longitude": 127.9098955,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 거창추어탕 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "거창추어탕 건물과 간판",
+        "width": 940,
+        "height": 940,
+        "source": {"title": "한국관광공사 TourAPI · 거창추어탕", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "추어탕", "highlight": "대표" },
         { "name": "미꾸라지튀김" },
@@ -7301,6 +8485,14 @@
         "latitude": 34.7177258,
         "longitude": 127.9920716,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 상주바다횟집 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "상주바다횟집의 접시에 담은 생선회",
+        "width": 699,
+        "height": 466,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 상주바다횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "자연산모듬회", "highlight": "대표" },
@@ -7325,6 +8517,14 @@
         "longitude": 127.7103081,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 삼성궁1분 자연산장 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "삼성궁1분 자연산장의 달걀프라이를 올린 산채비빔밥",
+        "width": 940,
+        "height": 528,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 삼성궁1분 자연산장", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "산채비빔밥", "highlight": "대표" },
         { "name": "생 더덕구이" },
@@ -7347,6 +8547,13 @@
         "latitude": 35.3909132,
         "longitude": 127.6973345,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 칠선산장식당 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "칠선산장식당 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 칠선산장식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "산채비빔밥", "highlight": "대표" },
@@ -7371,6 +8578,13 @@
         "longitude": 128.0817957,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 은안재 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "은안재 건물과 간판",
+        "width": 940,
+        "height": 625,
+        "source": {"title": "한국관광공사 TourAPI · 은안재", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
+      },
       "menus": [
         { "name": "망경동라떼", "highlight": "대표" },
         { "name": "단호박빙수" },
@@ -7393,6 +8607,13 @@
         "latitude": 33.5068345,
         "longitude": 126.5300903,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 삼대국수회관 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "삼대국수회관 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 삼대국수회관", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "고기국수", "highlight": "대표" },
@@ -7417,6 +8638,14 @@
         "longitude": 126.5068445,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 바다풍경 정육식당 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "바다풍경 정육식당의 불판에 굽는 돼지고기와 반찬",
+        "width": 940,
+        "height": 626,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 바다풍경 정육식당", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "제주산 흑돼지 쫀득살", "highlight": "대표" },
         { "name": "제주산 한돈 흑돼지 바다세트" },
@@ -7439,6 +8668,13 @@
         "latitude": 33.4049921,
         "longitude": 126.2578957,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 옹포별장가든 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "옹포별장가든으로 들어가는 정원 길",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 옹포별장가든", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "미나리닭샤브샤브", "highlight": "대표" },
@@ -7463,6 +8699,14 @@
         "longitude": 126.6243207,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 담소요 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "담소요의 콩과 방울토마토를 올린 요리와 새우",
+        "width": 940,
+        "height": 627,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 담소요", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "시그니쳐 밀크티", "highlight": "대표" },
         { "name": "KUSMI lovely night" },
@@ -7485,6 +8729,13 @@
         "latitude": 33.2418117,
         "longitude": 126.3862442,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 색달식당 순살갈치조림 서귀포본점 (2026-10 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "색달식당 순살갈치조림 서귀포본점 건물과 간판",
+        "width": 940,
+        "height": 570,
+        "source": {"title": "한국관광공사 TourAPI · 색달식당 순살갈치조림 서귀포본점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "순살 롤 갈치조림", "highlight": "대표" },
@@ -7509,6 +8760,13 @@
         "longitude": 126.2651725,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 보영반점 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "보영반점 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 보영반점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "고추짬뽕", "highlight": "대표" },
         { "name": "짜장면" },
@@ -7531,6 +8789,13 @@
         "latitude": 33.4807037,
         "longitude": 126.4966384,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 서울뚝배기 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "서울뚝배기 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 서울뚝배기", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "전복뚝배기", "highlight": "대표" },
@@ -7555,6 +8820,14 @@
         "longitude": 126.5637268,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 캡틴클럽하우스 서귀포매일올레시장점 (2026-09 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "캡틴클럽하우스 서귀포매일올레시장점의 네 가지 맛 피자",
+        "width": 940,
+        "height": 626,
+        "food": true,
+        "source": {"title": "한국관광공사 TourAPI · 캡틴클럽하우스 서귀포매일올레시장점", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "시그니처 버거", "highlight": "대표" },
         { "name": "해트트릭 버거" },
@@ -7577,6 +8850,13 @@
         "latitude": 33.5183582,
         "longitude": 126.5284846,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 해진횟집 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "해진횟집 건물과 간판",
+        "width": 699,
+        "height": 522,
+        "source": {"title": "한국관광공사 TourAPI · 해진횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "고갈딱 세트", "highlight": "대표" },
@@ -7601,6 +8881,13 @@
         "longitude": 126.3666309,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 스페이스컵 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "스페이스컵의 상품 진열대",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 스페이스컵", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "유메리카노", "highlight": "대표" },
         { "name": "데킬라 에스프레소" },
@@ -7623,6 +8910,13 @@
         "latitude": 33.5063658,
         "longitude": 126.5091061,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 고국수 (2026-07 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "고국수 건물과 간판",
+        "width": 940,
+        "height": 705,
+        "source": {"title": "한국관광공사 TourAPI · 고국수", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
       },
       "menus": [
         { "name": "생면고기국수", "highlight": "대표" },
@@ -7647,6 +8941,13 @@
         "longitude": 126.5613934,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 나운터횟집 (2026-12 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "나운터횟집 건물과 간판",
+        "width": 700,
+        "height": 435,
+        "source": {"title": "한국관광공사 TourAPI · 나운터횟집", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "구문쟁이코스", "highlight": "대표" },
         { "name": "나운터스페셜" },
@@ -7670,6 +8971,13 @@
         "longitude": 126.9300105,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 성산해촌 (2026-11 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
       },
+      "photo": {
+        "alt": "성산해촌 건물과 간판",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 성산해촌", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제3유형", "url": "https://www.kogl.or.kr/info/licenseType3.do"}
+      },
       "menus": [
         { "name": "통갈치 정식", "highlight": "대표" },
         { "name": "딱새우 정식" },
@@ -7692,6 +9000,13 @@
         "latitude": 33.2338148,
         "longitude": 126.3103563,
         "source": {"title": "한국관광공사 국문 관광정보 서비스(TourAPI) · 코바라멘 (2026-06 갱신)", "url": "https://www.data.go.kr/data/15101578/openapi.do"}
+      },
+      "photo": {
+        "alt": "큰 창이 있는 코바라멘 내부",
+        "width": 940,
+        "height": 627,
+        "source": {"title": "한국관광공사 TourAPI · 코바라멘", "url": "https://www.data.go.kr/data/15101578/openapi.do"},
+        "license": {"title": "공공누리 제1유형", "url": "https://www.kogl.or.kr/info/licenseType1.do"}
       },
       "menus": [
         { "name": "미도리시오라멘", "highlight": "대표" },
