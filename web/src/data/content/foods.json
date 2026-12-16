@@ -29,7 +29,8 @@
         },
         {
           "name": "따뜻한 물",
-          "amount": "2큰술"
+          "amount": "2큰술",
+          "pantry": true
         },
         {
           "name": "우유",
@@ -37,7 +38,8 @@
         },
         {
           "name": "얼음",
-          "amount": "기호에 따라"
+          "amount": "기호에 따라",
+          "pantry": true
         }
       ],
       "steps": [
@@ -210,11 +212,13 @@
         },
         {
           "name": "다진 마늘",
-          "amount": "1큰술"
+          "amount": "1큰술",
+          "pantry": true
         },
         {
           "name": "고추장",
-          "amount": "1.5큰술"
+          "amount": "1.5큰술",
+          "pantry": true
         },
         {
           "name": "고춧가루",
@@ -416,11 +420,13 @@
         },
         {
           "name": "뜨거운 물",
-          "amount": "40ml"
+          "amount": "40ml",
+          "pantry": true
         },
         {
           "name": "얼음",
-          "amount": "1컵"
+          "amount": "1컵",
+          "pantry": true
         },
         {
           "name": "휘핑크림",
@@ -872,7 +878,7 @@
           "name": "소금",
           "amount": "2g",
           "pantry": true,
-          "url": "https://www.coupang.com/vp/products/9253673779?itemId=27372338159&vendorItemId=94338275272"
+          "url": "https://link.coupang.com/a/jwR0yozqYm"
         },
         {
           "name": "시나몬가루",
@@ -1022,6 +1028,11 @@
         {
           "name": "치킨스톡",
           "amount": "선택 소량"
+        },
+        {
+          "name": "식용유",
+          "amount": "약간",
+          "pantry": true
         }
       ],
       "steps": [
@@ -1029,7 +1040,7 @@
           "text": "채소를 씻어 먹기 좋게 썰고 새우·두부·유부 등을 준비해요."
         },
         {
-          "text": "냄비에서 새우와 대파를 볶다가 마라 소스를 조금 넣고 배추를 섞어요."
+          "text": "냄비에 기름을 조금 두르고 새우와 대파를 볶다가 마라 소스를 조금 넣고 배추를 섞어요."
         },
         {
           "text": "사골곰탕과 물을 붓고 두부·유부·어묵·소시지를 넣어 끓여요."
@@ -1494,7 +1505,8 @@
         },
         {
           "name": "다진 마늘",
-          "amount": "1작은술"
+          "amount": "1작은술",
+          "pantry": true
         },
         {
           "name": "생크림",
@@ -1595,7 +1607,8 @@
         },
         {
           "name": "참기름",
-          "amount": "1작은술"
+          "amount": "1작은술",
+          "pantry": true
         },
         {
           "name": "소금",
@@ -1604,7 +1617,8 @@
         },
         {
           "name": "통깨",
-          "amount": "1작은술"
+          "amount": "1작은술",
+          "pantry": true
         }
       ],
       "steps": [
@@ -1912,18 +1926,17 @@
       "ingredients": [
         {
           "name": "볶은 카다이프",
-          "amount": "30g",
-          "url": "https://www.coupang.com/vp/products/9371943073?itemId=27816548172&vendorItemId=94776312249"
+          "amount": "30g"
         },
         {
           "name": "피스타치오 스프레드",
           "amount": "47g",
-          "url": "https://www.coupang.com/vp/products/9615274930?itemId=28709616967&vendorItemId=95650445545"
+          "url": "https://link.coupang.com/a/jwR2y7EXkq"
         },
         {
           "name": "코팅 다크초콜릿",
           "amount": "70g",
-          "url": "https://www.coupang.com/vp/products/63279578?itemId=215532438&vendorItemId=82562170560"
+          "url": "https://link.coupang.com/a/jwR2P9vjpY"
         }
       ],
       "steps": [
@@ -1931,14 +1944,14 @@
           "text": "물기가 없는 볼에 초콜릿을 넣어 중탕으로 녹여요. 뜨거운 물이 초콜릿에 들어가지 않게 해요."
         },
         {
-          "text": "초콜릿 절반으로 몰드 안쪽을 얇게 덮고 냉동실에서 굳혀요.",
+          "text": "초콜릿 절반으로 몰드 안쪽을 얇게 덮고 냉동실에서 약 5분 굳혀요.",
           "timerMinutes": 5
         },
         {
           "text": "카다이프와 피스타치오 스프레드를 섞어 굳은 초콜릿 안에 채워요."
         },
         {
-          "text": "남은 초콜릿으로 덮어 냉동실에서 단단해질 때까지 굳힌 뒤 몰드에서 꺼내요.",
+          "text": "남은 초콜릿으로 덮어 냉동실에서 5~10분, 단단해질 때까지 굳힌 뒤 몰드에서 꺼내요.",
           "timerMinutes": 10
         }
       ],
@@ -2000,7 +2013,8 @@
         },
         {
           "name": "김치 국물",
-          "amount": "60ml"
+          "amount": "60ml",
+          "pantry": true
         },
         {
           "name": "물",
@@ -2349,7 +2363,7 @@
           "url": "https://www.okitchen.co.kr/category/m_detail?idx=1319"
         }
       ],
-      "recipeNote": "AI 요약. 참고한 원문의 재료·조리 과정을 대조해 짧게 정리했어요. 조리 시간은 손질을 포함한 예상치이며, 밥 짓는 시간은 제외해요. 사진은 이 배합을 직접 조리한 사진이 아닌 해당 음식의 참고 사진이에요. 원문의 선택 마요네스 토핑은 생략했어요. 시간은 편집 예상치예요.",
+      "recipeNote": "AI 요약. 참고한 원문의 재료·조리 과정을 대조해 짧게 정리했어요. 조리 시간은 손질을 포함한 예상치이며, 밥 짓는 시간은 제외해요. 사진은 이 배합을 직접 조리한 사진이 아닌 해당 음식의 참고 사진이에요. 원문의 선택 마요네즈 토핑은 생략했어요. 시간은 편집 예상치예요.",
       "checkedAt": "2026-11-18"
     },
     {
@@ -2574,7 +2588,7 @@
           "text": "유부의 국물을 가볍게 짜고 입구를 조심스럽게 벌려요."
         },
         {
-          "text": "유부마다 밥을 약 2큰술씩 넣어요. 세트의 볶음 조미료를 묻히거나 밥에 섞어 마무리해요."
+          "text": "밥을 14개로 나누어(하나에 약 20g) 유부에 넣어요. 세트의 볶음 조미료를 묻히거나 밥에 섞어 마무리해요."
         }
       ],
       "tip": "유부가 찢어지지 않게 밥을 조금씩 채우세요.",
@@ -2615,7 +2629,8 @@
         },
         {
           "name": "김치 국물 또는 물",
-          "amount": "60ml"
+          "amount": "60ml",
+          "pantry": true
         },
         {
           "name": "고추장",
@@ -2629,8 +2644,7 @@
         },
         {
           "name": "마늘",
-          "amount": "1쪽",
-          "pantry": true
+          "amount": "1쪽"
         },
         {
           "name": "오이",
@@ -2932,7 +2946,8 @@
         },
         {
           "name": "면수",
-          "amount": "50ml"
+          "amount": "50ml",
+          "pantry": true
         },
         {
           "name": "물",
@@ -3027,7 +3042,8 @@
         },
         {
           "name": "면수",
-          "amount": "약 60ml"
+          "amount": "약 60ml",
+          "pantry": true
         }
       ],
       "steps": [
@@ -3136,7 +3152,8 @@
         },
         {
           "name": "김치 국물",
-          "amount": "30ml"
+          "amount": "30ml",
+          "pantry": true
         },
         {
           "name": "돼지고기 찌개용",
@@ -4365,7 +4382,8 @@
         },
         {
           "name": "김치 국물",
-          "amount": "2큰술"
+          "amount": "2큰술",
+          "pantry": true
         },
         {
           "name": "대파",
@@ -4612,7 +4630,7 @@
       "slug": "egg-sandwich",
       "name": "에그마요 샌드위치",
       "kind": "recipe",
-      "why": "삶은 달걀에 마요네스를 섞어 식빵 사이에. 불 없이 조립하는 간단 식사예요.",
+      "why": "삶은 달걀에 마요네즈를 섞어 식빵 사이에. 불 없이 조립하는 간단 식사예요.",
       "summary": "포크로 으깬 삶은 달걀을 식빵에 채우는 샌드위치예요. 달걀을 미리 삶아 두거나 삶은 제품을 쓰는 배합이에요.",
       "category": "간식",
       "tags": [
@@ -5106,24 +5124,22 @@
         {
           "name": "구운 카다이프",
           "amount": "200g",
-          "hard": true,
-          "url": "https://www.coupang.com/vp/products/9371943073?itemId=27816548172&vendorItemId=94776312249"
+          "hard": true
         },
         {
           "name": "피스타치오 스프레드",
           "amount": "400g",
-          "hard": true,
-          "url": "https://www.coupang.com/vp/products/9547570534?itemId=28484603194&vendorItemId=95434697903"
+          "hard": true
         },
         {
           "name": "마시멜로",
           "amount": "350g",
-          "url": "https://www.coupang.com/vp/products/7456093716?itemId=20956483524&vendorItemId=92439066880"
+          "url": "https://link.coupang.com/a/jwR4PT8g4i"
         },
         {
           "name": "무염 버터",
           "amount": "80g",
-          "url": "https://www.coupang.com/vp/products/8414450418?itemId=25540370254&vendorItemId=92531933265"
+          "url": "https://link.coupang.com/a/jwR4779nS8"
         },
         {
           "name": "코코아 파우더",
@@ -5132,7 +5148,7 @@
         {
           "name": "탈지분유",
           "amount": "15g",
-          "url": "https://www.coupang.com/vp/products/7418175434?itemId=28273238680&vendorItemId=95226326958"
+          "url": "https://link.coupang.com/a/jwR5lqEEX6"
         }
       ],
       "steps": [
@@ -5203,8 +5219,8 @@
       "name": "요거트 찹쌀떡",
       "category": "디저트",
       "kind": "discovery",
-      "why": "서로 다른 제작자의 최근 영상에서 새로 확인한 음식이에요.",
-      "summary": "원문 소개: “🍡 쫀득하고 새콤달콤한 과일 요거트찹쌀떡 💗\n\n쫀득한 찹쌀떡 속에 새콤달콤 꾸덕한 요거트크림이 듬뿍!”",
+      "why": "쫀득한 찹쌀떡 속에 새콤한 요거트 크림을 채운 디저트예요.",
+      "summary": "디저트 브랜드 한정선의 대표 메뉴로 알려졌고, 블루베리나 복숭아 같은 과일을 넣은 제품도 있어요. 2026년에는 로로멜로가 냉동식품으로 만든 ‘한정선 요거트 찹쌀떡’이 GS25에 나왔고, 업체 발표로 10만 개 넘게 팔렸어요. 제품을 찾아 사고, 열어서 맛보는 영상이 이어지며 화제가 됐어요.",
       "tags": [
         "디저트"
       ],
@@ -5213,7 +5229,7 @@
       "servings": "음식 소개",
       "ingredients": [],
       "steps": [],
-      "tip": "음식 정보는 아래 원문 출처에서 확인하세요.",
+      "tip": "매장 제품과 편의점 냉동 제품은 종류와 보관 방법이 다를 수 있어요. 포장의 해동·보관 안내를 확인하세요.",
       "image": "photo-ai-yogurt-mochi-natural-20261125",
       "alt": "요거트 찹쌀떡 AI 생성 예시 이미지",
       "convenience": [],
@@ -5289,7 +5305,7 @@
           }
         ]
       },
-      "recipeNote": "공개 영상의 제목·설명란에서 AI가 음식 소개 인용을 골랐고 원문 일치를 자동 대조했어요. 운영자의 개별 검수는 하지 않았어요. 조리법·재료 구매는 제공하지 않아요.",
+      "recipeNote": "보도와 공개 영상을 바탕으로 AI가 음식과 반응을 정리했어요. 조리법·재료 구매는 제공하지 않아요.",
       "publishedAt": "2026-11-20"
     },
     {
@@ -5297,8 +5313,8 @@
       "name": "생초코 찹쌀떡",
       "category": "디저트",
       "kind": "discovery",
-      "why": "서로 다른 제작자의 최근 영상에서 새로 확인한 음식이에요.",
-      "summary": "원문 소개: “초콜릿 생초코 찹쌀떡 디저트 먹방”",
+      "why": "꾸덕한 생초콜릿을 쫀득한 찹쌀떡으로 감싼 디저트예요. ‘생초코 모찌’라고도 불러요.",
+      "summary": "떡을 반으로 가르거나 잡아당기면 생초콜릿과 떡이 함께 늘어나요. 이 모습이 짧은 영상에 잘 담기면서 2026년 인스타그램과 틱톡에서 먹방과 판매처를 알리는 글이 퍼졌어요. 디저트 전문점에서 시작한 유행은 GS25와 CU 같은 편의점 제품으로도 이어졌어요.",
       "tags": [
         "디저트"
       ],
@@ -5307,7 +5323,7 @@
       "servings": "음식 소개",
       "ingredients": [],
       "steps": [],
-      "tip": "음식 정보는 아래 원문 출처에서 확인하세요.",
+      "tip": "편의점 제품은 매장마다 재고가 달라요. 방문 전에 앱에서 취급 여부를 확인하세요.",
       "image": "photo-ai-nama-chocolate-mochi-natural-20261125",
       "alt": "생초코 찹쌀떡 AI 생성 예시 이미지",
       "convenience": [],
@@ -5391,7 +5407,7 @@
           }
         ]
       },
-      "recipeNote": "공개 영상의 제목·설명란에서 AI가 음식 소개 인용을 골랐고 원문 일치를 자동 대조했어요. 운영자의 개별 검수는 하지 않았어요. 조리법·재료 구매는 제공하지 않아요.",
+      "recipeNote": "보도와 공개 영상을 바탕으로 AI가 음식과 반응을 정리했어요. 조리법·재료 구매는 제공하지 않아요.",
       "publishedAt": "2026-11-20"
     },
     {
@@ -5416,8 +5432,7 @@
         {
           "name": "타피오카 전분",
           "amount": "20g",
-          "hard": true,
-          "url": "https://www.coupang.com/vp/products/9457685541?itemId=28093311725&vendorItemId=95049613439"
+          "hard": true
         },
         {
           "name": "무염 버터",
@@ -5440,7 +5455,7 @@
           "name": "소금",
           "amount": "1g",
           "pantry": true,
-          "url": "https://www.coupang.com/vp/products/9253673779?itemId=27372338159&vendorItemId=94338275272"
+          "url": "https://link.coupang.com/a/jwR0yozqYm"
         },
         {
           "name": "바닐라 에센스",
@@ -5534,7 +5549,7 @@
       ],
       "steps": [
         {
-          "text": "끓는 물에 두 라면의 면과 건더기스프를 넣고 4분 30초 삶아요."
+          "text": "넉넉한 양의 끓는 물에 두 라면의 면과 건더기스프를 넣고 4분 30초 삶아요."
         },
         {
           "text": "면수 100mL를 남기고 물을 따라내요. 짜파게티 분말스프 1봉, 너구리 분말스프 약 3/5봉, 짜파게티 조미유를 남긴 면수와 함께 넣고 비벼요."
@@ -6034,19 +6049,23 @@
         },
         {
           "name": "고춧가루",
-          "amount": "1~2큰술"
+          "amount": "1~2큰술",
+          "pantry": true
         },
         {
           "name": "간장",
-          "amount": "1큰술"
+          "amount": "1큰술",
+          "pantry": true
         },
         {
           "name": "액젓",
-          "amount": "1큰술"
+          "amount": "1큰술",
+          "pantry": true
         },
         {
           "name": "다진 마늘",
-          "amount": "1작은술"
+          "amount": "1작은술",
+          "pantry": true
         },
         {
           "name": "유자청",
@@ -6054,11 +6073,13 @@
         },
         {
           "name": "참기름",
-          "amount": "1큰술"
+          "amount": "1큰술",
+          "pantry": true
         },
         {
           "name": "통깨",
-          "amount": "1작은술"
+          "amount": "1작은술",
+          "pantry": true
         },
         {
           "name": "식용유",

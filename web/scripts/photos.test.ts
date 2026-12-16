@@ -118,7 +118,7 @@ test("쿠팡 주소: 목록에 있는 재료는 용량을 떼고 파트너스 �
   const { coupangUrl } = foodExports;
   assert.equal(coupangUrl("두부"), coupangLinks["두부"]);
   assert.equal(coupangUrl("버터 200g"), coupangLinks["버터"]);
-  for (const name of ["무염 버터", "constructor"]) assert.equal(coupangUrl(name), `https://www.coupang.com/np/search?q=${encodeURIComponent(name)}`);
+  for (const name of ["카다이프 면", "constructor"]) assert.equal(coupangUrl(name), `https://www.coupang.com/np/search?q=${encodeURIComponent(name)}`);
 });
 
 test("toFood: 올린 사진은 로컬 경로·크기·출처, 번들 사진과 없는 UUID는 기존 동작", () => {

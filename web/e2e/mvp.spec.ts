@@ -1,3 +1,4 @@
+import coupangLinks from "../src/data/coupang-links.json" with { type: "json" };
 import AxeBuilder from "@axe-core/playwright";
 import { expect, type Locator, type Page, test } from "./test";
 import { openFoodSearch } from "./food-search";
@@ -163,7 +164,7 @@ test("필수 페이지: 본문·시행일·메일·접근성·가로 넘침", as
     await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1, name: title, exact: true })).toBeVisible();
     if (href !== "/about") {
-      await expect(page.getByText(`시행일: ${href === "/privacy" ? "2026년 11월 20일" : "2026년 11월 10일"}`, { exact: true })).toBeVisible();
+      await expect(page.getByText(`시행일: ${href === "/privacy" ? "2026년 12월 23일" : "2026년 11월 10일"}`, { exact: true })).toBeVisible();
       await expect(page.getByRole("heading", { level: 2 })).toHaveCount(11);
     }
     const emailLinks = page.getByRole("link", { name: "trendfood2026@gmail.com", exact: true });
@@ -297,7 +298,9 @@ test("쿠팡 이동은 본문·모바일 하단에서 누른 재료 순서를 �
         : page.getByRole("link", { name: new RegExp(`${name} 쿠팡에서 보기`) });
       await expect(link).toBeVisible();
       const href = await link.getAttribute("href");
-      expect(new URL(href!).searchParams.get("q")).toBe(name);
+      const partner = (coupangLinks as Record<string, string>)[name];
+      if (partner) expect(href).toBe(partner);
+      else expect(new URL(href!).searchParams.get("q")).toBe(name);
       const [popup] = await Promise.all([context.waitForEvent("page"), link.click()]);
       await expect(popup).toHaveURL(href!);
       expect(context.pages()).toHaveLength(2);
