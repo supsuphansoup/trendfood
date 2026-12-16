@@ -472,7 +472,7 @@ export function HomeFeed({ foods, today }: { foods: Food[]; today: string }) {
       />
 
       <main>
-      {leadFood && <HomeFeature foods={trendFoods.slice(0, 3)} curated={curated} onBrowse={browse} />}
+      {leadFood && <HomeFeature foods={trendFoods.slice(0, 3)} guideFoods={trendFoods} curated={curated} onBrowse={browse} />}
 
       <div className="w-full border-t bg-feed-surface">
       {/* 모바일 검색 줄이 생길 때 브라우저가 목록 위치를 보정해 고정 필터 뒤로 올리지 않게 한다. */}

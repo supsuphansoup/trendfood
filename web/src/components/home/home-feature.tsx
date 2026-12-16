@@ -3,6 +3,7 @@ import Link from "next/link";
 import { type CSSProperties, type MouseEvent, type PointerEvent, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FoodImage } from "@/components/food-image";
 import { FoodVideo } from "@/components/food-video";
+import { HomeGuide } from "@/components/home/home-guide";
 import { foodVideoId } from "@/data/youtube";
 import type { Food } from "@/lib/foods";
 
@@ -23,13 +24,15 @@ function subscribeToVisibility(change: () => void) {
   return () => document.removeEventListener("visibilitychange", change);
 }
 
-export function HomeFeature({ foods, curated, onBrowse }: { foods: Food[]; curated: boolean; onBrowse: (everyday: boolean) => void }) {
+export function HomeFeature({ foods, guideFoods, curated, onBrowse }: { foods: Food[]; guideFoods: Food[]; curated: boolean; onBrowse: (everyday: boolean) => void }) {
   const count = foods.length;
   const multiple = count > 1;
   const [{ position, instant }, setSlide] = useState({ position: 1, instant: false });
   const [rotation, setRotation] = useState<boolean | null>(null);
   const reduced = useSyncExternalStore(subscribeToMotion, getReducedMotion, getServerSnapshot);
   const visible = useSyncExternalStore(subscribeToVisibility, getPageVisible, getServerSnapshot);
+  const [guideOpen, setGuideOpen] = useState(false);
+  const guideButton = useRef<HTMLButtonElement>(null);
   const rotationButton = useRef<HTMLButtonElement>(null);
   const progressFill = useRef<HTMLSpanElement>(null);
   const rotationTime = useRef({ selected: 0, elapsed: 0 });
@@ -143,8 +146,13 @@ export function HomeFeature({ foods, curated, onBrowse }: { foods: Food[]; curat
         }}
       >
         <header className="home-hero-identity">
-          <h1 id="home-hero-title">유행 음식과 집밥</h1>
-          <p>왜 유행했는지, 집에서 만드는 법까지.</p>
+          <div>
+            <h1 id="home-hero-title">유행 음식과 집밥</h1>
+            <p>왜 유행했는지, 집에서 만드는 법까지.</p>
+          </div>
+          <button ref={guideButton} type="button" aria-haspopup="dialog" onClick={() => setGuideOpen(true)} className="motion-press pointer-events-auto inline-flex min-h-11 items-center rounded-full bg-background px-4 text-meta font-bold whitespace-nowrap text-foreground text-shadow-none">
+            <span className="max-md:hidden">처음이세요?&nbsp;</span>사용법 보기
+          </button>
         </header>
         <div className="home-hero-tools">
           <nav aria-label="음식 더 보기" className="home-hero-browse">
@@ -240,6 +248,13 @@ export function HomeFeature({ foods, curated, onBrowse }: { foods: Food[]; curat
           </div>
         )}
       </section>
+      {guideOpen && (
+        <HomeGuide
+          foods={guideFoods}
+          onClose={() => { setGuideOpen(false); guideButton.current?.focus(); }}
+          onStart={() => { setGuideOpen(false); onBrowse(false); }}
+        />
+      )}
       <details aria-label="추천과 출처 안내" className="group mx-auto w-full max-w-[1200px] px-5 text-meta leading-relaxed text-muted-foreground">
         <summary className="flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 focus-visible:rounded-md [&::-webkit-details-marker]:hidden">
           <span>{curated ? "AI 안내·출처 정보" : "예시 데이터 안내"}</span><ChevronDown className="size-4 transition-transform group-open:rotate-180" aria-hidden />

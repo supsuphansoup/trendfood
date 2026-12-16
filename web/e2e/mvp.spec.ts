@@ -515,6 +515,65 @@ test("첫 화면: 서비스 소개와 탐색 버튼이 보이고 대표 음식 �
 
 });
 
+test("사용법 안내: 첫 화면 버튼으로 열고 단계마다 화면 안에 들어오며 끝나면 목록으로 간다", async ({ page }, info) => {
+  await page.goto("/");
+  const open = page.getByRole("button", { name: /사용법 보기$/ });
+  await expect(open).toBeInViewport({ ratio: 1 });
+  expect((await open.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+  const guide = page.getByRole("dialog", { name: "사용법" });
+  await expect(guide).toHaveCount(0); // 첫 화면을 가로막지 않고, 누를 때만 열린다.
+  await open.click();
+  const titles = ["끌리는 음식을 골라요", "왜 유행했는지 보고 따라 만들어요", "집에 있는 재료는 빼요", "찜해 두거나, 먹으러 가요"];
+  const next = guide.getByRole("button", { name: "다음", exact: true });
+  await expect(next).toBeFocused();
+  for (const [i, title] of titles.entries()) {
+    await expect(guide.getByRole("heading", { name: title })).toBeVisible();
+    expect(await guide.evaluate((el) => el.scrollWidth <= el.clientWidth)).toBe(true);
+    await expectNoA11yViolations(page);
+    await page.screenshot({ path: `test-results/guide-${i + 1}-${info.project.name}.png` });
+    if (i < titles.length - 1) await next.click();
+  }
+  for (let i = titles.length - 2; i >= 0; i--) {
+    await guide.getByRole("button", { name: "이전" }).click();
+    await expect(guide.getByRole("heading", { name: titles[i] })).toBeVisible();
+  }
+  await expect(next).toBeFocused();
+  // 닫으면 버튼으로 돌아오고, 다시 열면 처음부터 보여준다.
+  await page.keyboard.press("Escape");
+  await expect(guide).toHaveCount(0);
+  await expect(open).toBeFocused();
+  await open.click();
+  for (let i = 0; i < titles.length - 1; i++) await next.click();
+  await guide.getByRole("button", { name: "음식 고르러 가기" }).click();
+  await expect(guide).toHaveCount(0);
+  await expect(page).toHaveURL(/#list$/);
+  await expect(page.locator("#list")).toBeFocused();
+  expect(await page.evaluate(() => document.body.style.overflow)).toBe("");
+  await page.evaluate(() => window.scrollTo(0, 0));
+  await open.click();
+  await guide.getByRole("button", { name: "사용법 닫기" }).click();
+  await expect(guide).toHaveCount(0);
+  await expect(open).toBeFocused();
+});
+
+test("사용법 버튼은 작은 휴대폰과 가로 화면에서도 음식명·제목과 겹치지 않는다", async ({ page }) => {
+  for (const viewport of [{ width: 320, height: 568 }, { width: 844, height: 390 }]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/");
+    const open = page.getByRole("button", { name: /사용법 보기$/ });
+    await expect(open).toBeInViewport({ ratio: 1 });
+    const box = (await open.boundingBox())!;
+    const food = (await page.locator("#featured-trend-food .home-hero-copy").getByRole("paragraph").first().boundingBox())!;
+    expect(box.y + box.height).toBeLessThanOrEqual(food.y);
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    await open.click();
+    const guide = page.getByRole("dialog", { name: "사용법" });
+    const next = guide.getByRole("button", { name: "다음", exact: true });
+    await next.scrollIntoViewIfNeeded();
+    await expect(next).toBeInViewport({ ratio: 1 });
+  }
+});
+
 test("추천 음식은 좌우 버튼으로 한 장씩 순환한다", async ({ page }) => {
   await page.goto("/");
   const active = page.locator("#featured-trend-food");

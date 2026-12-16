@@ -61,6 +61,10 @@
   position: absolute;
   z-index: 2;
   inset: clamp(24px, 5vh, 60px) var(--hero-gutter) auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 28px;
   pointer-events: none;
   text-shadow: 0 1px 14px rgb(var(--hero-shadow));
 }
